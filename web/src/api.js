@@ -14,20 +14,37 @@ async function jpost(path, body) {
   return r.json()
 }
 
+// DEMO MODE: if the API/network is unavailable (or VITE_DEMO=1), serve the pre-frozen demo cache
+// so the live finale cannot hard-fail on venue wifi.
+let _demo = null
+async function demoCache() {
+  if (_demo === null) {
+    try { _demo = await (await fetch('/demo_cache.json')).json() } catch { _demo = {} }
+  }
+  return _demo
+}
+const FORCE_DEMO = import.meta.env.VITE_DEMO === '1'
+async function withFallback(liveFn, cacheFn) {
+  if (FORCE_DEMO) { const c = await demoCache(); return cacheFn(c) }
+  try { return await liveFn() } catch (e) { const c = await demoCache(); const v = cacheFn(c); if (v) return v; throw e }
+}
+
 export const api = {
-  health: () => jget('/health'),
-  ask: (question, lang = 'en') => jpost('/ask', { question, lang }),
+  health: () => withFallback(() => jget('/health'), c => c.health || { status: 'demo', router: 'demo-cache' }),
+  ask: (question) => withFallback(() => jpost('/ask', { question, lang: 'en' }), c => (c.ask || {})[question]),
   execute: (template_id, slots) => jpost('/execute', { template_id, slots }),
   hotspots: (q = {}) => jget('/hotspots' + qs(q)),
   trend: (q = {}) => jget('/trend' + qs(q)),
   alerts: (q = {}) => jget('/alerts' + qs(q)),
   network: (person) => jget('/network/' + encodeURIComponent(person)),
-  copilot: (accused, as_of) => jget('/copilot' + qs({ accused, as_of })),
-  absconder: (district) => jget('/absconder' + qs({ district })),
+  copilot: (accused) => withFallback(() => jget('/copilot' + qs({ accused })),
+    c => (c.copilot_examples || {})[accused] || Object.values(c.copilot_examples || {})[0]),
+  absconder: (district) => withFallback(() => jget('/absconder' + qs({ district })),
+    c => (c.absconder || {})[district]),
   resource: (q = {}) => jget('/resource' + qs(q)),
   correlate: (q = {}) => jget('/correlate' + qs(q)),
-  auditRecent: (k = 10) => jget('/audit/recent?k=' + k),
-  auditVerify: () => jget('/audit/verify'),
+  auditRecent: (k = 10) => withFallback(() => jget('/audit/recent?k=' + k), c => c.audit && { recent: c.audit.recent }),
+  auditVerify: () => withFallback(() => jget('/audit/verify'), c => c.audit && c.audit.verify),
 }
 
 function qs(obj) {

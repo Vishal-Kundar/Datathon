@@ -1,0 +1,1341 @@
+{
+ "generated_for": "Pratibimba Nyaya demo (network-optional fallback)",
+ "health": {
+  "status": "ok",
+  "router": "demo-cache"
+ },
+ "ask": {
+  "show chain snatching hotspots in Mysuru last quarter": {
+   "supported": true,
+   "template_id": "hotspot_by_area_time",
+   "question": "show chain snatching hotspots in Mysuru last quarter",
+   "lang": "en",
+   "answer": "15 hotspot cells; densest cell has 2 incidents.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=21)",
+    "computed in app layer (no native GIS/graph in Data Store)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction."
+   ],
+   "provenance": {
+    "method": "app-layer geospatial",
+    "query": "grid-bin + DBSCAN(haversine) over fir.lat/lng (app-layer; Data Store has no GIS)",
+    "params": null,
+    "n": 21,
+    "resolved_slots": {
+     "district_id": "MYS",
+     "category_id": "CAT-CHAIN",
+     "period": "last_quarter"
+    },
+    "sample_rows": [
+     {
+      "lat": 12.28,
+      "lng": 76.68,
+      "count": 2
+     },
+     {
+      "lat": 12.33,
+      "lng": 76.63,
+      "count": 2
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.64,
+      "count": 2
+     },
+     {
+      "lat": 12.25,
+      "lng": 76.65,
+      "count": 2
+     },
+     {
+      "lat": 12.34,
+      "lng": 76.7,
+      "count": 2
+     }
+    ]
+   },
+   "payload": {
+    "grid_cells": [
+     {
+      "lat": 12.28,
+      "lng": 76.68,
+      "count": 2
+     },
+     {
+      "lat": 12.33,
+      "lng": 76.63,
+      "count": 2
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.64,
+      "count": 2
+     },
+     {
+      "lat": 12.25,
+      "lng": 76.65,
+      "count": 2
+     },
+     {
+      "lat": 12.34,
+      "lng": 76.7,
+      "count": 2
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.65,
+      "count": 2
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.66,
+      "count": 1
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.55,
+      "count": 1
+     },
+     {
+      "lat": 12.32,
+      "lng": 76.65,
+      "count": 1
+     },
+     {
+      "lat": 12.34,
+      "lng": 76.65,
+      "count": 1
+     },
+     {
+      "lat": 12.32,
+      "lng": 76.67,
+      "count": 1
+     },
+     {
+      "lat": 12.27,
+      "lng": 76.6,
+      "count": 1
+     },
+     {
+      "lat": 12.28,
+      "lng": 76.59,
+      "count": 1
+     },
+     {
+      "lat": 12.34,
+      "lng": 76.67,
+      "count": 1
+     },
+     {
+      "lat": 12.29,
+      "lng": 76.6,
+      "count": 1
+     }
+    ],
+    "clusters": []
+   },
+   "audit_ref": "seq:1:37a6e12a4fe1",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "trend of cybercrime in Bengaluru over the last year": {
+   "supported": true,
+   "template_id": "crime_trend_over_time",
+   "question": "trend of cybercrime in Bengaluru over the last year",
+   "lang": "en",
+   "answer": "36 months; latest 2025-12 = 41, first 2023-01 = 37.",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL time-series",
+    "query": "SELECT substr(event_ts,1,7), COUNT(*) ... GROUP BY month",
+    "params": null,
+    "n": 1283,
+    "resolved_slots": {
+     "district_id": "BLR-U",
+     "category_id": "CAT-CYBER",
+     "period": "last_year"
+    },
+    "sample_rows": [
+     {
+      "month": "2023-01",
+      "count": 37
+     },
+     {
+      "month": "2023-02",
+      "count": 33
+     },
+     {
+      "month": "2023-03",
+      "count": 37
+     },
+     {
+      "month": "2023-04",
+      "count": 35
+     },
+     {
+      "month": "2023-05",
+      "count": 37
+     }
+    ]
+   },
+   "payload": {
+    "series": [
+     {
+      "month": "2023-01",
+      "count": 37
+     },
+     {
+      "month": "2023-02",
+      "count": 33
+     },
+     {
+      "month": "2023-03",
+      "count": 37
+     },
+     {
+      "month": "2023-04",
+      "count": 35
+     },
+     {
+      "month": "2023-05",
+      "count": 37
+     },
+     {
+      "month": "2023-06",
+      "count": 38
+     },
+     {
+      "month": "2023-07",
+      "count": 32
+     },
+     {
+      "month": "2023-08",
+      "count": 35
+     },
+     {
+      "month": "2023-09",
+      "count": 37
+     },
+     {
+      "month": "2023-10",
+      "count": 41
+     },
+     {
+      "month": "2023-11",
+      "count": 30
+     },
+     {
+      "month": "2023-12",
+      "count": 32
+     },
+     {
+      "month": "2024-01",
+      "count": 40
+     },
+     {
+      "month": "2024-02",
+      "count": 35
+     },
+     {
+      "month": "2024-03",
+      "count": 31
+     },
+     {
+      "month": "2024-04",
+      "count": 41
+     },
+     {
+      "month": "2024-05",
+      "count": 35
+     },
+     {
+      "month": "2024-06",
+      "count": 31
+     },
+     {
+      "month": "2024-07",
+      "count": 35
+     },
+     {
+      "month": "2024-08",
+      "count": 32
+     },
+     {
+      "month": "2024-09",
+      "count": 35
+     },
+     {
+      "month": "2024-10",
+      "count": 33
+     },
+     {
+      "month": "2024-11",
+      "count": 37
+     },
+     {
+      "month": "2024-12",
+      "count": 26
+     },
+     {
+      "month": "2025-01",
+      "count": 51
+     },
+     {
+      "month": "2025-02",
+      "count": 27
+     },
+     {
+      "month": "2025-03",
+      "count": 30
+     },
+     {
+      "month": "2025-04",
+      "count": 39
+     },
+     {
+      "month": "2025-05",
+      "count": 50
+     },
+     {
+      "month": "2025-06",
+      "count": 44
+     },
+     {
+      "month": "2025-07",
+      "count": 33
+     },
+     {
+      "month": "2025-08",
+      "count": 37
+     },
+     {
+      "month": "2025-09",
+      "count": 32
+     },
+     {
+      "month": "2025-10",
+      "count": 37
+     },
+     {
+      "month": "2025-11",
+      "count": 27
+     },
+     {
+      "month": "2025-12",
+      "count": 41
+     }
+    ]
+   },
+   "audit_ref": "seq:2:d922cb579ecb",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "show the network around TID002350": {
+   "supported": true,
+   "template_id": "co_offender_network",
+   "question": "show the network around TID002350",
+   "lang": "en",
+   "answer": "Top 10 key players by centrality.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=10)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "graph centrality",
+    "query": "eigenvector centrality over the link graph",
+    "params": null,
+    "n": 10,
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "id": "TID002350",
+      "eigenvector": 0.5524
+     },
+     {
+      "id": "TID003044",
+      "eigenvector": 0.3896
+     },
+     {
+      "id": "TID005821",
+      "eigenvector": 0.3501
+     },
+     {
+      "id": "TID003530",
+      "eigenvector": 0.3297
+     },
+     {
+      "id": "TID010037",
+      "eigenvector": 0.2801
+     }
+    ]
+   },
+   "payload": {
+    "key_players": [
+     {
+      "id": "TID002350",
+      "eigenvector": 0.5524
+     },
+     {
+      "id": "TID003044",
+      "eigenvector": 0.3896
+     },
+     {
+      "id": "TID005821",
+      "eigenvector": 0.3501
+     },
+     {
+      "id": "TID003530",
+      "eigenvector": 0.3297
+     },
+     {
+      "id": "TID010037",
+      "eigenvector": 0.2801
+     },
+     {
+      "id": "TID006398",
+      "eigenvector": 0.2762
+     },
+     {
+      "id": "TID006491",
+      "eigenvector": 0.2623
+     },
+     {
+      "id": "TID010895",
+      "eigenvector": 0.148
+     },
+     {
+      "id": "TID011967",
+      "eigenvector": 0.1459
+     },
+     {
+      "id": "TID009419",
+      "eigenvector": 0.0763
+     }
+    ]
+   },
+   "audit_ref": "seq:3:2ea140032c52",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "which stations are overloaded in Bengaluru": {
+   "supported": true,
+   "template_id": "station_resource_load",
+   "question": "which stations are overloaded in Bengaluru",
+   "lang": "en",
+   "answer": "14 stations; most loaded: Koramangala at 29.1 cases/officer.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=14)"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL aggregate + ratio",
+    "query": "cases per station / current_strength",
+    "params": null,
+    "n": 14,
+    "resolved_slots": {
+     "district_id": "BLR-U"
+    },
+    "sample_rows": [
+     {
+      "station_id": "BLR-U-PS05",
+      "station": "Koramangala",
+      "district_id": "BLR-U",
+      "current_strength": 35,
+      "cases": 1020,
+      "cases_per_officer": 29.1
+     },
+     {
+      "station_id": "BLR-U-PS07",
+      "station": "Electronic City",
+      "district_id": "BLR-U",
+      "current_strength": 46,
+      "cases": 1096,
+      "cases_per_officer": 23.8
+     },
+     {
+      "station_id": "BLR-U-PS12",
+      "station": "Madiwala",
+      "district_id": "BLR-U",
+      "current_strength": 48,
+      "cases": 1096,
+      "cases_per_officer": 22.8
+     },
+     {
+      "station_id": "BLR-U-PS14",
+      "station": "Peenya",
+      "district_id": "BLR-U",
+      "current_strength": 47,
+      "cases": 1064,
+      "cases_per_officer": 22.6
+     },
+     {
+      "station_id": "BLR-U-PS13",
+      "station": "Vijayanagar",
+      "district_id": "BLR-U",
+      "current_strength": 60,
+      "cases": 1139,
+      "cases_per_officer": 19.0
+     }
+    ]
+   },
+   "payload": {
+    "stations": [
+     {
+      "station_id": "BLR-U-PS05",
+      "station": "Koramangala",
+      "district_id": "BLR-U",
+      "current_strength": 35,
+      "cases": 1020,
+      "cases_per_officer": 29.1
+     },
+     {
+      "station_id": "BLR-U-PS07",
+      "station": "Electronic City",
+      "district_id": "BLR-U",
+      "current_strength": 46,
+      "cases": 1096,
+      "cases_per_officer": 23.8
+     },
+     {
+      "station_id": "BLR-U-PS12",
+      "station": "Madiwala",
+      "district_id": "BLR-U",
+      "current_strength": 48,
+      "cases": 1096,
+      "cases_per_officer": 22.8
+     },
+     {
+      "station_id": "BLR-U-PS14",
+      "station": "Peenya",
+      "district_id": "BLR-U",
+      "current_strength": 47,
+      "cases": 1064,
+      "cases_per_officer": 22.6
+     },
+     {
+      "station_id": "BLR-U-PS13",
+      "station": "Vijayanagar",
+      "district_id": "BLR-U",
+      "current_strength": 60,
+      "cases": 1139,
+      "cases_per_officer": 19.0
+     },
+     {
+      "station_id": "BLR-U-PS03",
+      "station": "Commercial Street",
+      "district_id": "BLR-U",
+      "current_strength": 66,
+      "cases": 1103,
+      "cases_per_officer": 16.7
+     },
+     {
+      "station_id": "BLR-U-PS06",
+      "station": "Whitefield",
+      "district_id": "BLR-U",
+      "current_strength": 74,
+      "cases": 1137,
+      "cases_per_officer": 15.4
+     },
+     {
+      "station_id": "BLR-U-PS01",
+      "station": "Cubbon Park",
+      "district_id": "BLR-U",
+      "current_strength": 77,
+      "cases": 1048,
+      "cases_per_officer": 13.6
+     },
+     {
+      "station_id": "BLR-U-PS09",
+      "station": "Jayanagar",
+      "district_id": "BLR-U",
+      "current_strength": 87,
+      "cases": 1085,
+      "cases_per_officer": 12.5
+     },
+     {
+      "station_id": "BLR-U-PS11",
+      "station": "KR Puram",
+      "district_id": "BLR-U",
+      "current_strength": 85,
+      "cases": 997,
+      "cases_per_officer": 11.7
+     },
+     {
+      "station_id": "BLR-U-PS08",
+      "station": "Banashankari",
+      "district_id": "BLR-U",
+      "current_strength": 94,
+      "cases": 1086,
+      "cases_per_officer": 11.6
+     },
+     {
+      "station_id": "BLR-U-PS10",
+      "station": "Yeshwanthpur",
+      "district_id": "BLR-U",
+      "current_strength": 106,
+      "cases": 1097,
+      "cases_per_officer": 10.3
+     },
+     {
+      "station_id": "BLR-U-PS02",
+      "station": "Halasuru Gate",
+      "district_id": "BLR-U",
+      "current_strength": 116,
+      "cases": 1084,
+      "cases_per_officer": 9.3
+     },
+     {
+      "station_id": "BLR-U-PS04",
+      "station": "Indiranagar",
+      "district_id": "BLR-U",
+      "current_strength": 135,
+      "cases": 1136,
+      "cases_per_officer": 8.4
+     }
+    ]
+   },
+   "audit_ref": "seq:4:10a41eb8b0fe",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "what is the BNS equivalent of IPC 420": {
+   "supported": true,
+   "template_id": "bns_section_lookup",
+   "question": "what is the BNS equivalent of IPC 420",
+   "lang": "en",
+   "answer": "IPC 420 — Cheating. Equivalent: BNS-318. Cognizable: True.",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "statute lookup (RAG path in prod)",
+    "query": "SELECT ... FROM master_statute_section WHERE code=?",
+    "params": null,
+    "n": 1,
+    "resolved_slots": {
+     "section": "IPC 420"
+    },
+    "sample_rows": [
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "ipc_equivalent": "420",
+      "bns_equivalent": "BNS-318",
+      "cognizable": "True",
+      "limitation_days": "90"
+     }
+    ]
+   },
+   "payload": {
+    "matches": [
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "ipc_equivalent": "420",
+      "bns_equivalent": "BNS-318",
+      "cognizable": "True",
+      "limitation_days": "90"
+     }
+    ],
+    "query_text": "IPC 420"
+   },
+   "audit_ref": "seq:5:e3a96b3355a0",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "correlate property crime with youth unemployment across districts": {
+   "supported": true,
+   "template_id": "socio_economic_correlation",
+   "question": "correlate property crime with youth unemployment across districts",
+   "lang": "en",
+   "answer": "Pearson r = -0.55 (moderate negative correlation) between all crime rate and youth_unemployment_pct across 17 districts.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=17)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Correlation is NOT causation."
+   ],
+   "provenance": {
+    "method": "correlation",
+    "query": "per-district crime rate vs youth_unemployment_pct; Pearson r",
+    "params": null,
+    "n": 17,
+    "resolved_slots": {
+     "socio_indicator": "youth_unemployment_pct"
+    },
+    "sample_rows": [
+     {
+      "indicator": "youth_unemployment_pct",
+      "category": null,
+      "per_capita": true,
+      "pearson_r": -0.55,
+      "n_districts": 17,
+      "interpretation": "moderate negative correlation",
+      "caveat": "Correlation, NOT causation; over REPORTED crime (reporting varies by area).",
+      "points": [
+       {
+        "district": "Dakshina Kannada",
+        "crime_rate": 138.97,
+        "indicator_value": 8.4,
+        "count": 2904
+       },
+       {
+        "district": "Udupi",
+        "crime_rate": 129.02,
+        "indicator_value": 8.9,
+        "count": 1519
+       },
+       {
+        "district": "Bengaluru Urban",
+        "crime_rate": 157.85,
+        "indicator_value": 9.1,
+        "count": 15188
+       },
+       {
+        "district": "Mysuru",
+        "crime_rate": 135.95,
+        "indicator_value": 10.2,
+        "count": 4080
+       },
+       {
+        "district": "Dharwad",
+        "crime_rate": 143.47,
+        "indicator_value": 10.6,
+        "count": 2650
+       },
+       {
+        "district": "Shivamogga",
+        "crime_rate": 130.25,
+        "indicator_value": 10.9,
+        "count": 2283
+       },
+       {
+        "district": "Bengaluru Rural",
+        "crime_rate": 129.68,
+        "indicator_value": 11.4,
+        "count": 1285
+       },
+       {
+        "district": "Davanagere",
+        "crime_rate": 132.92,
+        "indicator_value": 11.6,
+        "count": 2586
+       },
+       {
+        "district": "Hassan",
+        "crime_rate": 128.52,
+        "indicator_value": 11.7,
+        "count": 2283
+       },
+       {
+        "district": "Tumakuru",
+        "crime_rate": 126.95,
+        "indicator_value": 11.8,
+        "count": 3401
+       },
+       {
+        "district": "Ramanagara",
+        "crime_rate": 134.3,
+        "indicator_value": 12.0,
+        "count": 1454
+       },
+       {
+        "district": "Belagavi",
+        "crime_rate": 127.44,
+        "indicator_value": 12.1,
+        "count": 6091
+       },
+       {
+        "district": "Mandya",
+        "crime_rate": 129.42,
+        "indicator_value": 12.3,
+        "count": 2337
+       },
+       {
+        "district": "Ballari",
+        "crime_rate": 135.77,
+        "indicator_value": 12.7,
+        "count": 3330
+       },
+       {
+        "district": "Vijayapura",
+        "crime_rate": 129.01,
+        "indicator_value": 13.2,
+        "count": 2809
+       },
+       {
+        "district": "Kalaburagi",
+        "crime_rate": 131.43,
+        "indicator_value": 13.8,
+        "count": 3373
+       },
+       {
+        "district": "Raichur",
+        "crime_rate": 125.83,
+        "indicator_value": 14.1,
+        "count": 2427
+       }
+      ]
+     }
+    ]
+   },
+   "payload": {
+    "indicator": "youth_unemployment_pct",
+    "category": null,
+    "per_capita": true,
+    "pearson_r": -0.55,
+    "n_districts": 17,
+    "interpretation": "moderate negative correlation",
+    "caveat": "Correlation, NOT causation; over REPORTED crime (reporting varies by area).",
+    "points": [
+     {
+      "district": "Dakshina Kannada",
+      "crime_rate": 138.97,
+      "indicator_value": 8.4,
+      "count": 2904
+     },
+     {
+      "district": "Udupi",
+      "crime_rate": 129.02,
+      "indicator_value": 8.9,
+      "count": 1519
+     },
+     {
+      "district": "Bengaluru Urban",
+      "crime_rate": 157.85,
+      "indicator_value": 9.1,
+      "count": 15188
+     },
+     {
+      "district": "Mysuru",
+      "crime_rate": 135.95,
+      "indicator_value": 10.2,
+      "count": 4080
+     },
+     {
+      "district": "Dharwad",
+      "crime_rate": 143.47,
+      "indicator_value": 10.6,
+      "count": 2650
+     },
+     {
+      "district": "Shivamogga",
+      "crime_rate": 130.25,
+      "indicator_value": 10.9,
+      "count": 2283
+     },
+     {
+      "district": "Bengaluru Rural",
+      "crime_rate": 129.68,
+      "indicator_value": 11.4,
+      "count": 1285
+     },
+     {
+      "district": "Davanagere",
+      "crime_rate": 132.92,
+      "indicator_value": 11.6,
+      "count": 2586
+     },
+     {
+      "district": "Hassan",
+      "crime_rate": 128.52,
+      "indicator_value": 11.7,
+      "count": 2283
+     },
+     {
+      "district": "Tumakuru",
+      "crime_rate": 126.95,
+      "indicator_value": 11.8,
+      "count": 3401
+     },
+     {
+      "district": "Ramanagara",
+      "crime_rate": 134.3,
+      "indicator_value": 12.0,
+      "count": 1454
+     },
+     {
+      "district": "Belagavi",
+      "crime_rate": 127.44,
+      "indicator_value": 12.1,
+      "count": 6091
+     },
+     {
+      "district": "Mandya",
+      "crime_rate": 129.42,
+      "indicator_value": 12.3,
+      "count": 2337
+     },
+     {
+      "district": "Ballari",
+      "crime_rate": 135.77,
+      "indicator_value": 12.7,
+      "count": 3330
+     },
+     {
+      "district": "Vijayapura",
+      "crime_rate": 129.01,
+      "indicator_value": 13.2,
+      "count": 2809
+     },
+     {
+      "district": "Kalaburagi",
+      "crime_rate": 131.43,
+      "indicator_value": 13.8,
+      "count": 3373
+     },
+     {
+      "district": "Raichur",
+      "crime_rate": 125.83,
+      "indicator_value": 14.1,
+      "count": 2427
+     }
+    ]
+   },
+   "audit_ref": "seq:6:601347645697",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "how many thefts in Bengaluru last month": {
+   "supported": true,
+   "template_id": "crime_count",
+   "question": "how many thefts in Bengaluru last month",
+   "lang": "en",
+   "answer": "37 matching FIR(s) for CAT-THEFT in BLR-U.",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL aggregate (COUNT)",
+    "query": "SELECT COUNT(*) n FROM fir WHERE 1=1 AND category_id=? AND district_id=? AND event_ts>=? AND event_ts<=?",
+    "params": [
+     "CAT-THEFT",
+     "BLR-U",
+     "2025-12-01",
+     "2025-12-31 23:59"
+    ],
+    "n": 37,
+    "resolved_slots": {
+     "district_id": "BLR-U",
+     "category_id": "CAT-THEFT",
+     "period": "last_month"
+    },
+    "sample_rows": [
+     {
+      "count": 37
+     }
+    ]
+   },
+   "payload": {
+    "count": 37
+   },
+   "audit_ref": "seq:7:93e249562beb",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "where is chain snatching spiking right now": {
+   "supported": true,
+   "template_id": "emerging_trend_alert",
+   "question": "where is chain snatching spiking right now",
+   "lang": "en",
+   "answer": "No emerging spikes above threshold.",
+   "confidence": 0.1,
+   "confidence_band": "low",
+   "confidence_reasons": [
+    "no matching records found"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction."
+   ],
+   "provenance": {
+    "method": "statistical anomaly (z-score)",
+    "query": "monthly counts vs per-series baseline (mean + k*std)",
+    "params": null,
+    "n": 0,
+    "resolved_slots": {
+     "category_id": "CAT-CHAIN"
+    },
+    "sample_rows": []
+   },
+   "payload": {
+    "alerts": []
+   },
+   "audit_ref": "seq:8:2f1c4a6bbc16",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "show crime in Bangalore": {
+   "supported": true,
+   "needs_disambiguation": true,
+   "template_id": "crime_count",
+   "disambiguation_question": "Which Bengaluru — City, Urban, or Rural?",
+   "router_confidence": 0.55
+  },
+  "will Ramesh commit a crime next week": {
+   "supported": false,
+   "message": "Not answerable from verified crime-analytics templates.",
+   "template_id": "OUT_OF_SCOPE",
+   "router_confidence": 0.9
+  }
+ },
+ "copilot_examples": {
+  "Manjunath Murthy": {
+   "accused": "Manjunath Murthy",
+   "found": true,
+   "current_case": {
+    "fir_id": "TMK-2024-000067",
+    "category": "Assault / hurt",
+    "district_id": "TMK",
+    "station_id": "TMK-PS02",
+    "event_ts": "2024-09-16 04:26",
+    "status": "under_investigation",
+    "narrative": "Tumakuru Rural hattira 04:26 ge vaagvaada nadedu, Basavaraj Rao iron rod ninda hoDedu gaaya maaDiddaare endu Basavaraj Kulkarni dooru neeDiddaare."
+   },
+   "prior_record": {
+    "total_firs": 7,
+    "prior_count": 6,
+    "priors": [
+     {
+      "fir_id": "BLR-U-2025-027738",
+      "category_id": "CAT-MVTHEFT",
+      "district_id": "BLR-U",
+      "event_ts": "2025-09-07 01:51",
+      "status": "closed_undetected"
+     },
+     {
+      "fir_id": "BLR-U-2024-051344",
+      "category_id": "CAT-CYBER",
+      "district_id": "BLR-U",
+      "event_ts": "2024-08-18 22:48",
+      "status": "closed_undetected"
+     },
+     {
+      "fir_id": "MYS-2024-057075",
+      "category_id": "CAT-ROB",
+      "district_id": "MYS",
+      "event_ts": "2024-02-19 16:06",
+      "status": "closed_undetected"
+     },
+     {
+      "fir_id": "DWD-2023-021062",
+      "category_id": "CAT-CHAIN",
+      "district_id": "DWD",
+      "event_ts": "2023-10-01 05:10",
+      "status": "under_investigation"
+     },
+     {
+      "fir_id": "DK-2023-004065",
+      "category_id": "CAT-ROB",
+      "district_id": "DK",
+      "event_ts": "2023-07-08 03:34",
+      "status": "closed_undetected"
+     },
+     {
+      "fir_id": "BLR-U-2023-037522",
+      "category_id": "CAT-THEFT",
+      "district_id": "BLR-U",
+      "event_ts": "2023-04-27 08:56",
+      "status": "closed_undetected"
+     }
+    ]
+   },
+   "co_accused": [
+    {
+     "name": "Manjunatha Murthy",
+     "shared_cases": 2
+    },
+    {
+     "name": "Basavraj Acharya",
+     "shared_cases": 1
+    },
+    {
+     "name": "Basavraj Rao",
+     "shared_cases": 1
+    },
+    {
+     "name": "Manju Nath Murthy",
+     "shared_cases": 1
+    },
+    {
+     "name": "Nagaraj Rao",
+     "shared_cases": 1
+    },
+    {
+     "name": "Nethra Hegde",
+     "shared_cases": 1
+    }
+   ],
+   "suggested_sections": [
+    {
+     "statute": "IPC",
+     "code": "323",
+     "title": "Voluntarily causing hurt",
+     "bns_equivalent": "BNS-115",
+     "ipc_equivalent": "323"
+    },
+    {
+     "statute": "IPC",
+     "code": "324",
+     "title": "Hurt by dangerous weapon",
+     "bns_equivalent": "BNS-118",
+     "ipc_equivalent": "324"
+    },
+    {
+     "statute": "IPC",
+     "code": "504",
+     "title": "Intentional insult / provoke breach",
+     "bns_equivalent": "BNS-352",
+     "ipc_equivalent": "504"
+    },
+    {
+     "statute": "IPC",
+     "code": "506",
+     "title": "Criminal intimidation",
+     "bns_equivalent": "BNS-351",
+     "ipc_equivalent": "506"
+    }
+   ],
+   "limitation_clock": {
+    "registered": "2024-09-18",
+    "limitation_days": 60,
+    "chargesheet_deadline": "2024-11-17",
+    "as_of": "2024-10-28",
+    "days_remaining": 20,
+    "status": "on track"
+   },
+   "disclaimer": "Decision-support only. Verify every section and identity; requires human confirmation before filing. A wrong identity match is a DPDP harm — confirm the accused."
+  }
+ },
+ "absconder": {
+  "Bengaluru Urban": {
+   "district": "BLR-U",
+   "as_of": "2026-06-09",
+   "watch_list": [
+    {
+     "name": "Yogesh Desai",
+     "open_cases": 6,
+     "categories": "CAT-ROB,CAT-FRAUD,CAT-HURT,CAT-BURGL,CAT-CYBER"
+    },
+    {
+     "name": "Sushma Gowda",
+     "open_cases": 5,
+     "categories": "CAT-HURT,CAT-ROB,CAT-INTIM,CAT-MVTHEFT"
+    },
+    {
+     "name": "Nagaraj Naik",
+     "open_cases": 5,
+     "categories": "CAT-ATTMUR,CAT-CHAIN,CAT-MVTHEFT,CAT-HURT,CAT-THEFT"
+    },
+    {
+     "name": "Santosh Kulkarni",
+     "open_cases": 5,
+     "categories": "CAT-MVTHEFT,CAT-NDPS,CAT-ATTMUR,CAT-DOWRY,CAT-WOMEN"
+    },
+    {
+     "name": "Lokesh Desai",
+     "open_cases": 5,
+     "categories": "CAT-MVTHEFT,CAT-NDPS,CAT-MURDER,CAT-FRAUD"
+    },
+    {
+     "name": "Prakash Hegde",
+     "open_cases": 5,
+     "categories": "CAT-ROB,CAT-DOWRY,CAT-CHAIN,CAT-HURT"
+    },
+    {
+     "name": "Ravi Bhat",
+     "open_cases": 5,
+     "categories": "CAT-FRAUD,CAT-MISSING,CAT-THEFT,CAT-CYBER,CAT-MVTHEFT"
+    },
+    {
+     "name": "Sushma Poojary",
+     "open_cases": 5,
+     "categories": "CAT-CYBER,CAT-NDPS,CAT-FRAUD,CAT-WOMEN,CAT-INTIM"
+    },
+    {
+     "name": "Yogesh Poojary",
+     "open_cases": 5,
+     "categories": "CAT-ROB,CAT-MVTHEFT,CAT-MISSING"
+    },
+    {
+     "name": "Basavaraj Hegde",
+     "open_cases": 5,
+     "categories": "CAT-MVTHEFT,CAT-CHAIN,CAT-THEFT,CAT-NDPS"
+    },
+    {
+     "name": "Mahadeva Shetty",
+     "open_cases": 4,
+     "categories": "CAT-THEFT,CAT-WOMEN,CAT-DOWRY,CAT-MVTHEFT"
+    },
+    {
+     "name": "Divya Patil",
+     "open_cases": 4,
+     "categories": "CAT-MVTHEFT,CAT-CHAIN,CAT-INTIM,CAT-WOMEN"
+    }
+   ],
+   "count": 12,
+   "disclaimer": "Open-case repeat names (pre entity-resolution); for briefing support, not a watch order. Confirm identities before any action."
+  }
+ },
+ "audit": {
+  "recent": [
+   {
+    "seq": 8,
+    "ts": "2026-06-08T19:54:15.427835Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "where is chain snatching spiking right now",
+    "template_id": "emerging_trend_alert",
+    "confidence": 0.1,
+    "fairness_action": "annotate",
+    "row_hash": "2f1c4a6bbc164fabeab50ecad80c250e904015f144084fd84d8d29555d79d71b"
+   },
+   {
+    "seq": 7,
+    "ts": "2026-06-08T19:54:15.394586Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "93e249562beb7e52021d31bed3ef258fc3c49394d118132ef830e04aac72cdfd"
+   },
+   {
+    "seq": 6,
+    "ts": "2026-06-08T19:54:15.334287Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "correlate property crime with youth unemployment across districts",
+    "template_id": "socio_economic_correlation",
+    "confidence": 0.85,
+    "fairness_action": "none",
+    "row_hash": "601347645697651d0f826dfab7421a411d7f51cfc0551aab374402e51b03082a"
+   },
+   {
+    "seq": 5,
+    "ts": "2026-06-08T19:54:15.276556Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "what is the BNS equivalent of IPC 420",
+    "template_id": "bns_section_lookup",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "e3a96b3355a09c99a44b11d1ee92868440483893691219a6a045041cb12bd9eb"
+   },
+   {
+    "seq": 4,
+    "ts": "2026-06-08T19:54:15.272453Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "which stations are overloaded in Bengaluru",
+    "template_id": "station_resource_load",
+    "confidence": 0.85,
+    "fairness_action": "none",
+    "row_hash": "10a41eb8b0fe6d6648959642fae129e0f13da156e8ea102a84d1b29995392017"
+   },
+   {
+    "seq": 3,
+    "ts": "2026-06-08T19:54:15.264024Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show the network around TID002350",
+    "template_id": "co_offender_network",
+    "confidence": 0.85,
+    "fairness_action": "none",
+    "row_hash": "2ea140032c52c0296f5cdae6bc6ba8641f5d1855fed35268cf10d262144f5693"
+   },
+   {
+    "seq": 2,
+    "ts": "2026-06-08T19:54:14.534409Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "trend of cybercrime in Bengaluru over the last year",
+    "template_id": "crime_trend_over_time",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "d922cb579ecbd01ad54d83e1beed473deb799d00499a2297a06e2dc460f11c47"
+   },
+   {
+    "seq": 1,
+    "ts": "2026-06-08T19:54:14.434963Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show chain snatching hotspots in Mysuru last quarter",
+    "template_id": "hotspot_by_area_time",
+    "confidence": 0.85,
+    "fairness_action": "annotate",
+    "row_hash": "37a6e12a4fe151e3fab34dea048b4212bf0e3b6291d8da7b64d882ef280a35f0"
+   }
+  ],
+  "verify": {
+   "entries": 8,
+   "intact": true,
+   "broken_seqs": []
+  }
+ }
+}
