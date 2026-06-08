@@ -199,9 +199,33 @@ def evaluate(clusters: Dict[str, List[str]], by_id: dict) -> dict:
             "true_pairs": true_pairs}
 
 
+def persist(ds, res) -> tuple:
+    """Write canonical_entity + (reversible) entity_alias back into the store so downstream
+    queries (chargesheet co-pilot, network) resolve to ONE real person, not a name."""
+    from collections import Counter
+    con = ds.con
+    con.execute("DROP TABLE IF EXISTS entity_alias")
+    con.execute("DROP TABLE IF EXISTS canonical_entity")
+    con.execute("CREATE TABLE entity_alias (raw_person_id TEXT, canonical_id TEXT)")
+    con.execute("CREATE TABLE canonical_entity (canonical_id TEXT, best_name TEXT, n_records INTEGER)")
+    alias_rows, canon_rows = [], []
+    for root, members in res["clusters"].items():
+        best = Counter(res["by_id"][m]["name"] for m in members).most_common(1)[0][0]
+        canon_rows.append((root, best, len(members)))
+        for m in members:
+            alias_rows.append((m, root))
+    con.executemany("INSERT INTO entity_alias VALUES (?,?)", alias_rows)
+    con.executemany("INSERT INTO canonical_entity VALUES (?,?,?)", canon_rows)
+    con.execute("CREATE INDEX ix_alias_raw ON entity_alias(raw_person_id)")
+    con.execute("CREATE INDEX ix_alias_canon ON entity_alias(canonical_id)")
+    con.commit()
+    return len(alias_rows), len(canon_rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(_HERE, "data", "crime.db"))
+    ap.add_argument("--write", action="store_true", help="persist canonical_entity + entity_alias to the DB")
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     import time
@@ -217,6 +241,9 @@ def main():
     print(f"  pairwise recall      : {metrics['pairwise_recall']}")
     print(f"  pairwise F1          : {metrics['pairwise_f1']}")
     print(f"  human-review queue   : {len(res['review_queue']):,} mid-confidence pairs (not auto-merged)")
+    if args.write:
+        na, nc = persist(ds, res)
+        print(f"  persisted            : {nc:,} canonical entities, {na:,} alias edges -> DB")
     ds.close()
 
 
