@@ -1,0 +1,52 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Node / JS ---
+node_modules/
+dist/
+build/
+.next/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# --- Secrets / config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+catalyst-config.json
+.catalyst/
+
+# --- Models & large artifacts (never commit weights) ---
+*.bin
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.ckpt
+models/
+model_cache/
+huggingface/
+
+# --- Generated data (large; regenerate from the generator) ---
+data-generator/output/
+*.parquet
+*.sqlite
+data/*.csv
+!data/sample/*.csv
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

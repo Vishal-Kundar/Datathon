@@ -1,0 +1,9 @@
+# The generator itself uses ONLY the Python standard library (3.9+) — no install needed.
+# Listed here for the downstream tooling we'll add next to this folder:
+#   - loading into Catalyst Data Store
+#   - entity-resolution evaluation against _validation_entity_truth.csv
+#
+# (uncomment as we add the loaders/eval scripts)
+# rapidfuzz>=3.0        # Indic-aware fuzzy/phonetic entity matching
+# pandas>=2.0           # quick analysis / validation
+# requests>=2.31        # Catalyst Data Store bulk import
