@@ -1,0 +1,22 @@
+# --- always needed (mock + real) ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.0
+
+# --- real model serving (KANNADA_IMPL=real) ---
+# Exact pins finalized from the serving-recipes research; install per-role to keep
+# each AppSail container's image/memory small.
+#
+# MT (IndicTrans2 distilled, CTranslate2 int8) + NER (IndicNER):
+#   ctranslate2>=4.0
+#   transformers>=4.40
+#   sentencepiece
+#   IndicTransToolkit        # REQUIRED preprocessing for IndicTrans2
+#   torch --index-url https://download.pytorch.org/whl/cpu   # CPU-only wheel
+#
+# ASR (lowest-latency CPU path):
+#   faster-whisper>=1.0      # CTranslate2-backed; int8 on CPU
+#   soundfile
+#
+# TTS (IndicF5, or lighter fallback):
+#   (filled from recipe — IndicF5 deps / VITS fallback)
