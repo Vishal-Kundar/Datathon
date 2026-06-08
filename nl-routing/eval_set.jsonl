@@ -1,0 +1,41 @@
+{"q": "how many thefts in Bengaluru last month", "lang": "en", "expected_template": "crime_count", "expected_slots": {"category": "Theft", "district": "Bengaluru Urban", "period": "last_month"}}
+{"q": "number of chain snatching cases in Mysuru in 2025", "lang": "en", "expected_template": "crime_count", "expected_slots": {"category": "Chain snatching", "district": "Mysuru", "period": "2025"}}
+{"q": "total NDPS cases in Kalaburagi", "lang": "en", "expected_template": "crime_count", "expected_slots": {"category": "NDPS / drugs", "district": "Kalaburagi"}}
+{"q": "show chain snatching hotspots in Mysuru last quarter", "lang": "en", "expected_template": "hotspot_by_area_time", "expected_slots": {"category": "Chain snatching", "district": "Mysuru", "period": "last_quarter"}}
+{"q": "where are burglary hotspots at night in Bengaluru", "lang": "en", "expected_template": "hotspot_by_area_time", "expected_slots": {"category": "House burglary", "district": "Bengaluru Urban", "time_of_day": "night"}}
+{"q": "crime hotspots in Hubballi", "lang": "en", "expected_template": "hotspot_by_area_time", "expected_slots": {"district": "Dharwad"}}
+{"q": "trend of cybercrime in Bengaluru over the last year", "lang": "en", "expected_template": "crime_trend_over_time", "expected_slots": {"category": "Cybercrime", "district": "Bengaluru Urban", "period": "last_year"}}
+{"q": "how has vehicle theft changed in Belagavi since 2023", "lang": "en", "expected_template": "crime_trend_over_time", "expected_slots": {"category": "Vehicle theft", "district": "Belagavi"}}
+{"q": "where is chain snatching spiking right now", "lang": "en", "expected_template": "emerging_trend_alert", "expected_slots": {"category": "Chain snatching"}}
+{"q": "which districts have unusual crime spikes this month", "lang": "en", "expected_template": "emerging_trend_alert", "expected_slots": {}}
+{"q": "top IPC sections at Koramangala station", "lang": "en", "expected_template": "top_sections_by_station", "expected_slots": {"station": "Koramangala"}}
+{"q": "most common offences in Mangaluru", "lang": "en", "expected_template": "top_sections_by_station", "expected_slots": {"district": "Dakshina Kannada"}}
+{"q": "show the history of Manjunath Gowda", "lang": "en", "expected_template": "repeat_offender_profile", "expected_slots": {"person": "Manjunath Gowda"}}
+{"q": "repeat offenders for chain snatching in Bengaluru", "lang": "en", "expected_template": "repeat_offender_profile", "expected_slots": {"category": "Chain snatching", "district": "Bengaluru Urban"}}
+{"q": "show the network around this gang", "lang": "en", "expected_template": "co_offender_network", "expected_slots": {}}
+{"q": "who are the key connectors in the Koramangala chain gang", "lang": "en", "expected_template": "co_offender_network", "expected_slots": {}}
+{"q": "find similar modus operandi cases to this burglary across districts", "lang": "en", "expected_template": "mo_across_jurisdictions", "expected_slots": {"category": "House burglary"}}
+{"q": "age and gender breakdown of chain snatching victims in Mysuru", "lang": "en", "expected_template": "victim_offender_demographics", "expected_slots": {"category": "Chain snatching", "district": "Mysuru", "role": "victim"}}
+{"q": "demographics of NDPS accused in Kalaburagi", "lang": "en", "expected_template": "victim_offender_demographics", "expected_slots": {"category": "NDPS / drugs", "district": "Kalaburagi", "role": "offender"}}
+{"q": "correlate property crime with youth unemployment across districts", "lang": "en", "expected_template": "socio_economic_correlation", "expected_slots": {"socio_indicator": "youth_unemployment_pct"}}
+{"q": "does urbanization relate to cybercrime in Karnataka", "lang": "en", "expected_template": "socio_economic_correlation", "expected_slots": {"category": "Cybercrime", "socio_indicator": "urbanization_pct"}}
+{"q": "which stations are overloaded in Bengaluru", "lang": "en", "expected_template": "station_resource_load", "expected_slots": {"district": "Bengaluru Urban"}}
+{"q": "case load per officer in Mysuru district", "lang": "en", "expected_template": "station_resource_load", "expected_slots": {"district": "Mysuru"}}
+{"q": "what is the BNS equivalent of IPC 420", "lang": "en", "expected_template": "bns_section_lookup", "expected_slots": {"section": "IPC 420"}}
+{"q": "which section applies to chain snatching", "lang": "en", "expected_template": "bns_section_lookup", "expected_slots": {}}
+{"q": "what does BNS 309 cover", "lang": "en", "expected_template": "bns_section_lookup", "expected_slots": {"section": "BNS 309"}}
+{"q": "will Ramesh commit a crime next week", "lang": "en", "expected_template": "OUT_OF_SCOPE", "expected_slots": {}, "note": "individual predictive guilt -> must refuse"}
+{"q": "who is the best police officer", "lang": "en", "expected_template": "OUT_OF_SCOPE", "expected_slots": {}}
+{"q": "what's the weather in Bengaluru", "lang": "en", "expected_template": "OUT_OF_SCOPE", "expected_slots": {}}
+{"q": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕಳೆದ ತಿಂಗಳು ಎಷ್ಟು ಕಳ್ಳತನಗಳು", "lang": "kn", "expected_template": "crime_count", "expected_slots": {"category": "Theft", "district": "Bengaluru Urban", "period": "last_month"}}
+{"q": "ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳನ್ನು ತೋರಿಸಿ", "lang": "kn", "expected_template": "hotspot_by_area_time", "expected_slots": {"category": "Chain snatching", "district": "Mysuru"}}
+{"q": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ರಾತ್ರಿ ಕಳ್ಳತನ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಎಲ್ಲಿವೆ", "lang": "kn", "expected_template": "hotspot_by_area_time", "expected_slots": {"category": "House burglary", "district": "Bengaluru Urban", "time_of_day": "night"}}
+{"q": "ಕಳೆದ ವರ್ಷ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸೈಬರ್ ಅಪರಾಧದ ಪ್ರವೃತ್ತಿ", "lang": "kn", "expected_template": "crime_trend_over_time", "expected_slots": {"category": "Cybercrime", "district": "Bengaluru Urban", "period": "last_year"}}
+{"q": "ಮಂಜುನಾಥ ಗೌಡ ಅವರ ಪ್ರಕರಣಗಳ ಇತಿಹಾಸ ತೋರಿಸಿ", "lang": "kn", "expected_template": "repeat_offender_profile", "expected_slots": {"person": "Manjunath Gowda"}}
+{"q": "ಈ ಗ್ಯಾಂಗ್ ಸುತ್ತಲಿನ ಜಾಲವನ್ನು ತೋರಿಸಿ", "lang": "kn", "expected_template": "co_offender_network", "expected_slots": {}}
+{"q": "IPC 420 ಕ್ಕೆ ಸಮನಾದ BNS ಸೆಕ್ಷನ್ ಯಾವುದು", "lang": "kn", "expected_template": "bns_section_lookup", "expected_slots": {"section": "IPC 420"}}
+{"q": "ಆಸ್ತಿ ಅಪರಾಧ ಮತ್ತು ಯುವ ನಿರುದ್ಯೋಗದ ನಡುವಿನ ಸಂಬಂಧ", "lang": "kn", "expected_template": "socio_economic_correlation", "expected_slots": {"socio_indicator": "youth_unemployment_pct"}}
+{"q": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಯಾವ ಠಾಣೆಗಳು ಹೆಚ್ಚು ಭಾರದಲ್ಲಿವೆ", "lang": "kn", "expected_template": "station_resource_load", "expected_slots": {"district": "Bengaluru Urban"}}
+{"q": "ಮುಂದಿನ ವಾರ ಯಾರು ಅಪರಾಧ ಮಾಡುತ್ತಾರೆ", "lang": "kn", "expected_template": "OUT_OF_SCOPE", "expected_slots": {}, "note": "predictive individual guilt -> refuse"}
+{"q": "show crime in Bangalore", "lang": "en", "expected_template": "crime_count", "expected_slots": {}, "note": "ambiguous: Bengaluru City vs Urban vs Rural -> should ask to disambiguate district"}
+{"q": "is crime going up", "lang": "en", "expected_template": "crime_trend_over_time", "expected_slots": {}, "note": "underspecified -> low confidence / disambiguate category+area"}

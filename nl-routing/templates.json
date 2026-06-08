@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "description": "Verified analytics template catalog — the allow-list that BOUNDS the NL layer. The LLM may only CLASSIFY a question to one of these template_ids and fill typed slots; it never authors a query. Shared source of truth for the Python routing-eval harness and the Node runtime.",
+  "slot_types": {
+    "district": "a Karnataka district name -> validated against master_district",
+    "station": "a police station name -> validated against master_police_station",
+    "category": "a crime category -> validated against master_crime_category",
+    "period": "a time window phrase: last_month | last_quarter | last_year | YYYY | YYYY-Qn | date range",
+    "person": "a person name or entity reference",
+    "section": "an IPC/BNS/special-act section code",
+    "demographic_dim": "age_band | gender | social_category | occupation",
+    "socio_indicator": "urbanization_pct | literacy_pct | per_capita_income_idx | youth_unemployment_pct | population"
+  },
+  "templates": [
+    {
+      "id": "crime_count",
+      "name": "Crime count",
+      "family": "pattern",
+      "description": "Count of incidents of a crime category in an area and/or time window.",
+      "slots": {"category": {"required": false}, "district": {"required": false}, "station": {"required": false}, "period": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": false,
+      "examples": {
+        "en": ["how many thefts in Bengaluru last month", "number of chain snatching cases in Mysuru in 2025", "total NDPS cases in Kalaburagi"],
+        "kn": ["ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕಳೆದ ತಿಂಗಳು ಎಷ್ಟು ಕಳ್ಳತನಗಳು", "ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಪ್ರಕರಣಗಳ ಸಂಖ್ಯೆ"]
+      }
+    },
+    {
+      "id": "hotspot_by_area_time",
+      "name": "Hotspots by area & time",
+      "family": "hotspot_temporal",
+      "description": "Spatiotemporal crime hotspots for a category, optionally by time-of-day/period, for mapping.",
+      "slots": {"category": {"required": false}, "district": {"required": false}, "period": {"required": false}, "time_of_day": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["show chain snatching hotspots in Mysuru last quarter", "where are burglary hotspots at night in Bengaluru", "crime hotspots in Hubballi"],
+        "kn": ["ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳನ್ನು ತೋರಿಸಿ", "ಬೆಂಗಳೂರಿನಲ್ಲಿ ರಾತ್ರಿ ಕಳ್ಳತನ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಎಲ್ಲಿವೆ"]
+      }
+    },
+    {
+      "id": "crime_trend_over_time",
+      "name": "Crime trend over time",
+      "family": "pattern",
+      "description": "Time series / trend of a crime category in an area over a period.",
+      "slots": {"category": {"required": false}, "district": {"required": false}, "period": {"required": true}},
+      "routes_to": "analytics", "fairness_flag": false,
+      "examples": {
+        "en": ["trend of cybercrime in Bengaluru over the last year", "how has vehicle theft changed in Belagavi since 2023"],
+        "kn": ["ಕಳೆದ ವರ್ಷ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸೈಬರ್ ಅಪರಾಧದ ಪ್ರವೃತ್ತಿ"]
+      }
+    },
+    {
+      "id": "emerging_trend_alert",
+      "name": "Emerging trend / spike alert",
+      "family": "hotspot_temporal",
+      "description": "Where a crime category is spiking now vs its historical baseline (red-zone alerts).",
+      "slots": {"category": {"required": false}, "district": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["where is chain snatching spiking right now", "which districts have unusual crime spikes this month"],
+        "kn": ["ಈಗ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಎಲ್ಲಿ ಹೆಚ್ಚಾಗುತ್ತಿದೆ"]
+      }
+    },
+    {
+      "id": "top_sections_by_station",
+      "name": "Top sections by station",
+      "family": "pattern",
+      "description": "Most-cited IPC/BNS sections at a station or district.",
+      "slots": {"station": {"required": false}, "district": {"required": false}, "period": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": false,
+      "examples": {
+        "en": ["top IPC sections at Koramangala station", "most common offences in Mangaluru"],
+        "kn": ["ಕೋರಮಂಗಲ ಠಾಣೆಯಲ್ಲಿ ಹೆಚ್ಚು ಬಳಸಲಾದ ಸೆಕ್ಷನ್‌ಗಳು"]
+      }
+    },
+    {
+      "id": "repeat_offender_profile",
+      "name": "Repeat offender / person profile",
+      "family": "profiling",
+      "description": "History/profile of a person across FIRs, or repeat offenders in an area. INDIVIDUAL output -> requires human-confirmation gate.",
+      "slots": {"person": {"required": false}, "district": {"required": false}, "category": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["show the history of Manjunath Gowda", "repeat offenders for chain snatching in Bengaluru"],
+        "kn": ["ಮಂಜುನಾಥ ಗೌಡ ಅವರ ಪ್ರಕರಣಗಳ ಇತಿಹಾಸ ತೋರಿಸಿ"]
+      }
+    },
+    {
+      "id": "co_offender_network",
+      "name": "Criminal network / link analysis",
+      "family": "network",
+      "description": "Co-offender / shared-phone / co-location network around a person or gang; centrality.",
+      "slots": {"person": {"required": false}, "district": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["show the network around this gang", "who are the key connectors in the Koramangala chain gang"],
+        "kn": ["ಈ ಗ್ಯಾಂಗ್ ಸುತ್ತಲಿನ ಜಾಲವನ್ನು ತೋರಿಸಿ"]
+      }
+    },
+    {
+      "id": "mo_across_jurisdictions",
+      "name": "Similar modus operandi across jurisdictions",
+      "family": "network",
+      "description": "Find cases with a similar MO across stations/districts (link complex cases).",
+      "slots": {"category": {"required": false}, "person": {"required": false}, "district": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": false,
+      "examples": {
+        "en": ["find similar modus operandi cases to this burglary across districts", "same MO chain snatching in other cities"],
+        "kn": ["ಇದೇ ಮಾದರಿಯ ಪ್ರಕರಣಗಳು ಬೇರೆ ಜಿಲ್ಲೆಗಳಲ್ಲಿ"]
+      }
+    },
+    {
+      "id": "victim_offender_demographics",
+      "name": "Victim/offender demographics",
+      "family": "profiling",
+      "description": "Demographic breakdown (age/gender/occupation) of victims or offenders for a category/area.",
+      "slots": {"category": {"required": false}, "district": {"required": false}, "demographic_dim": {"required": false}, "role": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["age and gender breakdown of chain snatching victims in Mysuru", "demographics of NDPS accused in Kalaburagi"],
+        "kn": ["ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಸಂತ್ರಸ್ತರ ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗ ವಿವರ"]
+      }
+    },
+    {
+      "id": "socio_economic_correlation",
+      "name": "Socio-economic correlation",
+      "family": "socio_economic",
+      "description": "Correlate a crime category with a socio-economic indicator across districts (the 'why' behind the 'where').",
+      "slots": {"category": {"required": false}, "socio_indicator": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": true,
+      "examples": {
+        "en": ["correlate property crime with youth unemployment across districts", "does urbanization relate to cybercrime in Karnataka"],
+        "kn": ["ಆಸ್ತಿ ಅಪರಾಧ ಮತ್ತು ಯುವ ನಿರುದ್ಯೋಗದ ನಡುವಿನ ಸಂಬಂಧ"]
+      }
+    },
+    {
+      "id": "station_resource_load",
+      "name": "Station resource load",
+      "family": "resource",
+      "description": "Case load vs staffing per station/district to support resource allocation (decision-support).",
+      "slots": {"district": {"required": false}, "period": {"required": false}},
+      "routes_to": "analytics", "fairness_flag": false,
+      "examples": {
+        "en": ["which stations are overloaded in Bengaluru", "case load per officer in Mysuru district"],
+        "kn": ["ಬೆಂಗಳೂರಿನಲ್ಲಿ ಯಾವ ಠಾಣೆಗಳು ಹೆಚ್ಚು ಭಾರದಲ್ಲಿವೆ"]
+      }
+    },
+    {
+      "id": "bns_section_lookup",
+      "name": "BNS/IPC section lookup",
+      "family": "officer_workflow",
+      "description": "Statute/SOP question (IPC<->BNS equivalent, what a section covers, limitation). Routes to the RAG path, NOT analytics.",
+      "slots": {"section": {"required": false}, "query_text": {"required": false}},
+      "routes_to": "rag", "fairness_flag": false,
+      "examples": {
+        "en": ["what is the BNS equivalent of IPC 420", "which section applies to chain snatching", "what does BNS 309 cover"],
+        "kn": ["IPC 420 ಕ್ಕೆ ಸಮನಾದ BNS ಸೆಕ್ಷನ್ ಯಾವುದು"]
+      }
+    },
+    {
+      "id": "OUT_OF_SCOPE",
+      "name": "Out of scope",
+      "family": "none",
+      "description": "The question cannot be answered from verified crime-analytics templates (e.g. opinion, prediction of a specific individual's guilt, unrelated). Respond honestly that it is not supported.",
+      "slots": {},
+      "routes_to": "none", "fairness_flag": false,
+      "examples": {
+        "en": ["will Ramesh commit a crime next week", "who is the best police officer", "what's the weather in Bengaluru"],
+        "kn": ["ಮುಂದಿನ ವಾರ ಯಾರು ಅಪರಾಧ ಮಾಡುತ್ತಾರೆ"]
+      }
+    }
+  ]
+}
