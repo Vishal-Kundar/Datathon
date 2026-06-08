@@ -31,6 +31,7 @@ import network as net
 import query_engine as qe
 import trust as trustmod
 import fairness as fair
+import officer_workflow as ow
 from audit import AuditLog
 from pipeline import Pipeline
 from llm_client import get_client
@@ -131,6 +132,18 @@ def correlate(category: str = None, indicator: str = "youth_unemployment_pct"):
         return se.correlate(ds, category, indicator)
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@app.get("/copilot")
+def copilot(accused: str, as_of: str = None):
+    _, ctx, _, _ = _ready()
+    return ow.chargesheet_copilot(ctx, accused, as_of)
+
+
+@app.get("/absconder")
+def absconder(district: str):
+    _, ctx, _, _ = _ready()
+    return ow.absconder_brief(ctx, district)
 
 
 @app.get("/audit/recent")
