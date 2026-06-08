@@ -1,0 +1,8 @@
+# Analytics service. textmatch (entity resolution) is pure stdlib — no rapidfuzz/jellyfish needed.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.0
+networkx>=2.6        # link/network analysis (centrality, communities, ego-network)
+scikit-learn>=1.0    # DBSCAN spatial clustering
+numpy>=1.17
+scipy>=1.5

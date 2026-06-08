@@ -1,0 +1,109 @@
+"""
+pipeline.py — the end-to-end NL -> trusted answer brain.
+
+  question -> [router: pick template + slots] -> [query_engine: run verified handler]
+           -> [fairness: assess/suppress] -> [trust: confidence + caveats + provenance]
+           -> [audit: hash-chained log]
+
+Router is pluggable (offline mock or Qwen via QuickML). Fully runnable locally on SQLite.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import os
+import sys
+
+_HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.join(_HERE, "..", "..", "nl-routing"))
+
+from router_prompt import build_messages, load_registry   # noqa: E402
+from llm_client import get_client                          # noqa: E402
+from run_eval import parse_json                            # noqa: E402
+
+import db as dbmod          # noqa: E402
+import query_engine as qe   # noqa: E402
+import trust                # noqa: E402
+import fairness             # noqa: E402
+from audit import AuditLog  # noqa: E402
+
+
+class Pipeline:
+    def __init__(self, ds, client=None, audit=None, user="demo", role="SP"):
+        self.ds = ds
+        self.ctx = qe.DataContext(ds)
+        self.client = client or get_client("mock")
+        self.audit = audit
+        self.user = user
+        self.role = role
+        self.reg = load_registry()
+
+    def answer(self, question: str, lang: str = "en") -> dict:
+        route = parse_json(self.client.complete(build_messages(question, self.reg)))
+        tid = route.get("template_id", "OUT_OF_SCOPE")
+        slots = route.get("slots", {}) or {}
+        if route.get("needs_disambiguation"):
+            return {"supported": True, "needs_disambiguation": True, "template_id": tid,
+                    "disambiguation_question": route.get("disambiguation_question"),
+                    "router_confidence": route.get("confidence")}
+        result = qe.execute(self.ctx, tid, slots)
+        assessment = fairness.assess(result if result.get("supported") else {"template_id": tid})
+        wrapped = trust.wrap(self.ds, result, question, lang)
+        if wrapped.get("supported") and not wrapped.get("needs_disambiguation"):
+            wrapped = fairness.apply(wrapped, assessment)
+            if self.audit is not None:
+                rh = hashlib.sha256(
+                    json.dumps(result.get("payload"), sort_keys=True, default=str).encode()).hexdigest()[:16]
+                e = self.audit.log(user_id=self.user, role=self.role, question=question, lang=lang,
+                                   template_id=tid, params=result.get("params"),
+                                   query=result.get("query", ""), result_hash=rh,
+                                   confidence=wrapped.get("confidence", 0.0),
+                                   fairness_action=assessment.get("action", "none"))
+                wrapped["audit_ref"] = f"seq:{e['seq']}:{e['row_hash'][:12]}"
+        wrapped["router_confidence"] = route.get("confidence")
+        return wrapped
+
+
+def _demo():
+    ds = dbmod.DataStore(os.path.join(_HERE, "data", "crime.db"))
+    audit = AuditLog(os.path.join(_HERE, "data", "audit.db"))
+    pipe = Pipeline(ds, audit=audit)
+    questions = [
+        "how many thefts in Bengaluru last month",
+        "show chain snatching hotspots in Mysuru last quarter",
+        "trend of cybercrime in Bengaluru over the last year",
+        "what is the BNS equivalent of IPC 420",
+        "which stations are overloaded in Bengaluru",
+        "correlate property crime with youth unemployment across districts",
+        "show crime in Bangalore",                     # ambiguous -> disambiguation
+        "will Ramesh commit a crime next week",        # out of scope -> refuse
+    ]
+    for q in questions:
+        a = pipe.answer(q)
+        if a.get("needs_disambiguation"):
+            print(f"\nQ: {q}\n   ASK: {a.get('disambiguation_question')}")
+            continue
+        if not a.get("supported"):
+            print(f"\nQ: {q}\n   REFUSED: {a.get('message')}")
+            continue
+        print(f"\nQ: {q}")
+        print(f"   A: {a['answer']}")
+        print(f"   confidence: {a['confidence']} ({a['confidence_band']})  audit: {a.get('audit_ref','-')}")
+        if a.get("caveats"):
+            print(f"   caveats: {a['caveats'][0]}")
+
+    # explicit suppression demo (sensitive-attribute breakdown)
+    print("\n--- Fairness Guard suppression demo ---")
+    res = qe.execute(pipe.ctx, "victim_offender_demographics",
+                     {"category": "NDPS / drugs", "district": "Kalaburagi",
+                      "role": "offender", "demographic_dim": "social_category"})
+    wrapped = fairness.apply(trust.wrap(ds, res), fairness.assess(res))
+    print(f"Q: demographics of NDPS accused by caste in Kalaburagi")
+    print(f"   {'SUPPRESSED' if wrapped.get('suppressed') else 'allowed'}: {wrapped['answer']}")
+
+    print("\n--- Audit trail integrity ---")
+    print("  ", audit.verify())
+    ds.close(); audit.close()
+
+
+if __name__ == "__main__":
+    _demo()

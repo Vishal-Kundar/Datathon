@@ -39,8 +39,10 @@ huggingface/
 
 # --- Generated data (large; regenerate from the generator) ---
 data-generator/output/
+services/analytics/data/
 *.parquet
 *.sqlite
+*.db
 data/*.csv
 !data/sample/*.csv
 
