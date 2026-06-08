@@ -58,9 +58,33 @@ See [`docs/`](docs/) for the full architecture, the 40-day plan, and the data mo
 | `functions/` | Catalyst Serverless Functions (Node.js): API + agent orchestration |
 | `web/` | React single-page app (the console) |
 
-## Status
+## Status (verified, runnable today)
 
-🟡 **Week 1 (de-risk the killers).** Building the synthetic-data engine + the Kannada AppSail container + the NL routing-eval harness. See [`docs/02-40-day-plan.md`](docs/02-40-day-plan.md).
+A full vertical slice works end-to-end on synthetic data. See [`docs/02-40-day-plan.md`](docs/02-40-day-plan.md) and [`docs/04-pitch-and-demo.md`](docs/04-pitch-and-demo.md).
+
+| Component | State | Headline result |
+|---|---|---|
+| Synthetic Karnataka data generator | ✅ | 60k FIRs, dirty-by-design, planted gang |
+| Analytics brain (ER/network/hotspots/trends/socio) | ✅ verified | **ER F1 0.978**; kingpin rank #1 |
+| Template-anchored NL + Trust + Fairness + Audit | ✅ verified | suppresses bias; audit chain intact |
+| Chargesheet co-pilot (officer workflow) | ✅ verified | canonical identity + BNSS clock |
+| Web console (React) | ✅ builds | Ask + map/graph/charts + co-pilot + audit |
+| DEMO MODE (network-optional) | ✅ | frozen demo cache fallback |
+| Kannada service (mock + real recipes) | ✅ code / ⏳ AppSail | benchmark-ready |
+| NL routing harness | ✅ | 100% mock; ⏳ real Qwen via QuickML |
+| Node API gateway | ✅ code | RBAC route-scope |
+
+### Run the demo locally
+```bash
+# 1. data
+cd data-generator && python3 generate.py && cd ..
+# 2. analytics brain (build DB, resolve entities, freeze demo cache)
+cd services/analytics && python3 load_db.py && python3 entity_resolution.py --write \
+  && python3 build_demo_cache.py && python3 api.py &     # http://localhost:9001
+# 3. console
+cd ../../web && npm install && npm run dev                # http://localhost:5173
+```
+Verify any claim: `python3 services/analytics/{entity_resolution,network,hotspots,trends,pipeline}.py`
 
 ## Stance on ethics & law
 
