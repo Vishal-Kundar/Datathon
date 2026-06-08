@@ -1,0 +1,9 @@
+{
+  "name": "pratibimba-gateway",
+  "version": "0.1.0",
+  "description": "Catalyst Node API gateway in front of the analytics + Kannada services",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "express": "^4.21.0" },
+  "engines": { "node": ">=18" }
+}
