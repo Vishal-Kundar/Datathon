@@ -42,10 +42,20 @@ def _get(role: str):
 
 @app.on_event("startup")
 def _startup():
-    # lazy by default; eager-load if KANNADA_EAGER=1 (recommended for warm demo instances)
+    # AppSail requires the server to be LISTENING within 10s of container start, so model
+    # loading must NOT block startup. Warm up in a BACKGROUND THREAD; /health reports readiness.
     if os.environ.get("KANNADA_EAGER", "0") == "1":
-        for b in _backends.values():
-            b.load()
+        import threading
+
+        def _warm():
+            for b in _backends.values():
+                try:
+                    b.load()
+                except Exception as e:  # noqa: BLE001
+                    import logging
+                    logging.exception("warmup failed for %s: %s", getattr(b, "role", "?"), e)
+
+        threading.Thread(target=_warm, daemon=True).start()
 
 
 # ---- request/response models ----------------------------------------------------
@@ -129,5 +139,6 @@ def tts(req: TtsReq):
 
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.environ.get("PORT", os.environ.get("X_ZOHO_CATALYST_LISTEN_PORT", 9000)))
+    # Catalyst AppSail injects X_ZOHO_CATALYST_LISTEN_PORT; bind 0.0.0.0 within 10s of start.
+    port = int(os.environ.get("X_ZOHO_CATALYST_LISTEN_PORT", os.environ.get("PORT", 9000)))
     uvicorn.run(app, host="0.0.0.0", port=port)

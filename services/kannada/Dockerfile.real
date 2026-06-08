@@ -1,0 +1,45 @@
+# Real-model image for the Kannada NLP service on Zoho Catalyst AppSail.
+#
+# AppSail facts this honors: linux/amd64 ONLY (cross-build on Mac with buildx), 2GB RAM ceiling
+# (int8 everywhere), 10s startup window (models lazy-load in a background thread, see app.py),
+# no persistent FS (models BAKED in here, HF_HUB_OFFLINE=1 at runtime).
+#
+# Build ONE service's lean image by baking only its roles:
+#   docker buildx build --platform linux/amd64 -f Dockerfile.real \
+#     --build-arg ROLES="mt ner" --secret id=hf,env=HF_TOKEN -t kannada-mt-ner:latest --load .
+#   (ROLES subset of: mt asr tts ner ; HF_TOKEN needed only when baking ner)
+#
+# Recommended split (<=5 AppSail services/project): [mt ner] + [asr] + [tts].
+
+FROM python:3.11-slim
+
+ARG ROLES="mt asr tts ner"
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/models/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+    KANNADA_IMPL=real KANNADA_EAGER=1 \
+    OMP_NUM_THREADS=2 CT2_THREADS=2
+
+WORKDIR /app
+
+# build-essential: IndicTransToolkit is Cython-compiled; libsndfile/ffmpeg: audio for ASR/TTS
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential wget ca-certificates libsndfile1 ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# CPU-only torch wheel first (smaller, no CUDA), then the rest
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+COPY requirements-real.txt .
+RUN pip install -r requirements-real.txt
+
+COPY . .
+
+# Bake the selected models into the image. HF_TOKEN provided as a build secret (for gated NER).
+RUN --mount=type=secret,id=hf \
+    bash -c 'export HF_TOKEN=$(cat /run/secrets/hf 2>/dev/null || true); \
+             HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 MODELS=/models bash scripts/fetch_models.sh '"$ROLES"
+
+# slim the image after baking (build tools no longer needed at runtime)
+RUN apt-get purge -y build-essential && apt-get autoremove -y
+
+EXPOSE 9000
+CMD ["python", "-u", "app.py"]

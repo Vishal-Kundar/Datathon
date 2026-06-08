@@ -2,8 +2,8 @@
 #
 # Build one image; deploy it as multiple AppSail services with different KANNADA_ROLES.
 # In mock mode this image is tiny and starts instantly (great for integration/DEMO MODE).
-# For real models, uncomment the real deps in requirements.txt and (recommended) bake the
-# model weights into the image to avoid runtime download / cold-start penalty.
+# This is the MOCK/DEV image (tiny, instant start). For the real AI4Bharat models, use
+# Dockerfile.real (cross-built for linux/amd64, models baked in, per-role).
 
 FROM python:3.11-slim
 

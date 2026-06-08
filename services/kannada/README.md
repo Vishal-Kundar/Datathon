@@ -49,13 +49,31 @@ network-optional **DEMO MODE**.
 > If the live voice round-trip blows the demo budget on real models → voice becomes a
 > **pre-cached flourish**, and **typed-Kannada (MT-only, fast)** is the live path.
 
-## Deploy to AppSail
+## Real models (verified serving recipes)
 
-1. `KANNADA_IMPL=real`, uncomment the per-role real deps in `requirements.txt`, and
-   (recommended) bake weights into the image to avoid cold-start downloads.
-2. Build & push the OCI image (or `.tar`); deploy via Catalyst CLI/console as a custom runtime.
-3. Set env per service (roles, eager), configure memory, and enable a warm/min instance for
-   the demo. Run `benchmark.py` against the live host — **that** number drives the voice decision.
+| role | model | path | RAM | notes |
+|---|---|---|---|---|
+| MT | IndicTrans2 dist-200M, **CTranslate2 int8** | ungated BPCC dist tarballs | ~1.0–1.3 GB (both dirs) | IndicTransToolkit preprocessing **mandatory**; codes `kan_Knda`/`eng_Latn` |
+| ASR | `vasista22/whisper-kannada-small`, faster-whisper int8 | converted at build | ~0.6 GB | Apache-2.0, not gated; 16 kHz mono |
+| TTS | `facebook/mms-tts-kan` (VITS) | baked | ~0.4 GB | <1 s/sentence; **CC-BY-NC** (PoC-ok); IndicF5 too heavy for AppSail |
+| NER | `ai4bharat/IndicNER`, **ONNX int8** | exported at build | ~0.4 GB | **gated** → `HF_TOKEN` at build only; PER/ORG/LOC |
 
-> Real-model wiring (exact HF ids, IndicTransToolkit preprocessing, CTranslate2 int8, audio
-> sample rates) lands in `backends/real.py`, finalized from the serving-recipes research.
+Implemented in `backends/real.py`; models baked via `scripts/fetch_models.sh` (+ `export_ner_onnx.py`).
+
+## Deploy to AppSail (honors the hard limits)
+
+AppSail facts that shape this: **2 GB RAM ceiling**, **10 s startup window**, **30 s request
+timeout**, **scale-to-zero after 5 min idle (no min-instances)**, **max 5 services/project**,
+**linux/amd64 only**, **no persistent FS**.
+
+1. Cross-build a **lean per-role image** (bake only that service's models):
+   ```bash
+   docker buildx build --platform linux/amd64 -f Dockerfile.real \
+     --build-arg ROLES="mt ner" --secret id=hf,env=HF_TOKEN -t kannada-mt-ner:latest --load .
+   ```
+   Recommended split (fits 5-service cap): **[mt ner]** + **[asr]** + **[tts]**, each requesting the **2048 MB** tier.
+2. Deploy via Catalyst CLI (`catalyst deploy appsail --source docker://… --port 9000`) or console (Docker Hub/ECR/GCR).
+3. Models are baked in + `HF_HUB_OFFLINE=1`; `app.py` lazy-loads in a background thread so the
+   socket binds within 10 s. **Keep warm with a Catalyst Cron pinging `/health`** (<5 min interval) —
+   there is no min-instances setting.
+4. Run `benchmark.py --url https://<appsail-host>` — **that** number decides live-voice vs pre-cached-flourish.
