@@ -1,0 +1,9 @@
+# Production (cloud) deps for the analytics AppSail service — DATA_SOURCE=datastore.
+# Adds the Catalyst SDK on top of the demo deps so the service can snapshot the Data Store via ZCQL.
+-r requirements.txt
+
+# Catalyst server-side SDK (PyPI name: zcatalyst-sdk; import: zcatalyst_sdk).
+# The official AppSail/Flask guide installs the PRE-release build (`pip install --pre zcatalyst-sdk`).
+# Latest stable at time of writing is 1.4.0 — pin whatever you actually test on Catalyst, then
+# rebuild linux/amd64. If a plain install resolves an older build, use:  pip install --pre zcatalyst-sdk
+zcatalyst-sdk>=1.4.0

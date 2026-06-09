@@ -1,0 +1,33 @@
+# Analytics brain — PRODUCTION image for Zoho Catalyst AppSail (custom Docker runtime, CPU).
+#
+# Differs from ./Dockerfile (the demo image): reads from the Catalyst DATA STORE at warm-up
+# (DATA_SOURCE=datastore) instead of a baked SQLite, so NO crime.db is shipped — the data lives
+# in the Data Store and is snapshot into /tmp at start (catalyst_loader.snapshot_to_sqlite).
+#
+# Build (must be linux/amd64 — Catalyst rejects arm64; on Apple Silicon you MUST cross-build):
+#   docker buildx build --platform linux/amd64 -f services/analytics/Dockerfile.catalyst \
+#       -t pratibimba-analytics:latest --load .
+# Then deploy from the LOCAL registry (the CLI cannot pull a remote registry):
+#   catalyst deploy appsail --name analytics --source docker://pratibimba-analytics:latest --port 9000
+# Set memory to 2048 MB and the env vars (DATA_SOURCE, QWEN_URL, ...) in the Catalyst Console
+# Configuration section — for container images there is NO app-config.json. See deploy/RUNBOOK.md.
+#
+# AppSail contract honoured by api.py: bind 0.0.0.0 on $X_ZOHO_CATALYST_LISTEN_PORT within 10s
+# (we bind first, snapshot in a background thread), 30s/request, scale-to-zero (Cron keep-warm).
+
+FROM --platform=linux/amd64 python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 OMP_NUM_THREADS=2 \
+    DATA_SOURCE=datastore \
+    CRIME_DB=/tmp/crime.db \
+    AUDIT_DB=/tmp/audit.db
+WORKDIR /app
+
+COPY services/analytics/requirements.txt services/analytics/requirements-catalyst.txt ./
+RUN pip install -r requirements-catalyst.txt
+
+COPY nl-routing/ /app/nl-routing/
+COPY services/analytics/ /app/
+# NB: no crime.db is baked — the Data Store is the system of record; it is snapshot at warm-up.
+
+EXPOSE 9000
+CMD ["python", "-u", "api.py"]

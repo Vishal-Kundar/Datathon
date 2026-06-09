@@ -1,18 +1,19 @@
-# Analytics brain for Zoho Catalyst AppSail (Python, CPU). linux/amd64.
+# Analytics brain — DEMO image for Zoho Catalyst AppSail (Python, CPU). linux/amd64.
 #
-#   docker buildx build --platform linux/amd64 -f services/analytics/Dockerfile -t pratibimba-analytics .
+# This image bakes a prebuilt SQLite (DATA_SOURCE=sqlite) so it runs standalone with zero external
+# deps — ideal for local dev and a network-independent demo. For the PRODUCTION image that reads
+# the Catalyst Data Store instead, see ./Dockerfile.catalyst (DATA_SOURCE=datastore, no baked DB).
+#
+#   docker buildx build --platform linux/amd64 -f services/analytics/Dockerfile -t pratibimba-analytics-demo --load .
 #
 # Build context = repo root (needs services/analytics, nl-routing, and a prebuilt SQLite DB).
-# Prereq: generate data + build the DB first:
+# Prereq: generate data + build the DB + persist entity resolution first:
 #   (cd data-generator && python3 generate.py)
-#   (cd services/analytics && python3 load_db.py)
+#   (cd services/analytics && python3 load_db.py && python3 entity_resolution.py --write)
 # crime.db is then baked into the image (AppSail has no persistent FS).
-#
-# NOTE: this local build uses SQLite as the Data Store stand-in. For the real Catalyst Data Store,
-# swap db.DataStore for a ZCQL-backed adapter (same interface) — templates are unchanged.
 
-FROM python:3.11-slim
-ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 OMP_NUM_THREADS=2
+FROM --platform=linux/amd64 python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 OMP_NUM_THREADS=2 DATA_SOURCE=sqlite
 WORKDIR /app
 
 COPY services/analytics/requirements.txt .

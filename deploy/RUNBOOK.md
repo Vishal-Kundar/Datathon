@@ -1,0 +1,253 @@
+# Catalyst Deployment Runbook — Pratibimba Nyaya (Team Aurora)
+
+You run the authenticated CLI; paste the output back and I troubleshoot. Every command and config
+key below was verified against **docs.catalyst.zoho.com (2026-06-09)** and adversarially re-checked.
+Spots that can only be confirmed in *your* Console are marked **⚠ CAPTURE** — copy what you see and
+send it to me; do not let me guess them.
+
+> **Data center:** KSP is in India → almost certainly the **IN** DC. Keep the accounts URL, the
+> Catalyst org, the QuickML endpoint host, and the token's `api_domain` all on the **same DC** or
+> calls fail. Pick `in` at `catalyst login` and create the Self Client at `api-console.zoho.in`.
+
+---
+
+## 0 · What deploys where
+
+| Component | Repo path | Catalyst service |
+|---|---|---|
+| Analytics brain (FastAPI, Python) | `services/analytics` | **AppSail** (custom Docker, 2048 MB) |
+| Kannada NLP (FastAPI, Python) | `services/kannada` | **AppSail** (custom Docker) — optional for v1 |
+| API gateway (Express, Node) | `functions/gateway` | **Serverless Function** (Advanced I/O) |
+| Web console (React/Vite) | `web` | **Web Client Hosting** |
+| 60k FIR dataset + ER outputs | `data-generator` / `deploy` | **Data Store** (ZCQL) |
+| Qwen 2.5 14B router/narrator | — | **QuickML** LLM Serving |
+| Keep-warm + nightly refresh | — | **Cron** (Job Scheduling) |
+
+---
+
+## 1 · Cheat sheet — the things that are easy to type wrong
+
+These are the verified forms. The ✗ versions will error.
+
+| Do this ✓ | Not this ✗ | Why |
+|---|---|---|
+| `catalyst functions:setup` | `catalyst functions:init` | `functions:init` does not exist |
+| `catalyst appsail:add` | `catalyst add appsail` | colon subcommand |
+| `catalyst functions:shell` | `catalyst shell` | colon subcommand |
+| import config key `table_identifier` | `table` | the JSON key is `table_identifier` |
+| `Authorization: Zoho-oauthtoken <tok>` | `Bearer <tok>` | QuickML is not OAuth-Bearer |
+| `LIMIT {offset},{value}` (offset first) | `LIMIT value OFFSET offset` | ZCQL LIMIT is offset-first |
+| custom-Docker env vars → **Console** | `app-config.json` | no app-config.json for container images |
+| logs → **Console › Deployments** | `catalyst logs` | there is no `catalyst logs` command |
+
+Hard limits already designed around: ZCQL **300 rows / 20 cols / 4 JOINs** per query · AppSail
+**2048 MB**, **10 s** startup-to-listening, **30 s**/request, scale-to-zero after 5 min · QuickML
+**max 4096** output tokens, **10** endpoints · Function **30 s**, **128–512 MB**.
+
+---
+
+## 2 · Prerequisites (once)
+
+```bash
+node -v                                   # need >= 18 (we use global fetch in the gateway)
+npm view zcatalyst-cli version            # note the latest (was 1.25.1)
+npm install -g zcatalyst-cli              # the CLI (sudo if needed)
+catalyst --version
+
+catalyst login                            # consent Y/N → choose DC: in → browser → Accept
+# headless later if needed:  catalyst token:generate   (use --token <tok> on any command)
+
+docker buildx version                     # Docker Desktop has buildx; we cross-build linux/amd64
+```
+**⚠ CAPTURE:** paste the output of `catalyst --version` and `catalyst login` (the project/DC it lands on).
+
+---
+
+## 3 · Initialize the project
+
+From the repo root. `catalyst init` writes/owns `catalyst.json`; a starter is committed (functions +
+client). Add AppSail and the gateway interactively so the CLI writes the bits that are image-only in
+the docs (the `appsail` block keys, the exact Node stack string).
+
+```bash
+catalyst init                 # select Functions + Client + AppSail; link to your existing project
+catalyst appsail:add          # runtime type = "Docker Image"; name it: analytics
+catalyst functions:setup      # type = Advanced I/O; stack = Node 20  (see §6)
+```
+**⚠ CAPTURE:** after these, send me the generated **`catalyst.json`** (esp. the `appsail` block) and
+**`functions/gateway/catalyst-config.json`** (esp. the exact `stack` string — node18 vs node20 vs
+nodejs18). I'll reconcile our committed versions to match what your CLI writes.
+
+---
+
+## 4 · Data Store — create tables + load 60k FIRs
+
+Full column→type tables are in **[`datastore_schema.md`](datastore_schema.md)**. Summary:
+
+```bash
+# (a) generate data, build SQLite, run entity resolution, export the ER tables to CSV
+(cd data-generator && python3 generate.py)
+(cd services/analytics && python3 load_db.py && python3 entity_resolution.py --write)
+python3 deploy/export_er_csv.py
+
+# (b) create the 11 tables in the Console (Data Store › New Table) using datastore_schema.md
+#     — do NOT add ROWID/CREATEDTIME (auto); use plain scalar types, no Foreign-Key type.
+
+# (c) import every table to PRODUCTION (no 5k dev cap); dry-run first
+DRY_RUN=1 bash deploy/import_datastore.sh        # review the 11 commands
+bash deploy/import_datastore.sh                  # actually import
+```
+**⚠ CAPTURE:** if any import is rejected (bad date / empty Int / boolean), send the error — the fix
+is usually "make that column VarChar and re-import" (the snapshot re-types in SQLite anyway).
+Verify in the Console that `fir` ≈ 60k and `person_raw` ≈ 123k rows.
+
+---
+
+## 5 · Analytics AppSail (the brain)
+
+Cross-build amd64 → deploy from the **local** image (the CLI cannot pull a remote registry).
+
+```bash
+# build linux/amd64 (Apple Silicon MUST cross-build) and --load into the local docker registry
+docker buildx build --platform linux/amd64 -f services/analytics/Dockerfile.catalyst \
+    -t pratibimba-analytics:latest --load .
+
+# deploy that local image to AppSail
+catalyst deploy appsail --name analytics --source docker://pratibimba-analytics:latest --port 9000
+```
+Then in the **Console › AppSail › analytics › Configuration**:
+- **Memory = 2048 MB** (⚠ confirm 2048 is in the dropdown).
+- **Environment variables:** `DATA_SOURCE=datastore`. (Leave `QWEN_URL` unset for now → mock router.)
+
+Verify (cold start runs the Data Store snapshot in the background; `/health` answers instantly):
+```bash
+curl https://<analytics-appsail-host>/health     # -> {"status":"warming",...} then "ready"
+```
+**⚠ CAPTURE:** the AppSail host URL + the `/health` JSON (warming→ready). If it stays "warming" or
+returns "error", send me the `error` field and the Console › Deployments log — that's the snapshot
+loader talking to ZCQL, and I'll adjust `catalyst_loader.TABLE_COLUMNS` to your real columns.
+
+---
+
+## 6 · Gateway function (the front door)
+
+```bash
+cd functions/gateway && npm install && cd ../..    # installs express + zcatalyst-sdk-node
+catalyst deploy --only functions:gateway
+```
+- If deploy rejects `stack: "node18"` in `catalyst-config.json`, set it to the exact string the CLI
+  wrote in §3 (Node 20). We need Node ≥18 for global `fetch`.
+- In **Console › Functions › gateway › Configuration**, set env vars:
+  `ANALYTICS_URL=https://<analytics-appsail-host>` and (if deployed) `KANNADA_URL=...`.
+
+Verify:
+```bash
+curl https://<project>.development.catalystserverless.com/server/gateway/health
+```
+**⚠ CAPTURE:** the gateway base URL (you'll feed it to the web build in §9).
+
+---
+
+## 7 · API Gateway routing (so the SPA hits one clean origin)
+
+```bash
+catalyst apig:enable
+catalyst pull                                  # fetch the REAL catalyst-user-rules.json schema
+# edit catalyst-user-rules.json: route  /api/{path:(.*)}  ->  Advanced I/O function "gateway"
+catalyst deploy --only apig
+```
+Remember: **AppSail is not a valid gateway target** — that's why /api routes to the *gateway
+function*, which forwards to AppSail. **⚠ CAPTURE:** paste the pulled `catalyst-user-rules.json` and
+I'll write the exact rule (the field names are image-only in the docs).
+
+---
+
+## 8 · QuickML — serve Qwen 2.5 14B Instruct
+
+In **QuickML Console › Generative AI › LLM Serving › Models › Qwen 2.5 - 14B Instruct › Model
+Details › API Details**:
+
+**⚠ CAPTURE (most important capture in this runbook):** the docs render these as images, so I cannot
+know them until you copy them:
+1. the **endpoint URL**,
+2. the **X-QUICKML-ENDPOINT-KEY**,
+3. the **Sample Request** body (is it OpenAI-style `messages:[{role,content}]` or Zoho
+   `{prompt/input, parameters:{...}}`? is there a `model` field?),
+4. the **Sample Response** body (where the generated text lives).
+
+Get a server-to-server token (self client at **api-console.zoho.in**, scope `QuickML.deployment.READ`):
+```bash
+curl -X POST 'https://accounts.zoho.in/oauth/v2/token' \
+  -d 'client_id=<SELF_CLIENT_ID>' -d 'client_secret=<SELF_CLIENT_SECRET>' \
+  -d 'grant_type=client_credentials' -d 'scope=QuickML.deployment.READ'
+# -> {"access_token":"...","expires_in":3600,...}  (no refresh token; re-mint hourly)
+# if it errors missing_org_info, add:  -d 'soid=<service>.<zsoid>'
+```
+Test the model with the captured URL/key/body (note **Zoho-oauthtoken**, not Bearer):
+```bash
+curl -X POST '<ENDPOINT_URL>' \
+  -H 'X-QUICKML-ENDPOINT-KEY: <key>' -H 'Authorization: Zoho-oauthtoken <access_token>' \
+  -H 'CATALYST-ORG: <org_id>' -H 'Environment: Development' -H 'Content-Type: application/json' \
+  -d '<SAMPLE_REQUEST_BODY>'
+```
+Once I have items 1–4, I'll write the thin adapter in `nl-routing/llm_client.py` (it's already
+OpenAI-compatible-shaped; the adapter just maps to QuickML's headers + body) and you set
+`QWEN_URL` / `QWEN_KEY` env on the analytics AppSail to flip the router from mock → real, then run
+`python3 nl-routing/run_eval.py` for the real routing-accuracy number.
+
+---
+
+## 9 · Web console
+
+```bash
+cp web/env.production.example web/.env.production    # set VITE_API_BASE = the §6 gateway base URL
+(cd web && npm install && npm run build)             # -> web/dist (client-package.json rides along from public/)
+catalyst deploy --only client
+```
+**⚠ CAPTURE:** the published web URL. Open it; the console should answer live (mock router until §8).
+If a hard refresh on a deep view 404s, tell me — I'll switch the SPA to hash routing (the
+`404:index.html` fallback is an inference, not documented behavior; our tabbed UI likely doesn't
+need it).
+
+---
+
+## 10 · Keep-warm Cron (defeat scale-to-zero)
+
+Build in **Console › Job Scheduling › Cron** (the SDK webhook+cron pairing is not doc-confirmed, so
+use the builder):
+- Target: **invoke a third-party URL** (webhook), **GET** `https://<analytics-appsail-host>/health`
+  — or target type **AppSail** pointed at the analytics service.
+- Schedule (cron expression, 5 fields): `0/4 * * * *` → every 4 minutes (min interval is 1 min;
+  beats the 5-min idle shutdown).
+
+---
+
+## 11 · Go to Production
+
+First deploy can only go **Dev → Prod** and ships everything; it grants **$250** wallet credit.
+Console › Deployments › **Deploy to Production** › Yes, Proceed (a payment method must be set first).
+Re-create env vars/crons in Production (Prod is read-only for resource *creation* — configure in Dev,
+then promote).
+
+---
+
+## 12 · Troubleshooting map
+
+| Symptom | Likely cause | Action |
+|---|---|---|
+| `/health` stuck on `warming` | snapshot loader slow/looping on ZCQL | Console › Deployments log; send me the `error` field |
+| `/health` = `error` | column mismatch vs `TABLE_COLUMNS`, or SDK init | send the error; I patch `catalyst_loader` |
+| AppSail deploy "image platform" error | built arm64 | rebuild with `--platform linux/amd64` |
+| Function 500 immediately | called `app.listen()` / wrong stack string | we use `module.exports = app`; fix `stack` |
+| QuickML 401 | used `Bearer` / token expired (1 h) / DC mismatch | use `Zoho-oauthtoken`; re-mint; same DC |
+| import wrote only 5000 rows | forgot `--production` | re-import with `--production` |
+| No `catalyst logs` | there isn't one | Console › Deployments; `catalyst <cmd> --verbose` for deploy-time |
+
+---
+
+### The five **⚠ CAPTURE** items I need from you to finish the wiring
+1. `catalyst.json` `appsail` block + `catalyst-config.json` `stack` string (§3)
+2. analytics AppSail host + `/health` JSON (§5)
+3. gateway base URL (§6)
+4. pulled `catalyst-user-rules.json` (§7)
+5. QuickML endpoint URL + key + Sample Request/Response body (§8)

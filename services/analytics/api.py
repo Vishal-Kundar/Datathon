@@ -2,23 +2,36 @@
 api.py — the Analytics brain as a FastAPI service for Zoho Catalyst AppSail (Python).
 
 Endpoints:
-  GET  /health
-  POST /ask         {question, lang}            -> full NL pipeline (router->verify->fairness->trust->audit)
-  POST /execute     {template_id, slots}        -> routed call (Node layer does routing, we verify)
-  GET  /hotspots    ?district&category&period   -> grid + DBSCAN cells
+  GET  /health                                   -> always 200: {status: ready|warming|error, ...}
+  POST /ask         {question, lang}             -> full NL pipeline (router->verify->fairness->trust->audit)
+  POST /execute     {template_id, slots}         -> routed call (Node layer routes, we verify)
+  GET  /hotspots    ?district&category&period    -> grid + DBSCAN cells
   GET  /trend       ?district&category
-  GET  /alerts      ?category                    -> emerging red-zone alerts
-  GET  /network/{person}                         -> ego-network for Cytoscape
-  GET  /resource    ?district
-  GET  /correlate   ?category&indicator
+  GET  /alerts      ?category                     -> emerging red-zone alerts
+  GET  /network/{person}                          -> ego-network for the graph view
+  GET  /resource    ?district   · GET /correlate ?category&indicator
+  GET  /copilot     ?accused    · GET /absconder ?district
   GET  /audit/recent  · GET /audit/verify
 
-Router: Qwen via QuickML if QWEN_URL is set, else the offline mock (so the service runs anywhere).
-Heavy precompute (entity resolution, graph) is cached in-process; in production a Cron job
-refreshes snapshots. Binds 0.0.0.0 on X_ZOHO_CATALYST_LISTEN_PORT within 10s (lazy graph build).
+AppSail lifecycle (verified limits — see deploy/RUNBOOK.md):
+  * The port (X_ZOHO_CATALYST_LISTEN_PORT, default 9000) must be LISTENING within 10s of start,
+    so we bind first and build state in a BACKGROUND THREAD. /health answers immediately with
+    {status:"warming"} and data endpoints return 503 until the snapshot/graph are ready.
+  * Each request must finish in 30s, so the heavy load NEVER happens inside a request.
+  * Scale-to-zero after 5min idle -> a Catalyst Cron pings /health to keep one instance warm.
+
+Data source (env DATA_SOURCE):
+  * "sqlite"    (default) — read a baked crime.db (generator CSVs -> load_db.py -> ER --write).
+                Used for local dev and the demo image; warm-up is near-instant.
+  * "datastore" — snapshot the Catalyst Data Store into SQLite via catalyst_loader at warm-up,
+                then run the identical engine on the snapshot. This is the cloud/production path.
+
+Router: Qwen via QuickML if QWEN_URL is set, else the offline mock, so the service runs anywhere.
 """
 from __future__ import annotations
 import os
+import threading
+import traceback
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -39,26 +52,69 @@ from llm_client import get_client
 _HERE = os.path.dirname(__file__)
 DB_PATH = os.environ.get("CRIME_DB", os.path.join(_HERE, "data", "crime.db"))
 AUDIT_PATH = os.environ.get("AUDIT_DB", os.path.join(_HERE, "data", "audit.db"))
+DATA_SOURCE = os.environ.get("DATA_SOURCE", "sqlite").lower()   # sqlite | datastore
 
-app = FastAPI(title="Pratibimba Analytics", version="0.1.0")
+app = FastAPI(title="Pratibimba Analytics", version="0.2.0")
 
+# warm-up state (built in a background thread; guarded by _lock)
 _ds = None
 _ctx = None
 _pipe = None
 _audit = None
+_status = "warming"          # warming | ready | error
+_error = None
+_lock = threading.Lock()
+
+
+def _build_state() -> None:
+    """Heavy init: materialise the SQLite the engine reads (from CSVs or the Data Store), then
+    build the query context, audit log and NL pipeline. Runs once, in a background thread."""
+    global _ds, _ctx, _pipe, _audit, _status, _error
+    try:
+        if DATA_SOURCE == "datastore":
+            import zcatalyst_sdk
+            import catalyst_loader
+            app_sdk = zcatalyst_sdk.initialize(scope="admin")   # no request at warm-up
+            counts = catalyst_loader.snapshot_to_sqlite(app_sdk, DB_PATH)
+            print("[warmup] Data Store snapshot ->", DB_PATH, counts, flush=True)
+        else:
+            if not os.path.exists(DB_PATH):
+                raise RuntimeError("DATA_SOURCE=sqlite but %s is missing (run load_db.py + "
+                                   "entity_resolution.py --write, or bake it into the image)" % DB_PATH)
+
+        ds = dbmod.DataStore(DB_PATH)
+        ctx = qe.DataContext(ds)
+        ctx.graph()                                              # force the graph build now, not on first /ask
+        audit = AuditLog(AUDIT_PATH)
+        qwen = os.environ.get("QWEN_URL")
+        client = (get_client("openai", url=qwen, model=os.environ.get("QWEN_MODEL", "qwen2.5-14b-instruct"),
+                              api_key=os.environ.get("QWEN_KEY", "")) if qwen else get_client("mock"))
+        pipe = Pipeline(ds, client=client, audit=audit)
+
+        with _lock:
+            _ds, _ctx, _audit, _pipe, _status, _error = ds, ctx, audit, pipe, "ready", None
+        print("[warmup] ready (source=%s)" % DATA_SOURCE, flush=True)
+    except Exception as e:                                       # surface, don't crash the server
+        with _lock:
+            _status, _error = "error", "%s: %s" % (type(e).__name__, e)
+        print("[warmup] FAILED:", _error, flush=True)
+        traceback.print_exc()
+
+
+@app.on_event("startup")
+def _startup() -> None:
+    # spawn and return immediately so the socket starts serving within the 10s window
+    threading.Thread(target=_build_state, name="warmup", daemon=True).start()
 
 
 def _ready():
-    global _ds, _ctx, _pipe, _audit
-    if _ds is None:
-        _ds = dbmod.DataStore(DB_PATH)
-        _ctx = qe.DataContext(_ds)
-        _audit = AuditLog(AUDIT_PATH)
-        qwen = os.environ.get("QWEN_URL")
-        client = get_client("openai", url=qwen, model=os.environ.get("QWEN_MODEL", "qwen2.5-14b-instruct"),
-                            api_key=os.environ.get("QWEN_KEY", "")) if qwen else get_client("mock")
-        _pipe = Pipeline(_ds, client=client, audit=_audit)
-    return _ds, _ctx, _pipe, _audit
+    """Return (ds, ctx, pipe, audit) or raise 503 while warming / 500 on warm-up failure."""
+    with _lock:
+        if _status == "ready":
+            return _ds, _ctx, _pipe, _audit
+        if _status == "error":
+            raise HTTPException(503, {"status": "error", "detail": _error})
+    raise HTTPException(503, {"status": "warming", "detail": "analytics snapshot/graph still loading"})
 
 
 class Ask(BaseModel):
@@ -73,7 +129,9 @@ class Execute(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "db": os.path.basename(DB_PATH),
+    # ALWAYS 200 so the AppSail probe + the keep-warm Cron succeed even mid-warmup.
+    return {"status": _status, "error": _error, "source": DATA_SOURCE,
+            "db": os.path.basename(DB_PATH),
             "router": "qwen" if os.environ.get("QWEN_URL") else "mock"}
 
 

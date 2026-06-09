@@ -4,6 +4,9 @@
   "description": "Catalyst Node API gateway in front of the analytics + Kannada services",
   "main": "index.js",
   "scripts": { "start": "node index.js" },
-  "dependencies": { "express": "^4.21.0" },
+  "dependencies": {
+    "express": "^4.21.0",
+    "zcatalyst-sdk-node": "^3.4.0"
+  },
   "engines": { "node": ">=18" }
 }

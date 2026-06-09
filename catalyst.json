@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["gateway"]
+  },
+  "client": {
+    "source": "web/dist"
+  }
+}

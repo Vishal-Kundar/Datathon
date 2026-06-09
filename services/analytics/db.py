@@ -25,7 +25,7 @@ _REAL = {"lat", "lng", "centroid_lat", "centroid_lng", "area_sq_km", "urbanizati
          "data_quality_score", "weight", "match_score", "resolution_confidence", "score",
          "rate_per_capita"}
 _INT = {"population", "population_year", "sanctioned_strength", "current_strength",
-        "age_stated", "incident_count"}
+        "age_stated", "incident_count", "n_records"}
 
 
 def _col_type(col: str) -> str:
