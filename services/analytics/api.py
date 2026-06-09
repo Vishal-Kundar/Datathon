@@ -137,7 +137,7 @@ def correlate(category: str = None, indicator: str = "youth_unemployment_pct"):
 @app.get("/copilot")
 def copilot(accused: str, as_of: str = None):
     _, ctx, _, _ = _ready()
-    return ow.chargesheet_copilot(ctx, accused, as_of)
+    return ow.chargesheet_copilot(ctx, accused, as_of, demo_live_clock=True)
 
 
 @app.get("/absconder")

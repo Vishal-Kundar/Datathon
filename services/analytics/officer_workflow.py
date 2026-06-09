@@ -93,13 +93,18 @@ def _limitation_clock(ds, fir: Dict, as_of: Optional[str]) -> Dict:
 
 
 def chargesheet_copilot(ctx: "qe.DataContext", accused: str, as_of: Optional[str] = None,
-                        canonical_id: Optional[str] = None) -> Dict:
+                        canonical_id: Optional[str] = None, demo_live_clock: bool = False) -> Dict:
     ds = ctx.ds
     firs = _accused_firs(ds, accused, canonical_id)
     if not firs:
         return {"accused": accused, "found": False,
                 "message": "No FIRs found for this name. (Refine spelling — entity resolution may help.)"}
     current = next((f for f in firs if f["status"] == "under_investigation"), firs[0])
+    # demo polish: synthetic cases are historical, so anchor the clock to the case (reg + 40d)
+    # to show a live countdown instead of a large overdue number. Real use leaves as_of = today.
+    if demo_live_clock and not as_of:
+        reg0 = current["registered_ts"][:10]
+        as_of = (datetime.strptime(reg0, "%Y-%m-%d") + timedelta(days=40)).strftime("%Y-%m-%d")
     prior = [f for f in firs if f["fir_id"] != current["fir_id"]]
     fir_ids = [f["fir_id"] for f in firs]
     co = _co_accused(ds, fir_ids, accused)
