@@ -20,7 +20,9 @@ yarn-error.log*
 # --- Secrets / config ---
 .env
 .env.*
+*.env
 !.env.example
+quickml.env
 *.pem
 *.key
 catalyst-config.json

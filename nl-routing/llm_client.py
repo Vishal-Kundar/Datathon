@@ -56,7 +56,7 @@ class QuickMLClient:
     def __init__(self, url, org, model="crm-di-qwen_text_14b-fp8-it", token="",
                  client_id="", client_secret="", accounts_url="https://accounts.zoho.in",
                  scope="QuickML.deployment.READ", environment="",
-                 temperature=0.0, top_p=0.9, top_k=50, max_tokens=1024):
+                 temperature=0.0, top_p=0.9, top_k=50, max_tokens=2048):
         self.url = url
         self.org = org
         self.model = model
@@ -237,5 +237,7 @@ def get_client(kind: str, **kw):
             accounts_url=kw.get("accounts_url") or "https://accounts.zoho.in",
             scope=kw.get("scope") or "QuickML.deployment.READ",
             environment=kw.get("environment", ""),
-            max_tokens=int(kw.get("max_tokens", 1024)))
+            # NB: this serving treats max_tokens as the TOTAL context budget (input must fit under
+            # it), so it must exceed the ~700-token router prompt — not just the small JSON reply.
+            max_tokens=int(kw.get("max_tokens", 2048)))
     raise ValueError(f"unknown client kind: {kind}")

@@ -71,7 +71,7 @@ A full vertical slice works end-to-end on synthetic data. See [`docs/02-40-day-p
 | Web console (React) | ✅ builds | Ask + map/graph/charts + co-pilot + audit |
 | DEMO MODE (network-optional) | ✅ | frozen demo cache fallback |
 | Kannada service (mock + real recipes) | ✅ code / ⏳ AppSail | benchmark-ready |
-| NL routing harness | ✅ | 100% mock; ⏳ real Qwen via QuickML |
+| NL routing harness | ✅ verified | **97.6% on real Qwen** (QuickML) — EN 96.8% · KN 100% · 100% OOS |
 | Node API gateway | ✅ code | RBAC route-scope |
 
 ### Run the demo locally

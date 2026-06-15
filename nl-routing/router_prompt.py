@@ -17,36 +17,43 @@ def load_registry(path: str | None = None) -> dict:
         return json.load(f)
 
 
-def _catalog_text(reg: dict) -> str:
+def _catalog_text(reg: dict, compact: bool = True) -> str:
+    """Render the template catalog. Compact mode (default) is one terse line per template — no
+    examples/family — so the whole prompt fits the QuickML Qwen serving's 1024-token context.
+    Verbose mode is kept for a future larger-context model."""
     lines = []
     for t in reg["templates"]:
-        slots = ", ".join(f"{k}{'*' if v.get('required') else ''}" for k, v in t["slots"].items()) or "(none)"
-        ex = "; ".join(t["examples"].get("en", [])[:2])
-        lines.append(f"- {t['id']} [{t['family']}]: {t['description']}\n    slots: {slots}\n    e.g.: {ex}")
+        slots = ", ".join(f"{k}{'*' if v.get('required') else ''}" for k, v in t["slots"].items()) or "none"
+        if compact:
+            desc = t["description"].split(". ")[0][:90]          # first sentence, capped
+            lines.append(f"- {t['id']}: {desc} | {slots}")
+        else:
+            ex = "; ".join(t["examples"].get("en", [])[:2])
+            lines.append(f"- {t['id']} [{t['family']}]: {t['description']}\n    slots: {slots}\n    e.g.: {ex}")
     return "\n".join(lines)
 
 
-SYSTEM_TEMPLATE = """You are the QUERY ROUTER for the Karnataka State Police crime-analytics platform "Pratibimba Nyaya".
-
-Your ONLY job is to map the user's question to EXACTLY ONE template_id from the catalog below and extract typed slots. You DO NOT answer the question, you DO NOT write SQL/ZCQL, you DO NOT invent data.
+# Compact system prompt — fits the QuickML Qwen serving (max context 1024 tokens). The verbose
+# original lives in git history; reinstate it only if the serving is redeployed with a bigger window.
+SYSTEM_TEMPLATE = """You are the QUERY ROUTER for a Karnataka State Police crime-analytics tool. Map the question to EXACTLY ONE template_id from the catalog and extract typed slots. Do NOT answer, do NOT write SQL, do NOT invent data.
 
 Rules:
-- Pick the single best template_id. If nothing fits (opinion, weather, predicting a specific person's future guilt, anything off-domain), use "OUT_OF_SCOPE".
-- Extract only the slots the question actually specifies. Use the canonical Karnataka district name (e.g. "Bangalore"->"Bengaluru Urban", "Mysore"->"Mysuru", "Hubli"/"Hubballi"->"Dharwad", "Mangaluru"/"Mangalore"->"Dakshina Kannada").
-- period values: last_month | last_quarter | last_year | a year like "2025" | "YYYY-Qn".
-- If confidence is low, OR a required slot is ambiguous (e.g. "Bangalore" could be Bengaluru City vs Urban vs Rural), set needs_disambiguation=true and write one short disambiguation_question. NEVER guess a slot you are unsure about.
-- Questions about statutes/sections (IPC<->BNS, what a section covers) -> bns_section_lookup (routes to the legal knowledge base, not analytics).
+- Pick one template_id; if nothing fits (opinion, weather, predicting a person's future guilt, off-domain) use "OUT_OF_SCOPE".
+- Extract only slots the question states. Canonical districts: Bangalore->Bengaluru Urban, Mysore->Mysuru, Hubli/Hubballi->Dharwad, Mangaluru/Mangalore->Dakshina Kannada.
+- period: last_month | last_quarter | last_year | "YYYY" | "YYYY-Qn".
+- If unsure, or a required slot is ambiguous (e.g. "Bangalore" = City/Urban/Rural), set needs_disambiguation=true with one short disambiguation_question. Never guess.
+- Statute/section questions (IPC<->BNS, what a section covers) -> bns_section_lookup.
 
-Catalog:
+Catalog (id: intent | slots, * = required):
 {catalog}
 
-Respond with STRICT JSON ONLY, no prose, in exactly this shape:
-{{"template_id": "<id>", "slots": {{...}}, "confidence": <0.0-1.0>, "why": "<short>", "needs_disambiguation": <true|false>, "disambiguation_question": "<string or empty>"}}"""
+Output STRICT JSON ONLY, no prose:
+{{"template_id":"<id>","slots":{{...}},"confidence":<0.0-1.0>,"why":"<short>","needs_disambiguation":<true|false>,"disambiguation_question":"<string or empty>"}}"""
 
 
-def build_messages(question: str, reg: dict | None = None):
+def build_messages(question: str, reg: dict | None = None, compact: bool = True):
     reg = reg or load_registry()
-    system = SYSTEM_TEMPLATE.format(catalog=_catalog_text(reg))
+    system = SYSTEM_TEMPLATE.format(catalog=_catalog_text(reg, compact=compact))
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": question},

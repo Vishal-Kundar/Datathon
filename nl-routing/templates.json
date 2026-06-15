@@ -40,7 +40,7 @@
       "id": "crime_trend_over_time",
       "name": "Crime trend over time",
       "family": "pattern",
-      "description": "Time series / trend of a crime category in an area over a period.",
+      "description": "Trend over time - is a crime rising or falling, going up or down - for a category/area over a period.",
       "slots": {"category": {"required": false}, "district": {"required": false}, "period": {"required": true}},
       "routes_to": "analytics", "fairness_flag": false,
       "examples": {
@@ -124,7 +124,7 @@
       "id": "socio_economic_correlation",
       "name": "Socio-economic correlation",
       "family": "socio_economic",
-      "description": "Correlate a crime category with a socio-economic indicator across districts (the 'why' behind the 'where').",
+      "description": "Relationship between a crime category and a socio-economic factor (unemployment, urbanization, literacy, income) across districts - the 'why' behind the 'where'.",
       "slots": {"category": {"required": false}, "socio_indicator": {"required": false}},
       "routes_to": "analytics", "fairness_flag": true,
       "examples": {

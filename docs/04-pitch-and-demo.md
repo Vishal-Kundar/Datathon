@@ -42,14 +42,16 @@ into a legally-defensible feature.
 | Entity resolution | **precision 0.957 · recall 0.9995 · F1 0.978**; 694-pair human-review queue | `python3 services/analytics/entity_resolution.py` |
 | Criminal network | planted kingpin = **rank #1** by weighted degree; eigenvector isolates the gang | `python3 services/analytics/network.py` |
 | Hotspots | DBSCAN recovers the gang-spree cluster; per-capita reorders raw counts | `python3 services/analytics/hotspots.py` |
-| NL routing (mock self-test) | **100% routing · 92.7% slot recall · 100% OOS** | `python3 nl-routing/run_eval.py` |
+| NL routing — **real Qwen 2.5 14B on Catalyst QuickML** | **97.6% routing** (EN 96.8% · KN 100%) · 83.6% slot recall · **100% OOS refusal** · confidence calibrated (0.88 correct vs ~0 wrong) on the 41-Q bilingual eval | `python3 nl-routing/run_eval.py --client quickml --url <…>/llm/chat --org <org> --client-id <id> --client-secret <secret>` |
 | Emerging trends | red-zone z-score alerts (e.g. Hassan cyber z=3.7) | `python3 services/analytics/trends.py` |
 | Fairness Guard | **suppresses** caste/religion breakdowns; flags skew | `python3 services/analytics/pipeline.py` |
 | Audit trail | SHA-256 chain `verify()` → intact / tampering-detected | in pipeline demo |
 | Web console | `npm run build` ✓ (591 modules) | `cd web && npm run build` |
 
-> The real Qwen routing number, Kannada CPU latency, and per-hardware figures come from running
-> `nl-routing/run_eval.py` against QuickML and `services/kannada/benchmark.py` on AppSail.
+> Real Qwen routing is now measured (97.6% above, against Qwen 2.5 14B on Catalyst QuickML, IN DC,
+> 2026-06-15). Kannada CPU latency and per-hardware figures still come from running
+> `services/kannada/benchmark.py` on AppSail. Note KN routing here is raw (no translation step) —
+> production routes Kannada through IndicTrans2 first, so the live KN number should track EN.
 
 ## 4. The ~6-minute demo script (fail-safe)
 
