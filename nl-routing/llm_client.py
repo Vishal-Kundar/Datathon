@@ -1,17 +1,26 @@
 """
 llm_client.py — pluggable LLM backends for the router.
 
-- "mock"   : rule-based router (no network) so the harness runs offline and we can
-             validate scoring logic + the prompt contract.
-- "openai" : any OpenAI-compatible /chat/completions endpoint (set --url, --model, --key).
-             Catalyst QuickML LLM serving exposes an inference endpoint; point --url at it
-             (confirm exact path/format from the QuickML console; many are OpenAI-compatible).
+- "mock"    : rule-based router (no network) so the harness runs offline and we can
+              validate scoring logic + the prompt contract.
+- "openai"  : any OpenAI-compatible /chat/completions endpoint (set url, model, api_key).
+- "quickml" : Catalyst QuickML LLM Serving for Qwen 2.5 14B Instruct. Verified against the
+              real console (project Aurora, IN DC, 2026-06-15): it is NOT OpenAI-compatible.
+                POST https://api.catalyst.zoho.in/quickml/v2/project/<pid>/llm/chat
+                headers: CATALYST-ORG: <org>,  Authorization: Zoho-oauthtoken <token>
+                body:    {prompt, system_prompt, model, temperature, top_p, top_k, max_tokens}
+                reply:   {"response": "<text>", "usage": {...}, ...}
+              The OAuth token is minted server-to-server (client-credentials self client) and
+              cached for its 1h life; pass a static token instead for a quick test.
 
 Pure stdlib (urllib) — no installs.
 """
 from __future__ import annotations
 import json
 import re
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 
@@ -33,6 +42,92 @@ class OpenAICompatibleClient:
         with urllib.request.urlopen(req, timeout=90) as r:
             body = json.loads(r.read())
         return body["choices"][0]["message"]["content"]
+
+
+# ---------------------------------------------------------------- Catalyst QuickML (Qwen)
+class QuickMLClient:
+    """Catalyst QuickML LLM Serving (Qwen 2.5 14B Instruct). Zoho-proprietary REST shape.
+
+    Auth is OAuth: header `Authorization: Zoho-oauthtoken <token>` + `CATALYST-ORG: <org>`.
+    Provide EITHER a static `token` (short-lived, ~1h — good for a quick test) OR
+    `client_id`+`client_secret` to mint+cache tokens via the accounts client-credentials flow.
+    """
+
+    def __init__(self, url, org, model="crm-di-qwen_text_14b-fp8-it", token="",
+                 client_id="", client_secret="", accounts_url="https://accounts.zoho.in",
+                 scope="QuickML.deployment.READ", environment="",
+                 temperature=0.0, top_p=0.9, top_k=50, max_tokens=1024):
+        self.url = url
+        self.org = org
+        self.model = model
+        self._static_token = token or ""
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self.accounts_url = accounts_url.rstrip("/")
+        self.scope = scope
+        self.environment = environment           # optional "Development"/"Production" header
+        self.temperature = temperature
+        self.top_p = top_p
+        self.top_k = top_k
+        self.max_tokens = max_tokens
+        self._cached = None
+        self._cached_exp = 0.0
+
+    # -- OAuth token (client-credentials self client), cached for its lifetime ----
+    def _token(self, force=False):
+        if self._static_token:
+            return self._static_token
+        now = time.time()
+        if not force and self._cached and now < self._cached_exp:
+            return self._cached
+        if not (self.client_id and self.client_secret):
+            raise RuntimeError("QuickML: no token and no client_id/client_secret to mint one "
+                               "(set QUICKML_TOKEN, or QUICKML_CLIENT_ID + QUICKML_CLIENT_SECRET)")
+        data = urllib.parse.urlencode({
+            "client_id": self.client_id, "client_secret": self.client_secret,
+            "grant_type": "client_credentials", "scope": self.scope}).encode()
+        req = urllib.request.Request(self.accounts_url + "/oauth/v2/token", data=data,
+                                     headers={"Content-Type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = json.loads(r.read())
+        if "access_token" not in body:
+            raise RuntimeError("QuickML token mint failed: %s" % body)
+        self._cached = body["access_token"]
+        self._cached_exp = now + int(body.get("expires_in", 3600)) - 60
+        return self._cached
+
+    def _headers(self):
+        h = {"Content-Type": "application/json", "CATALYST-ORG": self.org,
+             "Authorization": "Zoho-oauthtoken " + self._token()}
+        if self.environment:
+            h["Environment"] = self.environment
+        return h
+
+    def build_body(self, messages):
+        """Map OpenAI-style messages -> the QuickML body (exposed for offline testing)."""
+        system = "\n".join(m["content"] for m in messages if m.get("role") == "system")
+        non_system = [m for m in messages if m.get("role") != "system"]
+        prompt = (non_system[-1] if non_system else messages[-1])["content"]
+        body = {"prompt": prompt, "model": self.model, "temperature": self.temperature,
+                "top_p": self.top_p, "top_k": self.top_k, "max_tokens": self.max_tokens}
+        if system:
+            body["system_prompt"] = system
+        return body
+
+    def complete(self, messages) -> str:
+        payload = json.dumps(self.build_body(messages), ensure_ascii=False).encode()
+        for attempt in (1, 2):           # retry once on a 401 (expired/stale token)
+            req = urllib.request.Request(self.url, data=payload, headers=self._headers())
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    body = json.loads(r.read())
+                return body.get("response", "")
+            except urllib.error.HTTPError as e:
+                if e.code == 401 and attempt == 1 and not self._static_token:
+                    self._cached, self._cached_exp = None, 0.0      # force a re-mint, retry
+                    continue
+                raise RuntimeError("QuickML %s: %s" % (e.code, e.read().decode("utf-8", "ignore")))
+        return ""
 
 
 # ---------------------------------------------------------------- rule-based mock
@@ -130,7 +225,17 @@ class MockRouterClient:
 def get_client(kind: str, **kw):
     if kind == "mock":
         return MockRouterClient()
-    if kind in ("openai", "quickml"):
+    if kind == "openai":
         return OpenAICompatibleClient(url=kw["url"], model=kw.get("model", "qwen2.5-14b-instruct"),
                                       api_key=kw.get("api_key", ""))
+    if kind == "quickml":
+        return QuickMLClient(
+            url=kw["url"], org=kw["org"],
+            model=kw.get("model") or "crm-di-qwen_text_14b-fp8-it",
+            token=kw.get("token", "") or kw.get("api_key", ""),
+            client_id=kw.get("client_id", ""), client_secret=kw.get("client_secret", ""),
+            accounts_url=kw.get("accounts_url") or "https://accounts.zoho.in",
+            scope=kw.get("scope") or "QuickML.deployment.READ",
+            environment=kw.get("environment", ""),
+            max_tokens=int(kw.get("max_tokens", 1024)))
     raise ValueError(f"unknown client kind: {kind}")

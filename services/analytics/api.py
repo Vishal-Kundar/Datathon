@@ -66,6 +66,26 @@ _error = None
 _lock = threading.Lock()
 
 
+def _make_llm_client():
+    """Choose the router/narrator backend from env:
+      QWEN_URL + QUICKML_ORG  -> real Qwen via Catalyst QuickML (Zoho REST shape)
+      QWEN_URL (no org)       -> a generic OpenAI-compatible endpoint
+      neither                 -> the offline mock router (so the service runs anywhere)."""
+    url = os.environ.get("QWEN_URL")
+    if url and os.environ.get("QUICKML_ORG"):
+        return get_client("quickml", url=url, org=os.environ["QUICKML_ORG"],
+                          model=os.environ.get("QWEN_MODEL", ""),
+                          token=os.environ.get("QUICKML_TOKEN", ""),
+                          client_id=os.environ.get("QUICKML_CLIENT_ID", ""),
+                          client_secret=os.environ.get("QUICKML_CLIENT_SECRET", ""),
+                          accounts_url=os.environ.get("QUICKML_ACCOUNTS_URL", "https://accounts.zoho.in"),
+                          environment=os.environ.get("QUICKML_ENV", ""))
+    if url:
+        return get_client("openai", url=url, model=os.environ.get("QWEN_MODEL", "qwen2.5-14b-instruct"),
+                          api_key=os.environ.get("QWEN_KEY", ""))
+    return get_client("mock")
+
+
 def _build_state() -> None:
     """Heavy init: materialise the SQLite the engine reads (from CSVs or the Data Store), then
     build the query context, audit log and NL pipeline. Runs once, in a background thread."""
@@ -86,9 +106,7 @@ def _build_state() -> None:
         ctx = qe.DataContext(ds)
         ctx.graph()                                              # force the graph build now, not on first /ask
         audit = AuditLog(AUDIT_PATH)
-        qwen = os.environ.get("QWEN_URL")
-        client = (get_client("openai", url=qwen, model=os.environ.get("QWEN_MODEL", "qwen2.5-14b-instruct"),
-                              api_key=os.environ.get("QWEN_KEY", "")) if qwen else get_client("mock"))
+        client = _make_llm_client()
         pipe = Pipeline(ds, client=client, audit=audit)
 
         with _lock:

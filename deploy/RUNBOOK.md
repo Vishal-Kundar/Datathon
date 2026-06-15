@@ -5,9 +5,10 @@ key below was verified against **docs.catalyst.zoho.com (2026-06-09)** and adver
 Spots that can only be confirmed in *your* Console are marked **⚠ CAPTURE** — copy what you see and
 send it to me; do not let me guess them.
 
-> **Data center:** KSP is in India → almost certainly the **IN** DC. Keep the accounts URL, the
-> Catalyst org, the QuickML endpoint host, and the token's `api_domain` all on the **same DC** or
-> calls fail. Pick `in` at `catalyst login` and create the Self Client at `api-console.zoho.in`.
+> **Project identity (captured 2026-06-15):** DC = **IN** · Project = **Aurora** (ID
+> `47830000000013048`) · Org / `CATALYST-ORG` = `60073648836`. Keep the accounts URL, the org, the
+> QuickML host, and the token's `api_domain` all on **IN** or calls fail. `catalyst login` → choose
+> `in`; create the Self Client at `api-console.zoho.in`.
 
 ---
 
@@ -162,38 +163,57 @@ I'll write the exact rule (the field names are image-only in the docs).
 
 ---
 
-## 8 · QuickML — serve Qwen 2.5 14B Instruct
+## 8 · QuickML — Qwen 2.5 14B Instruct  (✅ contract captured; adapter built)
 
-In **QuickML Console › Generative AI › LLM Serving › Models › Qwen 2.5 - 14B Instruct › Model
-Details › API Details**:
+The console capture is **done** (project Aurora, IN DC). The model is already served. The verified
+contract is now baked into `nl-routing/llm_client.py` (`QuickMLClient`) — no more code needed; you
+just supply a token (or self-client creds) and flip env vars.
 
-**⚠ CAPTURE (most important capture in this runbook):** the docs render these as images, so I cannot
-know them until you copy them:
-1. the **endpoint URL**,
-2. the **X-QUICKML-ENDPOINT-KEY**,
-3. the **Sample Request** body (is it OpenAI-style `messages:[{role,content}]` or Zoho
-   `{prompt/input, parameters:{...}}`? is there a `model` field?),
-4. the **Sample Response** body (where the generated text lives).
+```
+Endpoint : POST https://api.catalyst.zoho.in/quickml/v2/project/47830000000013048/llm/chat
+Headers  : CATALYST-ORG: 60073648836
+           Authorization: Zoho-oauthtoken <access-token>     (NOT Bearer; no X-QUICKML-ENDPOINT-KEY)
+Body     : {"prompt","system_prompt","model","temperature","top_p","top_k","max_tokens"}
+Model id : crm-di-qwen_text_14b-fp8-it
+Reply    : {"response":"<text>","usage":{...}}                (text is the top-level "response")
+```
 
-Get a server-to-server token (self client at **api-console.zoho.in**, scope `QuickML.deployment.READ`):
+**(a) Mint a server-to-server token.** Create a Self Client at **api-console.zoho.in** (Self Client →
+Client Secret → scope `QuickML.deployment.READ`), then:
 ```bash
 curl -X POST 'https://accounts.zoho.in/oauth/v2/token' \
   -d 'client_id=<SELF_CLIENT_ID>' -d 'client_secret=<SELF_CLIENT_SECRET>' \
   -d 'grant_type=client_credentials' -d 'scope=QuickML.deployment.READ'
-# -> {"access_token":"...","expires_in":3600,...}  (no refresh token; re-mint hourly)
-# if it errors missing_org_info, add:  -d 'soid=<service>.<zsoid>'
+# -> {"access_token":"...","expires_in":3600,...}   (1h, no refresh; if missing_org_info add -d 'soid=<service>.<zsoid>')
 ```
-Test the model with the captured URL/key/body (note **Zoho-oauthtoken**, not Bearer):
+
+**(b) Smoke-test the endpoint** (paste the access_token):
 ```bash
-curl -X POST '<ENDPOINT_URL>' \
-  -H 'X-QUICKML-ENDPOINT-KEY: <key>' -H 'Authorization: Zoho-oauthtoken <access_token>' \
-  -H 'CATALYST-ORG: <org_id>' -H 'Environment: Development' -H 'Content-Type: application/json' \
-  -d '<SAMPLE_REQUEST_BODY>'
+curl -X POST 'https://api.catalyst.zoho.in/quickml/v2/project/47830000000013048/llm/chat' \
+  -H 'Authorization: Zoho-oauthtoken <access_token>' -H 'CATALYST-ORG: 60073648836' \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Reply with the single word OK.","model":"crm-di-qwen_text_14b-fp8-it","max_tokens":5}'
 ```
-Once I have items 1–4, I'll write the thin adapter in `nl-routing/llm_client.py` (it's already
-OpenAI-compatible-shaped; the adapter just maps to QuickML's headers + body) and you set
-`QWEN_URL` / `QWEN_KEY` env on the analytics AppSail to flip the router from mock → real, then run
-`python3 nl-routing/run_eval.py` for the real routing-accuracy number.
+
+**(c) Real routing-accuracy number** (the headline metric — replaces the mock 100%):
+```bash
+# quick run with the 1h token:
+python3 nl-routing/run_eval.py --client quickml \
+  --url https://api.catalyst.zoho.in/quickml/v2/project/47830000000013048/llm/chat \
+  --org 60073648836 --token <access_token>
+# ...or auto-minting (no expiry to babysit):
+python3 nl-routing/run_eval.py --client quickml --url <same> --org 60073648836 \
+  --client-id <id> --client-secret <secret>
+```
+
+**(d) Flip the live service mock → real** — set these env vars on the analytics AppSail (Console ›
+Configuration): `QWEN_URL=<endpoint>`, `QUICKML_ORG=60073648836`, and either `QUICKML_TOKEN=<token>`
+or `QUICKML_CLIENT_ID` + `QUICKML_CLIENT_SECRET` (auto-mint, recommended for the cloud).
+`/health` will then report `"router":"qwen"`.
+
+**⚠ CAPTURE:** just send me the output of (b) and (c) — the smoke-test reply and the eval table. If
+Qwen wraps its JSON in prose/code-fences and routing accuracy looks low, tell me and I'll tighten the
+parser / router prompt.
 
 ---
 
@@ -245,9 +265,9 @@ then promote).
 
 ---
 
-### The five **⚠ CAPTURE** items I need from you to finish the wiring
+### **⚠ CAPTURE** items still needed to finish the wiring
 1. `catalyst.json` `appsail` block + `catalyst-config.json` `stack` string (§3)
 2. analytics AppSail host + `/health` JSON (§5)
 3. gateway base URL (§6)
 4. pulled `catalyst-user-rules.json` (§7)
-5. QuickML endpoint URL + key + Sample Request/Response body (§8)
+5. ~~QuickML endpoint + body shape~~ ✅ **CAPTURED** — adapter built (`QuickMLClient`); just send the §8(b) smoke-test + §8(c) eval output.

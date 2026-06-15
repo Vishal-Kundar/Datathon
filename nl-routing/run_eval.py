@@ -10,6 +10,14 @@ the critic's warning that self-reported confidence is untrusted).
     python run_eval.py                                   # offline mock router
     python run_eval.py --client openai --url <qwen-endpoint> --model qwen2.5-14b-instruct --key <k>
 
+    # real Qwen via Catalyst QuickML (project Aurora, IN DC) — static token (1h) for a quick run:
+    python run_eval.py --client quickml \
+        --url https://api.catalyst.zoho.in/quickml/v2/project/47830000000013048/llm/chat \
+        --org 60073648836 --token <access-token>
+    # ...or auto-mint the token from a self-client (no 1h expiry to babysit):
+    python run_eval.py --client quickml --url <...> --org 60073648836 \
+        --client-id <id> --client-secret <secret>
+
 Pure stdlib.
 """
 from __future__ import annotations
@@ -57,15 +65,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--client", default="mock", choices=["mock", "openai", "quickml"])
     ap.add_argument("--url", default=os.environ.get("QWEN_URL", ""))
-    ap.add_argument("--model", default=os.environ.get("QWEN_MODEL", "qwen2.5-14b-instruct"))
+    ap.add_argument("--model", default=os.environ.get("QWEN_MODEL", ""))
     ap.add_argument("--key", default=os.environ.get("QWEN_KEY", ""))
+    # QuickML auth (project Aurora defaults; override on the CLI / via env)
+    ap.add_argument("--org", default=os.environ.get("QUICKML_ORG", "60073648836"))
+    ap.add_argument("--token", default=os.environ.get("QUICKML_TOKEN", ""))
+    ap.add_argument("--client-id", default=os.environ.get("QUICKML_CLIENT_ID", ""))
+    ap.add_argument("--client-secret", default=os.environ.get("QUICKML_CLIENT_SECRET", ""))
+    ap.add_argument("--accounts-url", default=os.environ.get("QUICKML_ACCOUNTS_URL", "https://accounts.zoho.in"))
+    ap.add_argument("--environment", default=os.environ.get("QUICKML_ENV", ""))
     ap.add_argument("--eval", default=os.path.join(_HERE, "eval_set.jsonl"))
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
     reg = load_registry()
     valid_ids = {t["id"] for t in reg["templates"]}
-    client = get_client(args.client, url=args.url, model=args.model, api_key=args.key)
+    client = get_client(args.client, url=args.url, model=args.model, api_key=args.key,
+                        org=args.org, token=args.token, client_id=args.client_id,
+                        client_secret=args.client_secret, accounts_url=args.accounts_url,
+                        environment=args.environment)
 
     items = []
     with open(args.eval, encoding="utf-8") as f:
