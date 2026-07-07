@@ -16,7 +16,10 @@ import os
 from typing import Dict, List
 
 _HERE = os.path.dirname(__file__)
-_CATALOG = os.path.join(_HERE, "..", "..", "nl-routing", "templates.json")
+# repo layout vs Docker-image layout (nl-routing is copied under the app dir)
+_CATALOG = next(p for p in (os.path.join(_HERE, "..", "..", "nl-routing", "templates.json"),
+                            os.path.join(_HERE, "nl-routing", "templates.json"))
+                if os.path.exists(p))
 
 with open(_CATALOG, encoding="utf-8") as _f:
     _TEMPLATES = {t["id"]: t for t in json.load(_f)["templates"]}

@@ -14,7 +14,13 @@ import os
 import sys
 
 _HERE = os.path.dirname(__file__)
-sys.path.insert(0, os.path.join(_HERE, "..", "..", "nl-routing"))
+# nl-routing lives at ../../nl-routing in the repo but ./nl-routing inside the
+# Docker image (both Dockerfiles COPY it under /app) — resolve whichever exists
+for _cand in (os.path.join(_HERE, "..", "..", "nl-routing"),
+              os.path.join(_HERE, "nl-routing")):
+    if os.path.isdir(_cand):
+        sys.path.insert(0, _cand)
+        break
 
 from router_prompt import build_messages, load_registry   # noqa: E402
 from llm_client import get_client                          # noqa: E402
