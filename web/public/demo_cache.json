@@ -138,7 +138,7 @@
     ],
     "clusters": []
    },
-   "audit_ref": "seq:13:06780d14f03a",
+   "audit_ref": "seq:30:c7e43797b683",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -341,7 +341,7 @@
      }
     ]
    },
-   "audit_ref": "seq:14:0e5e6f294f2f",
+   "audit_ref": "seq:31:bb57f6ab74ee",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -482,7 +482,7 @@
      }
     ]
    },
-   "audit_ref": "seq:15:45c82d52a6ab",
+   "audit_ref": "seq:32:4e343648bf4b",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -669,7 +669,7 @@
      }
     ]
    },
-   "audit_ref": "seq:16:1fc402f747d4",
+   "audit_ref": "seq:33:39f0c155efab",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -725,7 +725,7 @@
     ],
     "query_text": "IPC 420"
    },
-   "audit_ref": "seq:17:ed9e2b8368ec",
+   "audit_ref": "seq:34:be49b31b2ac2",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -985,7 +985,7 @@
      }
     ]
    },
-   "audit_ref": "seq:18:acd4a3536ca5",
+   "audit_ref": "seq:35:65640d752148",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1029,7 +1029,7 @@
    "payload": {
     "count": 50
    },
-   "audit_ref": "seq:19:5140c8cba4c0",
+   "audit_ref": "seq:36:73c4253c86a7",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1064,7 +1064,7 @@
    "payload": {
     "alerts": []
    },
-   "audit_ref": "seq:20:386bdad860d1",
+   "audit_ref": "seq:37:a1b402336f8d",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -1072,6 +1072,249 @@
     ],
     "blocked": false
    },
+   "router_confidence": 0.9
+  },
+  "chargesheet rate by district": {
+   "supported": true,
+   "template_id": "disposal_funnel",
+   "question": "chargesheet rate by district",
+   "lang": "en",
+   "answer": "60,000 cases: chargesheet rate 24.4%. undetected (C) 41.3%; pending (no final report) 28.5%; chargesheeted (A) 24.4%; false case (B) 5.9%.",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Disposal mix reflects recording practice as well as investigation outcomes; compare stations with care."
+   ],
+   "provenance": {
+    "method": "official ChargesheetDetails A/B/C funnel",
+    "query": "SELECT COALESCE(cs.cstype, 'pending') AS outcome, COUNT(*) AS n, ROUND(AVG(CASE WHEN cs.cstype = 'A' THEN   julianday(substr(cs.csdate, 1, 10)) - julianday(cm.CrimeRegisteredDate) END), 1)   AS avg_days_to_chargesheet FROM CaseMaster cm JOIN Unit u ON u.UnitID = cm.PoliceStationID LEFT JOIN ChargesheetDetails cs ON cs.CaseMasterID = cm.CaseMasterID WHERE 1=1 GROUP BY outcome ORDER BY n DESC",
+    "params": [],
+    "n": 60000,
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "outcome": "undetected (C)",
+      "cstype": "C",
+      "n": 24753,
+      "share_pct": 41.3,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "pending (no final report)",
+      "cstype": "pending",
+      "n": 17076,
+      "share_pct": 28.5,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "chargesheeted (A)",
+      "cstype": "A",
+      "n": 14636,
+      "share_pct": 24.4,
+      "avg_days_to_chargesheet": 61.3
+     },
+     {
+      "outcome": "false case (B)",
+      "cstype": "B",
+      "n": 3535,
+      "share_pct": 5.9,
+      "avg_days_to_chargesheet": null
+     }
+    ]
+   },
+   "payload": {
+    "funnel": [
+     {
+      "outcome": "undetected (C)",
+      "cstype": "C",
+      "n": 24753,
+      "share_pct": 41.3,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "pending (no final report)",
+      "cstype": "pending",
+      "n": 17076,
+      "share_pct": 28.5,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "chargesheeted (A)",
+      "cstype": "A",
+      "n": 14636,
+      "share_pct": 24.4,
+      "avg_days_to_chargesheet": 61.3
+     },
+     {
+      "outcome": "false case (B)",
+      "cstype": "B",
+      "n": 3535,
+      "share_pct": 5.9,
+      "avg_days_to_chargesheet": null
+     }
+    ],
+    "total_cases": 60000,
+    "chargesheet_rate_pct": 24.4
+   },
+   "audit_ref": "seq:38:181ea9ac8474",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "show me FIR 104010010202500001": {
+   "supported": true,
+   "template_id": "fir_lookup",
+   "question": "show me FIR 104010010202500001",
+   "lang": "en",
+   "answer": "104010010202500001: Chain snatching at Whitefield Police Station, Bengaluru Urban - Charge Sheeted. Number parses as category 1, district 401, station 10, year 2025, serial 1.",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.",
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "official CaseMaster lookup (CrimeNo parsed + verified)",
+    "query": "SELECT cm.CrimeNo, cm.CaseNo, cm.CrimeRegisteredDate, cm.IncidentFromDate, cm.latitude, cm.longitude, cm.BriefFacts, cc.LookupValue AS case_category, st.CaseStatusName AS status, sh.CrimeHeadName AS crime_sub_head, u.UnitName AS police_station, d.DistrictName AS district, (SELECT COUNT(*) FROM Accused a WHERE a.CaseMasterID = cm.CaseMasterID) AS accused_count, (SELECT COUNT(*) FROM Victim v WHERE v.CaseMasterID = cm.CaseMasterID) AS victim_count, (SELECT GROUP_CONCAT(asa.ActID || ' ' || asa.SectionID, ', ')    FROM ActSectionAssociation asa WHERE asa.CaseMasterID = cm.CaseMasterID) AS sections, (SELECT cs.cstype FROM ChargesheetDetails cs WHERE cs.CaseMasterID = cm.CaseMasterID) AS cstype FROM CaseMaster cm JOIN Unit u ON u.UnitID = cm.PoliceStationID JOIN District d ON d.DistrictID = u.DistrictID JOIN CaseCategory cc ON cc.CaseCategoryID = cm.CaseCategoryID JOIN CaseStatusMaster st ON st.CaseStatusID = cm.CaseStatusID JOIN CrimeSubHead sh ON sh.CrimeSubHeadID = cm.CrimeMinorHeadID WHERE cm.CrimeNo = ?",
+    "params": [
+     "104010010202500001"
+    ],
+    "n": 1,
+    "resolved_slots": {
+     "crime_no": "104010010202500001"
+    },
+    "sample_rows": [
+     {
+      "parsed": {
+       "case_category_code": 1,
+       "district_id": 401,
+       "unit_id": 10,
+       "year": 2025,
+       "serial": 1
+      },
+      "case": {
+       "CrimeNo": "104010010202500001",
+       "CaseNo": "202500001",
+       "CrimeRegisteredDate": "2025-08-01",
+       "IncidentFromDate": "2025-07-16 22:00:00",
+       "latitude": 12.952496,
+       "longitude": 77.590125,
+       "BriefFacts": "16-07-2025 randu 22:00 samayadalli Imran Khan avaru Whitefield balidalli iddaaga, bike mele bandavaru saraa kittu paraari aadaru. Vehicle number gottilla. Modus operandi: two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride.",
+       "case_category": "FIR",
+       "status": "Charge Sheeted",
+       "crime_sub_head": "Chain snatching",
+       "police_station": "Whitefield Police Station",
+       "district": "Bengaluru Urban",
+       "accused_count": 2,
+       "victim_count": 1,
+       "sections": "IPC 379, IPC 356, IPC 392, IPC 323",
+       "cstype": "A"
+      },
+      "found": true
+     }
+    ]
+   },
+   "payload": {
+    "parsed": {
+     "case_category_code": 1,
+     "district_id": 401,
+     "unit_id": 10,
+     "year": 2025,
+     "serial": 1
+    },
+    "case": {
+     "CrimeNo": "104010010202500001",
+     "CaseNo": "202500001",
+     "CrimeRegisteredDate": "2025-08-01",
+     "IncidentFromDate": "2025-07-16 22:00:00",
+     "latitude": 12.952496,
+     "longitude": 77.590125,
+     "BriefFacts": "16-07-2025 randu 22:00 samayadalli Imran Khan avaru Whitefield balidalli iddaaga, bike mele bandavaru saraa kittu paraari aadaru. Vehicle number gottilla. Modus operandi: two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride.",
+     "case_category": "FIR",
+     "status": "Charge Sheeted",
+     "crime_sub_head": "Chain snatching",
+     "police_station": "Whitefield Police Station",
+     "district": "Bengaluru Urban",
+     "accused_count": 2,
+     "victim_count": 1,
+     "sections": "IPC 379, IPC 356, IPC 392, IPC 323",
+     "cstype": "A"
+    },
+    "found": true
+   },
+   "audit_ref": "seq:39:324cadf6008d",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "caste breakdown of NDPS accused in Kalaburagi": {
+   "supported": true,
+   "template_id": "victim_offender_demographics",
+   "question": "caste breakdown of NDPS accused in Kalaburagi",
+   "lang": "en",
+   "answer": "Refused: breaking crime down by 'caste' (a protected attribute) risks discriminatory profiling. Sensitive attributes are excluded from analysis by design.",
+   "confidence": 0.0,
+   "confidence_band": "suppressed",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "ZCQL JOIN + GROUP BY",
+    "query": "SELECT p.caste bucket, COUNT(*) n FROM person_raw p JOIN fir f ON f.fir_id=p.fir_id WHERE p.role=? AND f.category_id=? AND f.district_id=? GROUP BY bucket ORDER BY n DESC",
+    "params": [
+     "offender",
+     14,
+     415
+    ],
+    "n": 113,
+    "resolved_slots": {
+     "district_id": 415,
+     "category_id": 14,
+     "demographic_dim": "caste",
+     "role": "offender"
+    },
+    "sample_rows": [
+     {
+      "bucket": "",
+      "n": 113
+     }
+    ]
+   },
+   "payload": {
+    "dimension": "caste",
+    "role": "offender",
+    "buckets": [
+     {
+      "bucket": "",
+      "n": 113
+     }
+    ]
+   },
+   "audit_ref": "seq:40:7ef49d197f95",
+   "fairness": {
+    "action": "suppress",
+    "reasons": [
+     "Refused: breaking crime down by 'caste' (a protected attribute) risks discriminatory profiling. Sensitive attributes are excluded from analysis by design."
+    ],
+    "blocked": true
+   },
+   "suppressed": true,
    "router_confidence": 0.9
   },
   "show crime in Bangalore": {
@@ -1300,228 +1543,228 @@
  "audit": {
   "recent": [
    {
-    "seq": 20,
-    "ts": "2026-07-07T22:24:00.943619Z",
+    "seq": 40,
+    "ts": "2026-07-07T22:33:11.528755Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "caste breakdown of NDPS accused in Kalaburagi",
+    "template_id": "victim_offender_demographics",
+    "confidence": 0.0,
+    "fairness_action": "suppress",
+    "row_hash": "7ef49d197f95d0f9448de3c02fd9f4bca74dbed236e0f9388912de1cb5df5199"
+   },
+   {
+    "seq": 39,
+    "ts": "2026-07-07T22:33:10.445179Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show me FIR 104010010202500001",
+    "template_id": "fir_lookup",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "324cadf6008d9c991b2afe2d7421b88d62da657eec2d795703f0a5e0162ec934"
+   },
+   {
+    "seq": 38,
+    "ts": "2026-07-07T22:33:10.379349Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "chargesheet rate by district",
+    "template_id": "disposal_funnel",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "181ea9ac8474eaee649c1e7aa783f2eb889db41472e7f94dc5b40d978bb3a343"
+   },
+   {
+    "seq": 37,
+    "ts": "2026-07-07T22:33:10.276672Z",
     "user_id": "demo",
     "role": "SP",
     "question": "where is chain snatching spiking right now",
     "template_id": "emerging_trend_alert",
     "confidence": 0.1,
     "fairness_action": "annotate",
-    "row_hash": "386bdad860d1cfeafd6c8bfec9e09ee6b790aa192ac440a098fcc2f37ffb173e"
+    "row_hash": "a1b402336f8d10097aa2dda2ab7ac20a2769fb7534094db3a84bfe894195e572"
    },
    {
-    "seq": 19,
-    "ts": "2026-07-07T22:24:00.888737Z",
+    "seq": 36,
+    "ts": "2026-07-07T22:33:10.223796Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "5140c8cba4c0d731860d4e2c0dbaf64cbbeb35d8c702476cd583ce045c2b1a7c"
+    "row_hash": "73c4253c86a7a88ef968d30acd30d9c9818dec96b311b6d2392eeb650920a3de"
    },
    {
-    "seq": 18,
-    "ts": "2026-07-07T22:24:00.857329Z",
+    "seq": 35,
+    "ts": "2026-07-07T22:33:10.171441Z",
     "user_id": "demo",
     "role": "SP",
     "question": "correlate property crime with youth unemployment across districts",
     "template_id": "socio_economic_correlation",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "acd4a3536ca50db66283ca3c99fbb3ffafc7a33eb5c0ca78da444584ef995c00"
+    "row_hash": "65640d7521485bbd4212d453c02f2d06c18169c8a8f5e5b050f38cc39d9e3d1e"
    },
    {
-    "seq": 17,
-    "ts": "2026-07-07T22:24:00.822255Z",
+    "seq": 34,
+    "ts": "2026-07-07T22:33:10.134366Z",
     "user_id": "demo",
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "ed9e2b8368ec589b15de3703a3680db5965c5b2a42edd2998cf29d6ec61db614"
+    "row_hash": "be49b31b2ac2aa84e813918b25ac2977b72aea634b7d46354eaac5d448c38870"
    },
    {
-    "seq": 16,
-    "ts": "2026-07-07T22:24:00.797201Z",
+    "seq": 33,
+    "ts": "2026-07-07T22:33:10.120180Z",
     "user_id": "demo",
     "role": "SP",
     "question": "which stations are overloaded in Bengaluru",
     "template_id": "station_resource_load",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "1fc402f747d449b300cbf38c753967ae293f8a9a5acba740b4d60043c1ec3470"
+    "row_hash": "39f0c155efabfb1a028b116a377a9581a9a4abed366861f5b1517175b9fdc78b"
    },
    {
-    "seq": 15,
-    "ts": "2026-07-07T22:24:00.774199Z",
+    "seq": 32,
+    "ts": "2026-07-07T22:33:10.094489Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show the network around TID002251",
     "template_id": "co_offender_network",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "45c82d52a6ab0652b79a915e486ecc831962cc94fa0516bf8834d35056f9ec97"
+    "row_hash": "4e343648bf4b46ca4a230a5459ace573294de26f84cf4b98d40f9546d348e82e"
    },
    {
-    "seq": 14,
-    "ts": "2026-07-07T22:24:00.571427Z",
+    "seq": 31,
+    "ts": "2026-07-07T22:33:09.899334Z",
     "user_id": "demo",
     "role": "SP",
     "question": "trend of cybercrime in Bengaluru over the last year",
     "template_id": "crime_trend_over_time",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "0e5e6f294f2ff650037b258cd3685413448e2391b2392d1bfa65c308ac8549ea"
+    "row_hash": "bb57f6ab74eebd86096ff8463171820aee8557a5f1cc639ca5419aac1f368ced"
    },
    {
-    "seq": 13,
-    "ts": "2026-07-07T22:24:00.533429Z",
+    "seq": 30,
+    "ts": "2026-07-07T22:33:09.879971Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show chain snatching hotspots in Mysuru last quarter",
     "template_id": "hotspot_by_area_time",
     "confidence": 0.85,
     "fairness_action": "annotate",
-    "row_hash": "06780d14f03abbd383569f07079393af50e0a882afa3e6721c53ce12be4da38d"
+    "row_hash": "c7e43797b6831ef7ba88dbf21014feef58d07007d8f2767e6ca100cf2376c7b8"
    },
    {
-    "seq": 12,
-    "ts": "2026-07-07T22:22:05.891379Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "correlate property crime with youth unemployment across districts",
-    "template_id": "socio_economic_correlation",
-    "confidence": 0.85,
-    "fairness_action": "none",
-    "row_hash": "f65c0fcfa433414a858d0765139d477241c8e530969efd0020a3bec6fd4e4deb"
-   },
-   {
-    "seq": 11,
-    "ts": "2026-07-07T22:22:05.857444Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "which stations are overloaded in Bengaluru",
-    "template_id": "station_resource_load",
-    "confidence": 0.85,
-    "fairness_action": "none",
-    "row_hash": "e0eec6af8a70b9fae239688b7f09af296f3b9326ec1194466bc3540fd2a44509"
-   },
-   {
-    "seq": 10,
-    "ts": "2026-07-07T22:22:05.831301Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "what is the BNS equivalent of IPC 420",
-    "template_id": "bns_section_lookup",
-    "confidence": 1.0,
-    "fairness_action": "none",
-    "row_hash": "4a4ab3edbace13dca83931d72538d5b57c32a4a5ade3865451d349e5644059f7"
-   },
-   {
-    "seq": 9,
-    "ts": "2026-07-07T22:22:05.793308Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "trend of cybercrime in Bengaluru over the last year",
-    "template_id": "crime_trend_over_time",
-    "confidence": 1.0,
-    "fairness_action": "none",
-    "row_hash": "2234a2c036097d397caff6edf52c0c01984641abfae23f308ab95849f1e1689b"
-   },
-   {
-    "seq": 8,
-    "ts": "2026-07-07T22:22:05.752068Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "show chain snatching hotspots in Mysuru last quarter",
-    "template_id": "hotspot_by_area_time",
-    "confidence": 0.85,
-    "fairness_action": "annotate",
-    "row_hash": "828288e45200899c71da3d1e58fdf48f2305918532f9866f5318d3b60ff57bb1"
-   },
-   {
-    "seq": 7,
-    "ts": "2026-07-07T22:22:04.462123Z",
+    "seq": 29,
+    "ts": "2026-07-07T22:26:43.074943Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "82b2799194a4cab4f4cb9e77780de6bb47078310e7ad3172ccbf20b81a8ec58a"
+    "row_hash": "a5bbed3bae0f8a054d318b36910773ff7c02cfa17370f219baadf387fbaaddf9"
    },
    {
-    "seq": 6,
-    "ts": "2026-07-07T22:21:51.996541Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "correlate property crime with youth unemployment across districts",
-    "template_id": "socio_economic_correlation",
-    "confidence": 0.85,
-    "fairness_action": "none",
-    "row_hash": "90f5af7e8e649a52277df6b99b781833d2805278d54f95358f9f45dea90bfab6"
-   },
-   {
-    "seq": 5,
-    "ts": "2026-07-07T22:21:51.961245Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "which stations are overloaded in Bengaluru",
-    "template_id": "station_resource_load",
-    "confidence": 0.85,
-    "fairness_action": "none",
-    "row_hash": "df015fadc838dd9ce91d36712e7709bb1b584e82eae94794f8e80b7298ce3c8a"
-   },
-   {
-    "seq": 4,
-    "ts": "2026-07-07T22:21:51.927537Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "what is the BNS equivalent of IPC 420",
-    "template_id": "bns_section_lookup",
-    "confidence": 1.0,
-    "fairness_action": "none",
-    "row_hash": "7523d1862b2999cdc075800b0582289b404258b866b5deb8b76306cbd5110ad9"
-   },
-   {
-    "seq": 3,
-    "ts": "2026-07-07T22:21:51.889694Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "trend of cybercrime in Bengaluru over the last year",
-    "template_id": "crime_trend_over_time",
-    "confidence": 1.0,
-    "fairness_action": "none",
-    "row_hash": "dd7b993e44a9bc3b5cbf2be20d58208b71548326b037b9aa4f97a345703d8731"
-   },
-   {
-    "seq": 2,
-    "ts": "2026-07-07T22:21:51.845349Z",
-    "user_id": "demo",
-    "role": "SP",
-    "question": "show chain snatching hotspots in Mysuru last quarter",
-    "template_id": "hotspot_by_area_time",
-    "confidence": 0.85,
-    "fairness_action": "annotate",
-    "row_hash": "dab49bfe3a520f84c4b9703f101235b65d956a1d830fa3bc4c5cd78c4e41c6e6"
-   },
-   {
-    "seq": 1,
-    "ts": "2026-07-07T22:21:50.544038Z",
+    "seq": 28,
+    "ts": "2026-07-07T22:26:43.074943Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "aad5ab79bdb2f8026e98d755d2c0935bf3721b2981477e41428fccfea32f86d6"
+    "row_hash": "11ae4442eead2ff9a7a3b2772d5f6d171f0600fad7e59b486cc3e3850a4450f9"
+   },
+   {
+    "seq": 27,
+    "ts": "2026-07-07T22:26:43.057394Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "d2be512bade06bda305167745289be4b881dedf0c220523c128e6f2ce8d05011"
+   },
+   {
+    "seq": 26,
+    "ts": "2026-07-07T22:26:43.057394Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "c1b664805bc7b5957298026f94272d0f2d45e7e7a9547d63ca9439316d9d37e2"
+   },
+   {
+    "seq": 25,
+    "ts": "2026-07-07T22:26:43.039391Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "a3a3956dd41e552bf8a7143592353a3b490a496e339315cf97e5203134205ee4"
+   },
+   {
+    "seq": 24,
+    "ts": "2026-07-07T22:26:43.026304Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "9fc8264cded75caaf21ff64122e9e27a29c3d99ec2ae2a1c8a8973933d19830b"
+   },
+   {
+    "seq": 23,
+    "ts": "2026-07-07T22:26:43.026304Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "09cb13784d2dd30fffaec013b332ced7f6624f4fded4175c7df70eccfd3e4eed"
+   },
+   {
+    "seq": 22,
+    "ts": "2026-07-07T22:26:43.000540Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1.0,
+    "fairness_action": "none",
+    "row_hash": "2fd67a4493fda7310e3226aefede63b819f57b2255281c0a035bbb8c5ecc6ea1"
+   },
+   {
+    "seq": 21,
+    "ts": "2026-07-07T22:26:25.490083Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show chain snatching hotspots in Mysuru last quarter",
+    "template_id": "hotspot_by_area_time",
+    "confidence": 0.85,
+    "fairness_action": "annotate",
+    "row_hash": "1519b5793e611d29a045557c8207ddf45fb8fc58e7adedf6f6f242e3c1ecb1a3"
    }
   ],
   "verify": {
-   "entries": 20,
+   "entries": 40,
    "intact": true,
    "broken_seqs": []
   }

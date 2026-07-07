@@ -28,6 +28,9 @@ DEMO_QUESTIONS = [
     "correlate property crime with youth unemployment across districts",
     "how many thefts in Bengaluru last month",
     "where is chain snatching spiking right now",
+    "chargesheet rate by district",            # official cstype A/B/C funnel
+    "show me FIR 104010010202500001",          # CrimeNo lookup (official id parsed live)
+    "caste breakdown of NDPS accused in Kalaburagi",   # Fairness Guard suppression (official column)
     "show crime in Bangalore",                 # disambiguation
     "will Ramesh commit a crime next week",    # out of scope
 ]

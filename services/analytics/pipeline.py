@@ -95,7 +95,7 @@ def _demo():
     print("\n--- Fairness Guard suppression demo ---")
     res = qe.execute(pipe.ctx, "victim_offender_demographics",
                      {"category": "NDPS / drugs", "district": "Kalaburagi",
-                      "role": "offender", "demographic_dim": "social_category"})
+                      "role": "offender", "demographic_dim": "caste"})
     wrapped = fairness.apply(trust.wrap(ds, res), fairness.assess(res))
     print(f"Q: demographics of NDPS accused by caste in Kalaburagi")
     print(f"   {'SUPPRESSED' if wrapped.get('suppressed') else 'allowed'}: {wrapped['answer']}")

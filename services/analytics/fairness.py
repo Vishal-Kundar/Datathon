@@ -38,6 +38,13 @@ def assess(result: Dict) -> Dict:
         reasons.append("Individual-level output: requires human confirmation before any action "
                        "(no automatic targeting; a wrongly-merged identity is a DPDP harm).")
 
+    # 2b) officer-facing output: workload framing, never performance scoring
+    if tid == "io_workload":
+        action = "human_confirm"
+        reasons.append("Officer-level rows are WORKLOAD support for allocation only - not a "
+                       "performance ranking; no outcome rates are computed. Human confirmation "
+                       "required before any staffing action.")
+
     # 3) base-rate normalization for spatial output
     base_rate = None
     if tid in SPATIAL:

@@ -148,6 +148,12 @@ _CATEGORY_KW = {
 # (intent_keywords, template_id) — order matters (earlier = higher priority)
 _INTENT_RULES = [
     (["weather", "best police", "will ", "next week", "ಮುಂದಿನ ವಾರ", "ಯಾರು ಅಪರಾಧ"], "OUT_OF_SCOPE"),
+    (["fir 1", "fir 3", "fir 4", "fir 8", "case number", "crime no", "crime number",
+      "open case", "fir ತೋರಿಸಿ"], "fir_lookup"),
+    (["chargesheet rate", "disposal", "false case", "undetected rate",
+      "ಚಾರ್ಜ್‌ಶೀಟ್"], "disposal_funnel"),
+    (["io workload", "investigating officer", "per io", "ಕೆಲಸದ ಹೊರೆ",
+      "ತನಿಖಾಧಿಕಾರಿ"], "io_workload"),
     (["hotspot", "ಹಾಟ್‌ಸ್ಪಾಟ್", "hot spot"], "hotspot_by_area_time"),
     (["spik", "surge", "unusual", "red-zone", "ಹೆಚ್ಚಾಗುತ್ತಿದೆ"], "emerging_trend_alert"),
     (["trend", "over the last", "changed", "going up", "ಪ್ರವೃತ್ತಿ"], "crime_trend_over_time"),
@@ -211,6 +217,20 @@ class MockRouterClient:
             m = re.search(r"\b(IPC|BNS)\s*\d+[A-Z]?\b", q, re.I)
             if m:
                 slots["section"] = m.group(0)
+        if template == "fir_lookup":
+            m = re.search(r"\b(\d{18})\b", q)
+            if m:
+                slots["crime_no"] = m.group(1)
+        if template == "victim_offender_demographics":
+            for dim_kw, dim in (("caste", "caste"), ("religion", "religion"),
+                                ("ಜಾತಿ", "caste"), ("ಧರ್ಮ", "religion")):
+                if dim_kw in ql or dim_kw in q:
+                    slots["demographic_dim"] = dim
+                    break
+            if "accused" in ql or "offender" in ql:
+                slots["role"] = "offender"
+            elif "complainant" in ql:
+                slots["role"] = "complainant"
         ambiguous = ("bangalore" in ql and "urban" not in ql and "rural" not in ql and "city" not in ql)
         underspecified = template in ("crime_count", "crime_trend_over_time") and not slots
         conf = 0.55 if (ambiguous or underspecified) else 0.9

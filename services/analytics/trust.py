@@ -29,7 +29,7 @@ def _band(c: float) -> str:
 
 
 # exact lookups/counts are correct regardless of size — don't penalize them as "small sample"
-_NO_SMALL_N = {"bns_section_lookup", "crime_count"}
+_NO_SMALL_N = {"bns_section_lookup", "crime_count", "fir_lookup", "disposal_funnel"}
 
 
 def confidence(ds, result: Dict) -> Dict:
@@ -66,6 +66,11 @@ def caveats(result: Dict) -> List[str]:
         out.append("Repeat-offender list is name-based (pre entity-resolution) and may conflate distinct people.")
     if tid == "socio_economic_correlation":
         out.append("Correlation is NOT causation.")
+    if tid == "io_workload":
+        out.append("Workload support only - NOT a performance ranking; no outcome rates are computed.")
+    if tid == "disposal_funnel":
+        out.append("Disposal mix reflects recording practice as well as investigation outcomes; "
+                   "compare stations with care.")
     if result.get("n", 0) and result.get("n") < 8:
         out.append("Small sample — interpret with caution.")
     return out
@@ -126,6 +131,31 @@ def _narrative(result: Dict) -> str:
             eq = r.get("bns_equivalent") if r["statute"] == "IPC" else r.get("ipc_equivalent")
             return f"{r['statute']} {r['code']} — {r['title']}. Equivalent: {eq}. Cognizable: {r['cognizable']}."
         return "No matching section."
+    if tid == "fir_lookup":
+        if p.get("found"):
+            c = p["case"]
+            pr = p.get("parsed", {})
+            return (f"{c['CrimeNo']}: {c['crime_sub_head']} at {c['police_station']}, "
+                    f"{c['district']} - {c['status']}. Number parses as category "
+                    f"{pr.get('case_category_code')}, district {pr.get('district_id')}, "
+                    f"station {pr.get('unit_id')}, year {pr.get('year')}, "
+                    f"serial {pr.get('serial')}.")
+        if p.get("error"):
+            return p["error"]
+        return "No case found for that Crime Number."
+    if tid == "disposal_funnel":
+        f = p.get("funnel", [])
+        return (f"{p.get('total_cases', 0):,} cases: chargesheet rate "
+                f"{p.get('chargesheet_rate_pct')}%. " +
+                "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f) + ".")
+    if tid == "io_workload":
+        offs = p.get("officers", [])
+        if not offs:
+            return "No investigating officers matched."
+        top = offs[0]
+        return (f"{len(offs)} investigating officers; heaviest load: {top['io_name']} "
+                f"({top['station']}) with {top['arrests_handled']} arrests handled and "
+                f"{top['chargesheets_filed']} chargesheets filed.")
     if tid == "mo_across_jurisdictions":
         mo = p.get("mo_clusters", [])
         return f"{len(mo)} MO pattern(s) across jurisdictions." if mo else "No MO patterns."
@@ -140,7 +170,8 @@ def _narrative(result: Dict) -> str:
 def _sample_rows(result: Dict, k: int = 5):
     p = result.get("payload", {})
     for key in ("sections", "series", "buckets", "stations", "matches", "alerts",
-                "grid_cells", "mo_clusters", "repeat_offenders", "history", "key_players"):
+                "grid_cells", "mo_clusters", "repeat_offenders", "history", "key_players",
+                "funnel", "officers"):
         if isinstance(p.get(key), list):
             return p[key][:k]
     if "nodes" in p:
