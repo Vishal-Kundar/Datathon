@@ -43,6 +43,7 @@ export const api = {
     c => (c.absconder || {})[district]),
   resource: (q = {}) => jget('/resource' + qs(q)),
   correlate: (q = {}) => jget('/correlate' + qs(q)),
+  feed: () => withFallback(() => jget('/feed'), c => ({ feed: c.feed || [] })),
   auditRecent: (k = 10) => withFallback(() => jget('/audit/recent?k=' + k), c => c.audit && { recent: c.audit.recent }),
   auditVerify: () => withFallback(() => jget('/audit/verify'), c => c.audit && c.audit.verify),
 }

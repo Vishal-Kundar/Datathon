@@ -26,6 +26,40 @@ with open(_CATALOG, encoding="utf-8") as _f:
 
 SMALL_N = {"default": 20, "list": 5}
 
+# Schema lineage shown in the Trust panel: which OFFICIAL tables each answer was derived
+# from (strategy (b), plan Q1). Logical-table strings come from the adapter itself.
+try:
+    from schema_adapter import LINEAGE as _ADAPTER_LINEAGE
+except ImportError:                                   # nl-routing-only contexts
+    _ADAPTER_LINEAGE = {}
+_TEMPLATE_TABLES = {
+    "crime_count": ["fir"], "hotspot_by_area_time": ["fir"],
+    "crime_trend_over_time": ["fir"], "emerging_trend_alert": ["fir"],
+    "mo_across_jurisdictions": ["fir"],
+    "top_sections_by_station": ["fir", "fir_section", "master_statute_section"],
+    "victim_offender_demographics": ["person_raw", "fir"],
+    "repeat_offender_profile": ["person_raw", "fir"],
+    "station_resource_load": ["master_police_station", "fir"],
+    "socio_economic_correlation": ["fir", "master_district", "master_socioeconomic"],
+    "bns_section_lookup": ["master_statute_section"],
+    "co_offender_network": [],
+    "fir_lookup": [], "disposal_funnel": [], "io_workload": [],
+}
+_DIRECT_OFFICIAL = {
+    "co_offender_network": "link_edge <- Accused co-occurrence + ArrestSurrender + shared "
+                           "phone (accused_extension)",
+    "fir_lookup": "reads official CaseMaster/Unit/District/CrimeSubHead/CaseStatusMaster directly",
+    "disposal_funnel": "reads official ChargesheetDetails (cstype A/B/C) + CaseMaster directly",
+    "io_workload": "reads official Employee/ArrestSurrender.IOID/ChargesheetDetails directly",
+}
+
+
+def _lineage(tid):
+    lines = [_ADAPTER_LINEAGE[t] for t in _TEMPLATE_TABLES.get(tid, []) if t in _ADAPTER_LINEAGE]
+    if tid in _DIRECT_OFFICIAL:
+        lines.append(_DIRECT_OFFICIAL[tid])
+    return lines
+
 
 def _band(c: float) -> str:
     return "high" if c >= 0.75 else "medium" if c >= 0.5 else "low"
@@ -196,6 +230,7 @@ def wrap(ds, result: Dict, question: str = "", lang: str = "en", audit_ref: str 
         "caveats": caveats(result),
         "provenance": {"method": result.get("method"), "query": result.get("query"),
                        "params": result.get("params"), "n": result.get("n"),
+                       "lineage": _lineage(result.get("template_id")),
                        "resolved_slots": result.get("resolved_slots", {}),
                        "sample_rows": _sample_rows(result)},
         "payload": result.get("payload"),

@@ -3,36 +3,43 @@ import maplibregl from 'maplibre-gl'
 import * as echarts from 'echarts'
 import cytoscape from 'cytoscape'
 
-// Brand palette (kept in sync with styles.css).
-const ACCENT = '#2456e6'
-const HOT = '#cf3636'
-const WARN = '#e0900c'
-const INK = '#1f2a40'
-const GRID = '#eef1f6'
-const AXIS = '#8593a8'
+// Stage palette (kept in sync with styles.css — the dark stage carries the drama,
+// the data carries the colour).
+const GOLD = '#d9a441'
+const HOT = '#ff5f56'
+const AMBER = '#ffb020'
+const STAGE_TEXT = '#c9d6ec'
+const STAGE_MUTED = '#7d8fae'
+const STAGE_GRID = 'rgba(148,173,214,.12)'
 
-// Light, low-saturation basemap (CARTO Positron raster) so the data — not the map — carries colour.
-const LIGHT_STYLE = {
+const REDUCED = typeof window !== 'undefined' &&
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Dark, low-saturation basemap (CARTO dark raster). If venue wifi dies, tiles go blank but
+// the data layers still draw on the dark canvas — DEMO MODE stays legible by design.
+const DARK_STYLE = {
   version: 8,
   sources: {
     base: {
       type: 'raster',
-      tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-              'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+      tiles: ['https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'],
       tileSize: 256, attribution: '© OpenStreetMap, © CARTO',
     },
   },
-  layers: [{ id: 'base', type: 'raster', source: 'base' }],
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#0b1220' } },
+    { id: 'base', type: 'raster', source: 'base', paint: { 'raster-opacity': 0.88 } },
+  ],
 }
 
-// Hotspot map: grid cells as graduated circles + DBSCAN cluster markers.
-export function MapView({ cells = [], clusters = [], center = [76.9, 14.5], zoom = 6 }) {
+// Hotspot map on the stage: graduated gold-to-red circles + cluster markers.
+export function MapView({ cells = [], clusters = [], center = [76.6, 14.6], zoom = 6.2 }) {
   const ref = useRef(null)
-  const mapRef = useRef(null)
   useEffect(() => {
     if (!ref.current) return
-    const map = new maplibregl.Map({ container: ref.current, style: LIGHT_STYLE, center, zoom })
-    mapRef.current = map
+    const map = new maplibregl.Map({ container: ref.current, style: DARK_STYLE, center, zoom,
+      attributionControl: { compact: true } })
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     map.on('load', () => {
       const max = Math.max(1, ...cells.map(c => c.count))
@@ -40,14 +47,18 @@ export function MapView({ cells = [], clusters = [], center = [76.9, 14.5], zoom
         type: 'FeatureCollection',
         features: cells.map(c => ({ type: 'Feature', properties: { count: c.count },
           geometry: { type: 'Point', coordinates: [c.lng, c.lat] } })) } })
+      map.addLayer({ id: 'halo', type: 'circle', source: 'cells', paint: {
+        'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, 10, max, 38],
+        'circle-color': ['interpolate', ['linear'], ['get', 'count'], 1, GOLD, max, HOT],
+        'circle-opacity': 0.16, 'circle-blur': 0.6 } })
       map.addLayer({ id: 'heat', type: 'circle', source: 'cells', paint: {
-        'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, 6, max, 26],
-        'circle-color': ['interpolate', ['linear'], ['get', 'count'], 1, ACCENT, max, HOT],
-        'circle-opacity': 0.6,
-        'circle-stroke-width': 1, 'circle-stroke-color': '#ffffff', 'circle-stroke-opacity': 0.8 } })
-      if (cells.length) map.fitBounds(bounds(cells), { padding: 60, maxZoom: 13 })
+        'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, 5, max, 20],
+        'circle-color': ['interpolate', ['linear'], ['get', 'count'], 1, GOLD, max, HOT],
+        'circle-opacity': 0.75,
+        'circle-stroke-width': 1, 'circle-stroke-color': '#0b1220' } })
+      if (cells.length) map.fitBounds(bounds(cells), { padding: 70, maxZoom: 12.5, animate: !REDUCED })
       clusters.forEach(cl => {
-        new maplibregl.Marker({ color: WARN })
+        new maplibregl.Marker({ color: AMBER })
           .setLngLat([cl.lng, cl.lat])
           .setPopup(new maplibregl.Popup({ offset: 18 }).setText(`Cluster: ${cl.count} incidents`))
           .addTo(map)
@@ -64,39 +75,73 @@ function bounds(cells) {
   return b
 }
 
-// Monthly trend line (light theme).
+const CHART_BASE = {
+  backgroundColor: 'transparent',
+  textStyle: { color: STAGE_MUTED, fontFamily: 'Inter, "Noto Sans Kannada", sans-serif' },
+  tooltip: { trigger: 'axis', backgroundColor: '#16233a', borderColor: STAGE_GRID, borderWidth: 1,
+    textStyle: { color: STAGE_TEXT } },
+}
+
+// Monthly trend line on the stage.
 export function TrendChart({ series = [] }) {
   const ref = useRef(null)
   useEffect(() => {
     if (!ref.current) return
     const chart = echarts.init(ref.current)
     chart.setOption({
-      backgroundColor: 'transparent',
-      textStyle: { color: AXIS, fontFamily: 'Inter, sans-serif' },
-      tooltip: { trigger: 'axis', backgroundColor: '#fff', borderColor: GRID, borderWidth: 1,
-        textStyle: { color: INK }, extraCssText: 'box-shadow:0 6px 20px rgba(19,28,47,.12);' },
-      grid: { left: 48, right: 20, top: 24, bottom: 36 },
+      ...CHART_BASE,
+      grid: { left: 52, right: 26, top: 30, bottom: 40 },
       xAxis: { type: 'category', data: series.map(s => s.month), boundaryGap: false,
-        axisLine: { lineStyle: { color: '#dfe4ee' } }, axisLabel: { color: AXIS },
+        axisLine: { lineStyle: { color: STAGE_GRID } }, axisLabel: { color: STAGE_MUTED },
         axisTick: { show: false } },
-      yAxis: { type: 'value', splitLine: { lineStyle: { color: GRID } },
-        axisLabel: { color: AXIS }, axisLine: { show: false } },
+      yAxis: { type: 'value', splitLine: { lineStyle: { color: STAGE_GRID } },
+        axisLabel: { color: STAGE_MUTED }, axisLine: { show: false } },
       series: [{
-        type: 'line', smooth: true, symbol: 'circle', symbolSize: 6,
-        data: series.map(s => s.count),
-        lineStyle: { color: ACCENT, width: 2.5 },
-        itemStyle: { color: ACCENT, borderColor: '#fff', borderWidth: 1.5 },
+        type: 'line', smooth: true, symbol: 'circle', symbolSize: 5,
+        data: series.map(s => s.count), animation: !REDUCED,
+        lineStyle: { color: GOLD, width: 2.5 },
+        itemStyle: { color: GOLD, borderColor: '#0b1220', borderWidth: 1.5 },
         areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(36,86,230,.20)' }, { offset: 1, color: 'rgba(36,86,230,.02)' }]) },
+          { offset: 0, color: 'rgba(217,164,65,.28)' }, { offset: 1, color: 'rgba(217,164,65,.02)' }]) },
       }],
     })
     const onR = () => chart.resize(); window.addEventListener('resize', onR)
     return () => { window.removeEventListener('resize', onR); chart.dispose() }
   }, [JSON.stringify(series)])
-  return <div ref={ref} style={{ height: 360 }} />
+  return <div className="stage-chart" ref={ref} />
 }
 
-// Criminal network graph (Cytoscape, light). Center node highlighted.
+// Horizontal bars (disposal funnel, resource load) on the stage.
+export function BarChart({ items = [], valueKey = 'n', labelKey = 'outcome', colors }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!ref.current) return
+    const chart = echarts.init(ref.current)
+    const palette = colors || [GOLD, HOT, AMBER, STAGE_MUTED, '#38c172']
+    chart.setOption({
+      ...CHART_BASE,
+      grid: { left: 190, right: 40, top: 26, bottom: 30 },
+      xAxis: { type: 'value', splitLine: { lineStyle: { color: STAGE_GRID } },
+        axisLabel: { color: STAGE_MUTED } },
+      yAxis: { type: 'category', data: items.map(i => i[labelKey]).reverse(),
+        axisLine: { lineStyle: { color: STAGE_GRID } },
+        axisLabel: { color: STAGE_TEXT, fontSize: 12, width: 170, overflow: 'truncate' } },
+      series: [{
+        type: 'bar', animation: !REDUCED, barMaxWidth: 26,
+        data: items.map((it, i) => ({
+          value: it[valueKey],
+          itemStyle: { color: palette[i % palette.length], borderRadius: [0, 4, 4, 0] },
+        })).reverse(),
+        label: { show: true, position: 'right', color: STAGE_TEXT, fontSize: 11.5 },
+      }],
+    })
+    const onR = () => chart.resize(); window.addEventListener('resize', onR)
+    return () => { window.removeEventListener('resize', onR); chart.dispose() }
+  }, [JSON.stringify(items)])
+  return <div className="stage-chart" ref={ref} />
+}
+
+// Criminal network graph on the stage. Center node burns red.
 export function NetworkGraph({ data }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -109,15 +154,15 @@ export function NetworkGraph({ data }) {
           types: (e.types || []).join(',') } })),
       ],
       style: [
-        { selector: 'node', style: { 'background-color': ACCENT, label: 'data(id)',
-          color: INK, 'font-size': 8, 'font-family': 'Inter, sans-serif',
+        { selector: 'node', style: { 'background-color': GOLD, label: 'data(id)',
+          color: STAGE_MUTED, 'font-size': 8, 'font-family': 'Inter, sans-serif',
           'text-margin-y': -4, 'text-valign': 'top',
-          width: 'mapData(deg,1,30,12,46)', height: 'mapData(deg,1,30,12,46)',
-          'border-width': 1.5, 'border-color': '#ffffff' } },
-        { selector: 'node[?center]', style: { 'background-color': HOT, 'border-color': '#ffffff',
+          width: 'mapData(deg,1,30,12,44)', height: 'mapData(deg,1,30,12,44)',
+          'border-width': 1.5, 'border-color': '#0b1220' } },
+        { selector: 'node[?center]', style: { 'background-color': HOT, 'border-color': '#ffd9d6',
           'border-width': 2.5, 'font-size': 12, 'font-weight': 'bold', color: HOT } },
-        { selector: 'edge', style: { width: 'mapData(w,1,10,1,5)', 'line-color': '#c2cbdb',
-          'curve-style': 'haystack', opacity: 0.8 } },
+        { selector: 'edge', style: { width: 'mapData(w,1,10,1,4.5)', 'line-color': '#33456a',
+          'curve-style': 'haystack', opacity: 0.85 } },
       ],
       layout: { name: 'cose', animate: false, nodeRepulsion: 8000, idealEdgeLength: 70 },
     })

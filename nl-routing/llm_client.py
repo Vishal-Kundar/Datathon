@@ -206,6 +206,9 @@ class MockRouterClient:
         m = re.search(r"history of ([A-Z][a-z]+ [A-Z][a-z]+)", q)
         if m:
             slots["person"] = m.group(1)
+        m = re.search(r"\b(TID\d{6})\b", q)          # entity references (canonical truth ids)
+        if m:
+            slots["person"] = m.group(1)
         if "ಮಂಜುನಾಥ" in q:
             slots["person"] = "Manjunath Gowda"
         if template == "socio_economic_correlation":

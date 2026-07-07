@@ -80,6 +80,11 @@ def apply(answer: Dict, assessment: Dict) -> Dict:
         answer["confidence"] = 0.0
         answer["confidence_band"] = "suppressed"
         answer["suppressed"] = True
+        # strip the computed data too: a suppressed answer that still ships its payload
+        # (and sample rows) is a data leak, not a refusal — the guard acts at the boundary
+        answer["payload"] = {}
+        if isinstance(answer.get("provenance"), dict):
+            answer["provenance"] = dict(answer["provenance"], sample_rows=[])
     elif assessment["action"] == "human_confirm":
         answer["requires_human_confirmation"] = True
     return answer

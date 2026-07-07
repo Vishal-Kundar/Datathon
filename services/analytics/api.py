@@ -222,6 +222,20 @@ def absconder(district: str):
     return ow.absconder_brief(ctx, district)
 
 
+@app.get("/feed")
+def feed(k: int = 30):
+    """Latest registered cases for the console's live-feed ticker (CrimeNo + labels only)."""
+    ds, _, _, _ = _ready()
+    rows = ds.query(
+        "SELECT f.fir_id, f.registered_ts, f.event_ts, c.name AS category, d.name AS district, "
+        "s.name AS station FROM fir f "
+        "JOIN master_crime_category c ON c.category_id = f.category_id "
+        "JOIN master_district d ON d.district_id = f.district_id "
+        "JOIN master_police_station s ON s.station_id = f.station_id "
+        "ORDER BY f.registered_ts DESC LIMIT ?", [min(int(k), 100)])
+    return {"feed": rows}
+
+
 @app.get("/audit/recent")
 def audit_recent(k: int = 10):
     _, _, _, audit = _ready()
