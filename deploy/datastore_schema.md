@@ -1,166 +1,292 @@
-# Catalyst Data Store — schema & import
+# Catalyst Data Store — schema & import (OFFICIAL KSP schema, 2026-07 remap)
 
-How to create the 11 tables in the Catalyst Data Store and load the synthetic dataset into them.
-Verified against docs.catalyst.zoho.com (2026-06-09). Companion to [`RUNBOOK.md`](RUNBOOK.md).
+How to create the 36 tables in the Catalyst Data Store and load the synthetic dataset.
+Companion to [`RUNBOOK.md`](RUNBOOK.md). Supersedes the v0.1 11-table layout;
+the analytics engine derives its logical tables from these via
+`services/analytics/schema_adapter.py` at snapshot time.
 
 ## Key facts that shaped this schema
 
-- **Every table auto-gets** `ROWID` (the primary key), `CREATORID`, `CREATEDTIME`, `MODIFIEDTIME`.
-  You do **not** create those. (They're why the snapshot loader selects explicit columns, never
-  `SELECT *` — `fir` has 18 cols + 4 system = 22 > the ZCQL 20-column cap.)
-- **No Foreign-Key column type is used.** Our analytics runs on a SQLite *snapshot* (the loader
-  pulls each table independently), so relationships are plain natural-key columns and joins happen
-  in the snapshot, not in live ZCQL. This makes imports trivial straight inserts (no `fk_mapping`).
-  *(If you later want live ZCQL JOINs across Data Store tables, add FK relationships then — not
-  required for this build, and ZCQL allows max 4 JOIN clauses / 1 condition each.)*
-- **Native `Date` / `DateTime` types exist** (`YYYY-MM-DD` / `YYYY-MM-DD HH:MM:SS`). We use them
-  for timestamps. **Import escape hatch:** if a bulk import rejects any value (a malformed date, an
-  empty `Int`, a non-`TRUE/FALSE` boolean), just declare that column **VarChar** and re-import —
-  the analytics snapshot re-types every column in SQLite regardless, so nothing downstream breaks.
-- **Table names**: alphanumeric + underscore, no leading digit (ours all comply).
-- **Dev import cap = 5,000 rows/table**; use `--production` (no cap) or the Bulk Write job for 60k.
+- **Every table auto-gets** `ROWID`, `CREATORID`, `CREATEDTIME`, `MODIFIEDTIME` — do not create those.
+  `CaseMaster` has 18 columns (+4 system = 22 > the ZCQL 20-column cap), so the snapshot
+  loader selects explicit columns, never `SELECT *`.
+- **No Foreign-Key column type is used.** Analytics runs on a SQLite snapshot; relationships
+  are plain columns and joins happen in the snapshot, not live ZCQL.
+- **Import escape hatch:** if a bulk import rejects a value (malformed date, empty Int,
+  non-TRUE/FALSE boolean), declare that column **VarChar** and re-import — the snapshot
+  re-types every column in SQLite regardless.
+- **BIT columns** (`Active`, `PhysicallyChallenged`, `IsAccused`, ...) are emitted as `1`/`0`
+  strings -> declare **VarChar** (avoids TRUE/FALSE import friction).
+- **Dev import cap = 5,000 rows/table**; use `--production` for the 60k dataset.
+- `GenderID` has **no master in the official doc** (plan R6): `supp_gender` is our 3-row convention.
+- Row counts at default scale: CaseMaster 60,000 · Accused ~61k · Victim ~57k ·
+  ComplainantDetails 60,000 · ActSectionAssociation ~139k · ChargesheetDetails ~43k ·
+  ArrestSurrender ~16k · Employee ~900 · link_edge ~26k.
 
-Column types: **VarChar** ≤255 · **Text** ≤10,000 · **Int** 4-byte · **BigInt** 8-byte ·
-**Double** · **Boolean** · **Date** · **DateTime**.
 
----
+## Official ER tables (Police_FIR_ER_Diagram.pdf, exact column names)
 
-## Master / reference tables
+### `State`
+| column | type | column | type |
+|---|---|---|---|
+| StateID | Int | StateName | VarChar |
+| NationalityID | Int | Active | VarChar |
 
-### `master_district`
-| column | type | | column | type |
-|---|---|---|---|---|
-| district_id | VarChar | | police_range | VarChar |
-| name | VarChar | | centroid_lat | Double |
-| region | VarChar | | centroid_lng | Double |
+### `District`
+| column | type | column | type |
+|---|---|---|---|
+| DistrictID | Int | DistrictName | VarChar |
+| StateID | Int | Active | VarChar |
 
-### `master_socioeconomic`
-| column | type | | column | type |
-|---|---|---|---|---|
-| district_id | VarChar | | per_capita_income_idx | Double |
-| population | Int | | youth_unemployment_pct | Double |
-| area_sq_km | Double | | population_year | Int |
-| urbanization_pct | Double | | literacy_pct | Double |
+### `UnitType`
+| column | type | column | type |
+|---|---|---|---|
+| UnitTypeID | Int | UnitTypeName | VarChar |
+| CityDistState | VarChar | Hierarchy | Int |
+| Active | VarChar |  |  |
 
-### `master_police_station`
-| column | type | | column | type |
-|---|---|---|---|---|
-| station_id | VarChar | | jurisdiction_type | VarChar |
-| name | VarChar | | sanctioned_strength | Int |
-| district_id | VarChar | | current_strength | Int |
-| lat | Double | | lng | Double |
+### `Unit`
+| column | type | column | type |
+|---|---|---|---|
+| UnitID | Int | UnitName | VarChar |
+| TypeID | Int | ParentUnit | Int |
+| NationalityID | Int | StateID | Int |
+| DistrictID | Int | Active | VarChar |
 
-### `master_crime_category`
-| column | type | notes |
-|---|---|---|
-| category_id | VarChar | |
-| name | VarChar | |
-| is_heinous | VarChar | boolean-ish; VarChar avoids `TRUE/FALSE` import friction |
+### `Rank`
+| column | type | column | type |
+|---|---|---|---|
+| RankID | Int | RankName | VarChar |
+| Hierarchy | Int | Active | VarChar |
 
-> The CSV also has a `group` column. **Skip it** — `group` is a ZCQL/SQL reserved word and no
-> template uses it. (If you must, create it as `crime_group`.)
+### `Designation`
+| column | type | column | type |
+|---|---|---|---|
+| DesignationID | Int | DesignationName | VarChar |
+| Active | VarChar | SortOrder | Int |
 
-### `master_statute_section`
-| column | type | | column | type |
-|---|---|---|---|---|
-| section_id | VarChar | | bns_equivalent | VarChar |
-| statute | VarChar | | cognizable | VarChar |
-| code | VarChar | | limitation_days | VarChar |
-| title | VarChar | | | |
-| ipc_equivalent | VarChar | | | |
+### `Employee`
+| column | type | column | type |
+|---|---|---|---|
+| EmployeeID | Int | DistrictID | Int |
+| UnitID | Int | RankID | Int |
+| DesignationID | Int | KGID | VarChar |
+| FirstName | VarChar | EmployeeDOB | VarChar |
+| GenderID | Int | BloodGroupID | Int |
+| PhysicallyChallenged | VarChar | AppointmentDate | VarChar |
 
-> `limitation_days` is **VarChar** on purpose — it is sometimes blank, and the co-pilot already
-> string-checks it (`.isdigit()`).
+### `Court`
+| column | type | column | type |
+|---|---|---|---|
+| CourtID | Int | CourtName | VarChar |
+| DistrictID | Int | StateID | Int |
+| Active | VarChar |  |  |
 
----
+### `CaseCategory`
+| column | type | column | type |
+|---|---|---|---|
+| CaseCategoryID | Int | LookupValue | VarChar |
 
-## Core operational tables
+### `GravityOffence`
+| column | type | column | type |
+|---|---|---|---|
+| GravityOffenceID | Int | LookupValue | VarChar |
 
-### `fir` (18 columns — at the 20-col ZCQL ceiling once you add SELECT'd system cols)
-| column | type | | column | type |
-|---|---|---|---|---|
-| fir_id | VarChar | | place_text | Text |
-| station_id | VarChar | | mo_text | Text |
-| district_id | VarChar | | status | VarChar |
-| registered_ts | DateTime | | disposition | VarChar |
-| event_ts | DateTime | | source_batch | VarChar |
-| category_id | VarChar | | source_record_id | VarChar |
-| narrative_text | Text | | data_quality_score | Double |
-| narrative_lang | VarChar | | demo_tag | VarChar |
-| lat | Double | | lng | Double |
+### `CaseStatusMaster`
+| column | type | column | type |
+|---|---|---|---|
+| CaseStatusID | Int | CaseStatusName | VarChar |
 
-### `fir_section`
-| column | type | notes |
-|---|---|---|
-| id | VarChar | |
-| fir_id | VarChar | |
-| section_id | VarChar | |
-| is_primary | VarChar | boolean-ish → VarChar |
+### `CasteMaster`
+| column | type | column | type |
+|---|---|---|---|
+| caste_master_id | Int | caste_master_name | VarChar |
 
-### `person_raw` (16 columns)
-| column | type | | column | type |
-|---|---|---|---|---|
-| raw_person_id | VarChar | | phone_masked | VarChar |
-| fir_id | VarChar | | gov_id_masked | VarChar |
-| role | VarChar | | occupation | VarChar |
-| name | VarChar | | sensitive_attrs | Text |
-| name_translit | VarChar | | source_record_id | VarChar |
-| alias_text | VarChar | | data_quality_score | Double |
-| dob | VarChar | | age_stated | Int |
-| gender | VarChar | | address_text | Text |
+### `ReligionMaster`
+| column | type | column | type |
+|---|---|---|---|
+| ReligionID | Int | ReligionName | VarChar |
 
-> `dob` is **VarChar** (often missing/partial — the "dirty data" the ER feature earns its keep on).
+### `OccupationMaster`
+| column | type | column | type |
+|---|---|---|---|
+| OccupationID | Int | OccupationName | VarChar |
+
+### `CrimeHead`
+| column | type | column | type |
+|---|---|---|---|
+| CrimeHeadID | Int | CrimeGroupName | VarChar |
+| Active | VarChar |  |  |
+
+### `CrimeSubHead`
+| column | type | column | type |
+|---|---|---|---|
+| CrimeSubHeadID | Int | CrimeHeadID | Int |
+| CrimeHeadName | VarChar | SeqID | Int |
+
+### `Act`
+| column | type | column | type |
+|---|---|---|---|
+| ActCode | VarChar | ActDescription | VarChar |
+| ShortName | VarChar | Active | VarChar |
+
+### `Section`
+| column | type | column | type |
+|---|---|---|---|
+| ActCode | VarChar | SectionCode | VarChar |
+| SectionDescription | VarChar | Active | VarChar |
+
+### `CrimeHeadActSection`
+| column | type | column | type |
+|---|---|---|---|
+| CrimeHeadID | Int | ActCode | VarChar |
+| SectionCode | VarChar |  |  |
+
+### `CaseMaster`
+| column | type | column | type |
+|---|---|---|---|
+| CaseMasterID | Int | CrimeNo | VarChar |
+| CaseNo | VarChar | CrimeRegisteredDate | VarChar |
+| PolicePersonID | Int | PoliceStationID | Int |
+| CaseCategoryID | Int | GravityOffenceID | Int |
+| CrimeMajorHeadID | Int | CrimeMinorHeadID | Int |
+| CaseStatusID | Int | CourtID | Int |
+| IncidentFromDate | VarChar | IncidentToDate | VarChar |
+| InfoReceivedPSDate | VarChar | latitude | Double |
+| longitude | Double | BriefFacts | Text |
+
+### `ComplainantDetails`
+| column | type | column | type |
+|---|---|---|---|
+| ComplainantID | Int | CaseMasterID | Int |
+| ComplainantName | VarChar | AgeYear | Int |
+| OccupationID | Int | ReligionID | Int |
+| CasteID | Int | GenderID | Int |
+
+### `Victim`
+| column | type | column | type |
+|---|---|---|---|
+| VictimMasterID | Int | CaseMasterID | Int |
+| VictimName | VarChar | AgeYear | Int |
+| GenderID | Int | VictimPolice | VarChar |
+
+### `Accused`
+| column | type | column | type |
+|---|---|---|---|
+| AccusedMasterID | Int | CaseMasterID | Int |
+| AccusedName | VarChar | AgeYear | Int |
+| GenderID | Int | PersonID | VarChar |
+
+### `ActSectionAssociation`
+| column | type | column | type |
+|---|---|---|---|
+| CaseMasterID | Int | ActID | VarChar |
+| SectionID | VarChar | ActOrderID | Int |
+| SectionOrderID | Int |  |  |
+
+### `ArrestSurrender`
+| column | type | column | type |
+|---|---|---|---|
+| ArrestSurrenderID | Int | CaseMasterID | Int |
+| ArrestSurrenderTypeID | Int | ArrestSurrenderDate | VarChar |
+| ArrestSurrenderStateId | Int | ArrestSurrenderDistrictId | Int |
+| PoliceStationID | Int | IOID | Int |
+| CourtID | Int | AccusedMasterID | Int |
+| IsAccused | VarChar | IsComplainantAccused | VarChar |
+
+### `ChargesheetDetails`
+| column | type | column | type |
+|---|---|---|---|
+| CSID | Int | CaseMasterID | Int |
+| csdate | VarChar | cstype | VarChar |
+| PolicePersonID | Int |  |  |
+
+
+## Supplemental tables (clearly labeled; fields the released excerpt does not define)
+
+### `supp_gender`
+| column | type | column | type |
+|---|---|---|---|
+| GenderID | Int | GenderName | VarChar |
+
+### `supp_unit_geo`
+| column | type | column | type |
+|---|---|---|---|
+| UnitID | Int | lat | Double |
+| lng | Double | jurisdiction_type | VarChar |
+
+### `supp_district_info`
+| column | type | column | type |
+|---|---|---|---|
+| DistrictID | Int | LegacyID | VarChar |
+| Region | VarChar | PoliceRange | VarChar |
+| centroid_lat | Double | centroid_lng | Double |
+
+### `supp_socioeconomic`
+| column | type | column | type |
+|---|---|---|---|
+| DistrictID | Int | population | Int |
+| area_sq_km | Double | urbanization_pct | Double |
+| literacy_pct | Double | per_capita_income_idx | Double |
+| youth_unemployment_pct | Double | population_year | Int |
+
+### `supp_statute`
+| column | type | column | type |
+|---|---|---|---|
+| section_id | VarChar | ActCode | VarChar |
+| SectionCode | VarChar | statute | VarChar |
+| code | VarChar | title | VarChar |
+| ipc_equivalent | VarChar | bns_equivalent | VarChar |
+| cognizable | VarChar | limitation_days | VarChar |
+
+### `accused_extension`
+| column | type | column | type |
+|---|---|---|---|
+| AccusedMasterID | Int | FatherName | VarChar |
+| AddressText | Text | PhoneMasked | VarChar |
+| DOB | VarChar |  |  |
+
+### `supp_case_meta`
+| column | type | column | type |
+|---|---|---|---|
+| CaseMasterID | Int | demo_tag | VarChar |
+| narrative_lang | VarChar | source_batch | VarChar |
+| source_record_id | VarChar |  |  |
+
+
+## Derived analytics layer (computed offline, imported like any table)
 
 ### `link_edge`
-| column | type | | column | type |
-|---|---|---|---|---|
-| id | VarChar | | weight | Double |
-| src_canonical_id | VarChar | | evidence_fir_ids | Text |
-| dst_canonical_id | VarChar | | first_seen_ts | DateTime |
-| edge_type | VarChar | | last_seen_ts | DateTime |
-
----
-
-## Entity-resolution outputs (computed offline, imported like any table)
-
-Entity resolution is **not** re-run in the cloud (it took ~214s on 123k persons). Run it once
-locally (`entity_resolution.py --write`), export the two tables to CSV
-(`deploy/export_er_csv.py`), and import them so warm-up just snapshots them.
+| column | type | column | type |
+|---|---|---|---|
+| id | VarChar | src_canonical_id | VarChar |
+| dst_canonical_id | VarChar | edge_type | VarChar |
+| weight | Double | evidence_fir_ids | Text |
+| first_seen_ts | VarChar | last_seen_ts | VarChar |
 
 ### `entity_alias`
-| column | type |
-|---|---|
-| raw_person_id | VarChar |
-| canonical_id | VarChar |
+| column | type | column | type |
+|---|---|---|---|
+| raw_person_id | VarChar | canonical_id | VarChar |
 
 ### `canonical_entity`
-| column | type |
-|---|---|
-| canonical_id | VarChar |
-| best_name | VarChar |
-| n_records | Int |
-
----
+| column | type | column | type |
+|---|---|---|---|
+| canonical_id | VarChar | best_name | VarChar |
+| n_records | Int |  |  |
 
 ## Loading the data
 
-1. Generate data + build the SQLite + persist ER, then export the ER CSVs:
-   ```bash
-   (cd data-generator && python3 generate.py)                       # -> data-generator/output/*.csv
-   (cd services/analytics && python3 load_db.py && python3 entity_resolution.py --write)
-   python3 deploy/export_er_csv.py                                  # -> deploy/datastore_csv/{entity_alias,canonical_entity}.csv
-   ```
-2. Create the 11 tables in the Console (Data Store → New Table) using the columns above.
-3. Import every table (production, no row cap) — ordered helper:
-   ```bash
-   bash deploy/import_datastore.sh            # runs `catalyst ds:import ... --production` per table
-   ```
-   The first CSV row must be the header (it is). The CLI auto-uploads each CSV to the project's
-   Stratus bucket and runs the bulk-write job.
+```bash
+# 1. generate + build SQLite + persist ER (extended mode) + export the ER CSVs
+(cd data-generator && python3 generate.py)
+(cd services/analytics && python3 load_db.py && python3 entity_resolution.py --write)
+python3 deploy/export_er_csv.py
+# 2. create the tables in the Console (Data Store -> New Table) using the columns above
+# 3. import everything (production, no row cap); dry-run first
+DRY_RUN=1 bash deploy/import_datastore.sh
+bash deploy/import_datastore.sh
+```
 
-> **Upsert / re-import** (optional): pass a config file whose table key is **`table_identifier`**
-> (NOT `table`):
-> ```json
-> { "table_identifier": "fir", "operation": "upsert", "find_by": "fir_id" }
-> ```
-> `catalyst ds:import data-generator/output/fir.csv --config deploy/import/fir.upsert.json --production`
+> **Upsert / re-import** (optional): config key is **`table_identifier`** (NOT `table`):
+> `{ "table_identifier": "CaseMaster", "operation": "upsert", "find_by": "CrimeNo" }`

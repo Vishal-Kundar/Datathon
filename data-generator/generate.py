@@ -43,7 +43,8 @@ def main():
     summary = gen._write_summary()
     dt = time.time() - t0
 
-    print(f"\n✅ Generated in {dt:.1f}s  →  {os.path.abspath(cfg.output_dir)}")
+    # ASCII-only output: Windows consoles decode as cp1252 and crash on emoji/arrows
+    print(f"\nOK Generated in {dt:.1f}s  ->  {os.path.abspath(cfg.output_dir)}")
     print("   Tables:")
     for tname, n in summary["counts"].items():
         print(f"     {tname:28s} {n:>8,}")

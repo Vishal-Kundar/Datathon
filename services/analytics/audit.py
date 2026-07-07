@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import threading
 from datetime import datetime
 
 _HERE = os.path.dirname(__file__)
@@ -21,7 +22,11 @@ _GENESIS = "0" * 64
 class AuditLog:
     def __init__(self, db_path: str = DEFAULT_AUDIT_DB):
         os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
-        self.con = sqlite3.connect(db_path)
+        # cross-thread use (warm-up thread creates; request threads write) + a lock:
+        # log() reads the last hash then inserts, and an interleaved pair would FORK the
+        # hash chain — serialization here is an integrity requirement, not a nicety.
+        self._lock = threading.Lock()
+        self.con = sqlite3.connect(db_path, check_same_thread=False)
         self.con.execute(
             "CREATE TABLE IF NOT EXISTS audit_log ("
             "seq INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, user_id TEXT, role TEXT, "
@@ -38,6 +43,12 @@ class AuditLog:
             params, query: str, result_hash: str, confidence: float,
             fairness_action: str = "none", pii_masked: bool = True) -> dict:
         ts = datetime.utcnow().isoformat() + "Z"
+        with self._lock:
+            return self._log_locked(ts, user_id, role, question, lang, template_id, params,
+                                    query, result_hash, confidence, fairness_action, pii_masked)
+
+    def _log_locked(self, ts, user_id, role, question, lang, template_id, params,
+                    query, result_hash, confidence, fairness_action, pii_masked) -> dict:
         prev = self._last_hash()
         payload = json.dumps({"ts": ts, "user_id": user_id, "role": role, "question": question,
                               "lang": lang, "template_id": template_id, "params": params,

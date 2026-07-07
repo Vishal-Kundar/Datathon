@@ -10,6 +10,16 @@ Legal/ER discipline (from the adversarial review, baked in):
 
 Resolves the offender/co_accused population (the real repeat-offender target; victims are
 unique by construction). Evaluated against the hidden _validation_entity_truth.csv.
+
+DUAL MODE (plan Q2, approved 2026-07-08 — the two numbers are ALWAYS reported side by side):
+  * "official"         — ONLY the fields the released official ER excerpt gives Accused
+                         (name/age/gender). The >=2-independent-strong-keys safety rule can
+                         then never fire: safe auto-merge structurally collapses. Honest.
+  * "official_relaxed" — what you get if you LOWER the safety bar to name+gender+age on the
+                         excerpt fields: merges happen, precision craters on name collisions.
+  * "extended"         — adds accused_extension (father name/address/phone/dob: fields real
+                         CCTNS person records carry that the excerpt omits). Restores the
+                         measured headline quality. Data completeness is a policy lever.
 """
 from __future__ import annotations
 import argparse
@@ -69,9 +79,11 @@ class UnionFind:
             self.p[ra] = rb
 
 
-def _score(r1: dict, r2: dict) -> Tuple[str, float, List[str]]:
+def _score(r1: dict, r2: dict, relaxed: bool = False) -> Tuple[str, float, List[str]]:
     """Return (decision, confidence, keys). decision in {merge, review, no}.
-    Uses pre-cached lowercased ('_lr') and translit-normalized ('_nf') names for speed."""
+    Uses pre-cached lowercased ('_lr') and translit-normalized ('_nf') names for speed.
+    relaxed=True additionally allows name+gender+age merges (the unsafe official-excerpt
+    fallback measured for the dual-mode comparison — NOT used in production)."""
     sim = jaro_winkler(r1["_lr"], r2["_lr"])
     if r1["_nf"] and r2["_nf"]:
         n = jaro_winkler(r1["_nf"], r2["_nf"])
@@ -99,6 +111,13 @@ def _score(r1: dict, r2: dict) -> Tuple[str, float, List[str]]:
         return ("merge", min(0.99, 0.8 + sim * 0.2), keys)
     if sim >= NAME_AUTO and gender_match and (phone_match or dob_match):
         return ("merge", 0.9, keys + ["gender"])
+    if relaxed:
+        # official-excerpt fallback: age is a WEAK key (stated ages drift +/-1 and collide
+        # constantly). This rule exists to MEASURE what lowering the bar costs.
+        a1, a2 = r1.get("age_stated"), r2.get("age_stated")
+        age_close = a1 not in (None, "") and a2 not in (None, "") and abs(int(a1) - int(a2)) <= 1
+        if sim >= NAME_AUTO and gender_match and age_close:
+            return ("merge", 0.75, keys + ["gender", "age(weak)"])
     # mid-confidence -> human review (phone-gated so the queue is small + meaningful):
     # same name + shared phone but DOB can't confirm. Never auto-merged.
     if sim >= NAME_AUTO and phone_match and not dob_match:
@@ -106,11 +125,24 @@ def _score(r1: dict, r2: dict) -> Tuple[str, float, List[str]]:
     return ("no", sim, keys)
 
 
-def resolve(ds: "dbmod.DataStore", roles=("offender", "co_accused")) -> dict:
+MODES = ("official", "official_relaxed", "extended")
+
+
+def resolve(ds: "dbmod.DataStore", roles=("offender", "co_accused"),
+            mode: str = "extended") -> dict:
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}")
     placeholders = ",".join("?" * len(roles))
     rows = ds.query(
-        f"SELECT raw_person_id, name, dob, gender, phone_masked FROM person_raw "
+        f"SELECT raw_person_id, name, dob, gender, phone_masked, age_stated FROM person_raw "
         f"WHERE role IN ({placeholders})", roles)
+    if mode in ("official", "official_relaxed"):
+        # the released official excerpt gives Accused ONLY name/age/gender:
+        # blank the extension-sourced signals so the measurement is honest
+        for r in rows:
+            r["dob"] = ""
+            r["phone_masked"] = ""
+    relaxed = (mode == "official_relaxed")
     by_id = {r["raw_person_id"]: r for r in rows}
     # precompute normalized name forms ONCE per record (hot-loop optimization)
     for r in rows:
@@ -139,7 +171,7 @@ def resolve(ds: "dbmod.DataStore", roles=("offender", "co_accused")) -> dict:
             for j in range(i + 1, len(ids)):
                 b = ids[j]
                 comparisons += 1
-                dec, conf, keys = _score(ra, by_id[b])
+                dec, conf, keys = _score(ra, by_id[b], relaxed)
                 if dec == "merge":
                     uf.union(a, b)
                 elif dec == "review":
@@ -163,10 +195,11 @@ def _pair_count(sizes):
 
 
 def evaluate(clusters: Dict[str, List[str]], by_id: dict) -> dict:
+    # truth keys are AccusedMasterIDs; person_raw view ids are 'A'-prefixed
     truth = {}
     with open(TRUTH_CSV, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            truth[r["raw_person_id"]] = r["true_individual_id"]
+            truth["A" + r["accused_master_id"]] = r["true_individual_id"]
     ids = [i for i in by_id if i in truth]
     pred_of = {}
     for cid, members in clusters.items():
@@ -226,24 +259,52 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(_HERE, "data", "crime.db"))
     ap.add_argument("--write", action="store_true", help="persist canonical_entity + entity_alias to the DB")
+    ap.add_argument("--mode", default="extended", choices=list(MODES),
+                    help="which mode's clusters to persist with --write (default: extended)")
+    ap.add_argument("--json", default="", help="also dump the 3-mode comparison to this JSON path")
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     import time
-    t0 = time.time()
-    res = resolve(ds)
-    dt = time.time() - t0
-    metrics = evaluate(res["clusters"], res["by_id"])
-    print(f"Entity resolution over {metrics['records']:,} offender records in {dt:.1f}s "
-          f"({res['comparisons']:,} comparisons)")
-    print(f"  true individuals     : {metrics['true_individuals']:,}")
-    print(f"  predicted entities   : {metrics['predicted_clusters']:,}")
-    print(f"  pairwise precision   : {metrics['pairwise_precision']}")
-    print(f"  pairwise recall      : {metrics['pairwise_recall']}")
-    print(f"  pairwise F1          : {metrics['pairwise_f1']}")
-    print(f"  human-review queue   : {len(res['review_queue']):,} mid-confidence pairs (not auto-merged)")
+
+    # DUAL-MODE REPORT (plan Q2): all modes always shown together, clearly captioned.
+    captions = {
+        "official": "OFFICIAL EXCERPT ONLY (Accused = name/age/gender; safety rule cannot fire)",
+        "official_relaxed": "OFFICIAL EXCERPT, BAR LOWERED (name+gender+age; unsafe, measured only)",
+        "extended": "WITH accused_extension (dob/phone/address: fields real CCTNS captures)",
+    }
+    results = {}
+    for mode in MODES:
+        t0 = time.time()
+        res = resolve(ds, mode=mode)
+        dt = time.time() - t0
+        m = evaluate(res["clusters"], res["by_id"])
+        m["review_queue"] = len(res["review_queue"])
+        m["seconds"] = round(dt, 1)
+        results[mode] = (res, m)
+        print(f"\n[{mode}] {captions[mode]}")
+        print(f"  records {m['records']:,} | true persons {m['true_individuals']:,} | "
+              f"predicted {m['predicted_clusters']:,} | comparisons {res['comparisons']:,} ({dt:.1f}s)")
+        print(f"  precision {m['pairwise_precision']}  recall {m['pairwise_recall']}  "
+              f"F1 {m['pairwise_f1']}  review-queue {m['review_queue']:,}")
+
+    print("\n" + "=" * 78)
+    print("ER DUAL-MODE SUMMARY - always cite BOTH captioned numbers together:")
+    for mode in MODES:
+        m = results[mode][1]
+        print(f"  {mode:17s} F1 {m['pairwise_f1']:<7} precision {m['pairwise_precision']:<7} "
+              f"recall {m['pairwise_recall']:<7} | {captions[mode]}")
+    print("=" * 78)
+
+    if args.json:
+        import json as _json
+        with open(args.json, "w", encoding="utf-8") as f:
+            _json.dump({mode: results[mode][1] for mode in MODES}, f, indent=2)
+        print(f"comparison written to {args.json}")
+
     if args.write:
+        res = results[args.mode][0]
         na, nc = persist(ds, res)
-        print(f"  persisted            : {nc:,} canonical entities, {na:,} alias edges -> DB")
+        print(f"persisted ({args.mode}): {nc:,} canonical entities, {na:,} alias edges -> DB")
     ds.close()
 
 

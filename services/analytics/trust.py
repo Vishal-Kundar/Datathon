@@ -79,7 +79,7 @@ def _narrative(result: Dict) -> str:
         rs = result.get("resolved_slots", {})
         bits = []
         if rs.get("category_id"):
-            bits.append(rs["category_id"])
+            bits.append(str(rs["category_id"]))
         loc = rs.get("district_id") or "the state"
         return f"{p.get('count', 0):,} matching FIR(s) for {' '.join(bits) or 'all categories'} in {loc}."
     if tid == "hotspot_by_area_time":

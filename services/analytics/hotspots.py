@@ -137,17 +137,17 @@ def main():
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     print("== District drill-down: Chain snatching, last_quarter (count vs per-100k) ==")
-    for r in district_drilldown(ds, "CAT-CHAIN", "last_quarter")[:6]:
+    for r in district_drilldown(ds, 4, "last_quarter")[:6]:
         print(f"  {r['district']:18s} count={r['count']:<5} per100k={r.get('per_100k','-')}")
     print("\n== Grid hotspots: Chain snatching in BLR-U, last_quarter ==")
-    for h in grid_hotspots(ds, "BLR-U", "CAT-CHAIN", "last_quarter")[:8]:
+    for h in grid_hotspots(ds, 401, 4, "last_quarter")[:8]:
         print(f"  ({h['lat']}, {h['lng']})  count={h['count']}")
     print("\n== DBSCAN clusters: Chain snatching in BLR-U, 2025 (incl. gang spree) ==")
-    cl = dbscan_clusters(ds, "BLR-U", "CAT-CHAIN", "2025")
+    cl = dbscan_clusters(ds, 401, 4, "2025")
     for c in cl[:5]:
         print(f"  cluster {c['cluster']}: ({c['lat']},{c['lng']}) count={c['count']}")
     print("\n== Stations in BLR-U (chain snatching) ==")
-    for s in stations_in_district(ds, "BLR-U", "CAT-CHAIN")[:6]:
+    for s in stations_in_district(ds, 401, 4)[:6]:
         print(f"  {s['name']:22s} {s['n']}")
     ds.close()
 

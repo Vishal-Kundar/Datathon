@@ -22,7 +22,7 @@ OUT = os.path.join(_HERE, "..", "..", "web", "public", "demo_cache.json")
 DEMO_QUESTIONS = [
     "show chain snatching hotspots in Mysuru last quarter",
     "trend of cybercrime in Bengaluru over the last year",
-    "show the network around TID002350",
+    "show the network around TID002251",
     "which stations are overloaded in Bengaluru",
     "what is the BNS equivalent of IPC 420",
     "correlate property crime with youth unemployment across districts",

@@ -282,3 +282,139 @@ NARRATIVE_TEMPLATES = {
 VEHICLES = ["motorcycle", "scooter", "Activa", "Pulsar", "auto-rickshaw", "car"]
 WEAPONS = ["wooden club", "iron rod", "knife", "machete (longu)", "stone"]
 DIRECTIONS = ["the main road", "a bylane", "the market side", "the highway", "the bus stand"]
+
+# ======================================================================================
+# OFFICIAL KSP SCHEMA reference data (2026-07 remap, Police_FIR_ER_Diagram.pdf).
+# All IDs below are SYNTHETIC (organizers have not released master data); the FORMATS
+# follow the official ER document exactly. Legacy blocks above are retained because the
+# narrative templates, name pools and category behavior knobs key on the CAT-* ids.
+# ======================================================================================
+
+STATE_ID = 29                 # synthetic; single-state dataset (Karnataka)
+STATE_NAME = "Karnataka"
+NATIONALITY_ID = 1            # the official doc references NationalityID but defines no master
+
+# DistrictID: 4-digit-capable INTs (CrimeNo embeds the district as 4 digits, e.g. "0443").
+# Keyed by the legacy string id used throughout DISTRICTS / STATIONS / narratives.
+DISTRICT_IDS = {
+    "BLR-U": 401, "BLR-R": 402, "RMN": 403, "TMK": 404, "SMG": 405, "DVG": 406,
+    "MYS": 407, "DK": 408, "UDP": 409, "MDY": 410, "HSN": 411, "BGM": 412,
+    "DWD": 413, "VJP": 414, "KLB": 415, "BLY": 416, "RCR": 417,
+}
+
+# (UnitTypeID, UnitTypeName, CityDistState, Hierarchy)  -- lower Hierarchy = higher authority
+UNIT_TYPES = [
+    (1, "State Police Headquarters", "State", 1),
+    (2, "Commissionerate", "City", 2),
+    (3, "District Police Office", "District", 2),
+    (4, "Circle Office", "District", 3),
+    (5, "Police Station", "District", 4),
+]
+# districts whose district-level unit is a City Commissionerate (TypeID 2), not a DPO (TypeID 3)
+COMMISSIONERATE_DISTRICTS = {"BLR-U", "MYS", "DK", "DWD"}
+
+# (RankID, RankName, Hierarchy)
+RANKS = [
+    (1, "Director General of Police", 1),
+    (2, "Superintendent of Police", 2),
+    (3, "Deputy Superintendent of Police", 3),
+    (4, "Police Inspector", 4),
+    (5, "Police Sub-Inspector", 5),
+    (6, "Assistant Sub-Inspector", 6),
+    (7, "Head Constable", 7),
+    (8, "Police Constable", 8),
+]
+
+# (DesignationID, DesignationName, SortOrder)
+DESIGNATIONS = [
+    (1, "Director General & Inspector General of Police", 1),
+    (2, "Superintendent of Police", 2),
+    (3, "Circle Inspector", 3),
+    (4, "Station House Officer", 4),
+    (5, "Investigating Officer", 5),
+    (6, "Station Writer", 6),
+    (7, "Beat Constable", 7),
+]
+
+# Case-category codes taken from the official CrimeNo examples (1=FIR, 3=UDR, 4=PAR, 8=Zero FIR)
+CASE_CATEGORIES = [(1, "FIR"), (3, "UDR"), (4, "PAR"), (8, "Zero FIR")]
+CASE_CATEGORY_WEIGHTS = {1: 94, 3: 3, 4: 1.5, 8: 1.5}
+
+GRAVITY_OFFENCES = [(1, "Heinous"), (2, "Non-Heinous")]
+
+CASE_STATUSES = [
+    (1, "Under Investigation"),
+    (2, "Charge Sheeted"),
+    (3, "Closed - Undetected"),
+    (4, "Disposed"),
+    (5, "Closed - False Case"),
+]
+# status draw weights (mirrors the v0.1 realistic pendency mix + a false-case share for cstype B)
+CASE_STATUS_WEIGHTS = {1: 28, 2: 20, 3: 34, 4: 12, 5: 6}
+
+# The official doc references GenderID everywhere but defines NO gender master (plan risk R6):
+# we ship our own 3-row supplemental lookup per the doc's own "m, f, t" text.
+GENDERS = [(1, "M"), (2, "F"), (3, "T")]
+BLOOD_GROUPS = [(1, "A+"), (2, "A-"), (3, "B+"), (4, "B-"),
+                (5, "AB+"), (6, "AB-"), (7, "O+"), (8, "O-")]
+
+# R10 (plan): caste/religion/occupation are drawn INDEPENDENTLY of every crime attribute.
+# Caste entries stay at social-category level (neutral labels), weights are population-shaped
+# priors with zero crime correlation anywhere in the generator.
+CASTES = [(1, "General"), (2, "OBC"), (3, "SC"), (4, "ST"), (5, "Not Stated")]
+CASTE_WEIGHTS = [30, 35, 18, 7, 10]
+RELIGIONS = [(1, "Hindu"), (2, "Muslim"), (3, "Christian"), (4, "Jain"),
+             (5, "Sikh"), (6, "Buddhist"), (7, "Not Stated")]
+RELIGION_WEIGHTS = [78, 13, 4, 1, 1, 1, 2]
+OCCUPATIONS = [
+    (1, "Labourer"), (2, "Driver"), (3, "Street Vendor"), (4, "Unemployed"),
+    (5, "Shopkeeper"), (6, "Farmer"), (7, "Student"), (8, "Private Employee"),
+    (9, "Government Employee"), (10, "Homemaker"), (11, "Business"), (12, "Not Stated"),
+]
+
+# Two-level official crime taxonomy. CrimeSubHead keeps 1:1 correspondence with the legacy
+# CAT-* categories (which carry the behavior knobs + narrative templates).
+CRIME_HEADS = [   # (CrimeHeadID, CrimeGroupName)
+    (1, "Crimes Against Body"),
+    (2, "Crimes Against Property"),
+    (3, "Economic & Cyber Crimes"),
+    (4, "Crimes Against Women & Children"),
+    (5, "NDPS & Prohibition"),
+    (6, "Public Order & Others"),
+]
+# Sub-head names are kept VERBATIM equal to the v0.1 category names: the NL router's slot
+# values resolve by exact lowercase name match, so renaming a category silently breaks routing.
+CRIME_SUBHEADS = {  # legacy CAT id -> (CrimeSubHeadID, CrimeHeadID, CrimeHeadName, SeqID)
+    "CAT-MURDER":  (1,  1, "Murder", 1),
+    "CAT-ATTMUR":  (2,  1, "Attempt to murder", 2),
+    "CAT-HURT":    (3,  1, "Assault / hurt", 3),
+    "CAT-CHAIN":   (4,  2, "Chain snatching", 1),
+    "CAT-ROB":     (5,  2, "Robbery", 2),
+    "CAT-BURGL":   (6,  2, "House burglary", 3),
+    "CAT-THEFT":   (7,  2, "Theft", 4),
+    "CAT-MVTHEFT": (8,  2, "Vehicle theft", 5),
+    "CAT-FRAUD":   (9,  3, "Cheating / online fraud", 1),
+    "CAT-CYBER":   (10, 3, "Cybercrime", 2),
+    "CAT-WOMEN":   (11, 4, "Crime against women", 1),
+    "CAT-DOWRY":   (12, 4, "Dowry harassment", 2),
+    "CAT-MISSING": (13, 4, "Missing person / kidnap", 3),
+    "CAT-NDPS":    (14, 5, "NDPS / drugs", 1),
+    "CAT-INTIM":   (15, 6, "Criminal intimidation", 1),
+}
+
+# Legal acts (ActCode is the official VARCHAR PK). Section rows are derived from
+# STATUTE_SECTIONS above (IPC/ITA/NDPS citations + their BNS equivalents as real BNS rows).
+ACTS = [  # (ActCode, ActDescription, ShortName)
+    ("IPC",  "Indian Penal Code, 1860", "IPC"),
+    ("BNS",  "Bharatiya Nyaya Sanhita, 2023", "BNS"),
+    ("ITA",  "Information Technology Act, 2000", "IT Act"),
+    ("NDPS", "Narcotic Drugs and Psychotropic Substances Act, 1985", "NDPS Act"),
+]
+
+# Muslim/Christian name pools so ReligionID is not visibly contradicted by an all-Hindu
+# name pool (names still drawn independent of everything else; roman-only).
+MALE_FIRST_OTHER = [("Imran", ""), ("Abdul", ""), ("Riyaz", ""), ("Salman", ""),
+                    ("Anthony", ""), ("Joseph", ""), ("Wilson", "")]
+FEMALE_FIRST_OTHER = [("Ayesha", ""), ("Fathima", ""), ("Naseema", ""),
+                      ("Mary", ""), ("Celine", "")]
+SURNAMES_OTHER = [("Khan", ""), ("Sheikh", ""), ("Sab", ""), ("D'Souza", ""), ("Fernandes", "")]

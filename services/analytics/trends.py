@@ -71,7 +71,7 @@ def main():
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     print("== Cybercrime trend in Bengaluru Urban (monthly) ==")
-    s = monthly_series(ds, "BLR-U", "CAT-CYBER")
+    s = monthly_series(ds, 401, 10)
     for r in s[-6:]:
         bar = "#" * (r["count"] // 2)
         print(f"  {r['month']}  {r['count']:>4}  {bar}")
@@ -80,7 +80,7 @@ def main():
     if not alerts:
         print("  (none above threshold)")
     for a in alerts[:10]:
-        print(f"  [{a['severity'].upper():5s}] {a['district_id']:6s} {a['category_id']:12s} "
+        print(f"  [{a['severity'].upper():5s}] {a['district_id']!s:6s} {a['category_id']!s:12s} "
               f"{a['month']}: {a['current']} vs mean {a['baseline_mean']} (z={a['z_score']})")
     ds.close()
 
