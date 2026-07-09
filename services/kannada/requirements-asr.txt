@@ -1,0 +1,4 @@
+# ASR — faster-whisper (CTranslate2-backed) int8. No torch needed.
+faster-whisper>=1.0.3
+av>=11
+numpy<2

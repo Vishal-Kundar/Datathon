@@ -12,6 +12,10 @@
     {
       "source": "docker://pratibimba-analytics:latest",
       "name": "analytics"
+    },
+    {
+      "source": "docker://kannada-mt:latest",
+      "name": "kannada-mt"
     }
   ]
 }

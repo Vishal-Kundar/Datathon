@@ -1,0 +1,5 @@
+# TTS — facebook/mms-tts-kan (VITS). Needs torch (CPU wheel, installed separately in Dockerfile).
+transformers>=4.38,<5
+soundfile
+protobuf<5
+numpy<2
