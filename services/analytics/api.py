@@ -86,15 +86,16 @@ def _make_llm_client():
     return get_client("mock")
 
 
-def _build_state() -> None:
+def _build_state(app_sdk=None) -> None:
     """Heavy init: materialise the SQLite the engine reads (from CSVs or the Data Store), then
-    build the query context, audit log and NL pipeline. Runs once, in a background thread."""
+    build the query context, audit log and NL pipeline. Runs once, in a background thread.
+    In datastore mode `app_sdk` is the CatalystApp built from the FIRST incoming request's
+    platform headers (the SDK cannot authenticate outside a request context — proven live
+    2026-07-10: initialize() at boot raises 'Catalyst headers are empty')."""
     global _ds, _ctx, _pipe, _audit, _status, _error
     try:
         if DATA_SOURCE == "datastore":
-            import zcatalyst_sdk
             import catalyst_loader
-            app_sdk = zcatalyst_sdk.initialize(scope="admin")   # no request at warm-up
             counts = catalyst_loader.snapshot_to_sqlite(app_sdk, DB_PATH)
             print("[warmup] Data Store snapshot ->", DB_PATH, counts, flush=True)
         else:
@@ -121,8 +122,35 @@ def _build_state() -> None:
 
 @app.on_event("startup")
 def _startup() -> None:
-    # spawn and return immediately so the socket starts serving within the 10s window
-    threading.Thread(target=_build_state, name="warmup", daemon=True).start()
+    global _status
+    if DATA_SOURCE == "datastore":
+        # SDK auth needs an incoming request's Catalyst headers; wait for the first one
+        # (the keep-warm cron's GET /health doubles as the trigger after any restart).
+        with _lock:
+            _status = "waiting-first-request"
+    else:
+        # spawn and return immediately so the socket starts serving within the 10s window
+        threading.Thread(target=_build_state, name="warmup", daemon=True).start()
+
+
+@app.middleware("http")
+async def _kickoff_warmup(request, call_next):
+    """First request carrying Catalyst platform headers wins: build the SDK app from it and
+    launch the Data Store snapshot in the background. No-op in sqlite mode / once started."""
+    global _status
+    if DATA_SOURCE == "datastore" and _status == "waiting-first-request":
+        with _lock:
+            if _status == "waiting-first-request":
+                try:
+                    import zcatalyst_sdk
+                    app_sdk = zcatalyst_sdk.initialize(scope="admin", req=request)
+                    _status = "warming"
+                    threading.Thread(target=_build_state, args=(app_sdk,),
+                                     name="warmup", daemon=True).start()
+                except Exception as e:   # headers absent/insufficient — stay waiting, visibly
+                    print("[warmup] SDK init from request failed: %s: %s" % (type(e).__name__, e),
+                          flush=True)
+    return await call_next(request)
 
 
 def _ready():
