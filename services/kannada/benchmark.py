@@ -73,7 +73,7 @@ def main():
         ("/translate en->kn", "/translate", {"text": SAMPLE_EN, "src": "en", "tgt": "kn"}, "mt"),
         ("/ner", "/ner", {"text": SAMPLE_KN, "lang": "kn"}, "ner"),
         ("/asr (1s utt)", "/asr", {"audio_b64": _SILENCE_WAV_B64, "sample_rate": 16000, "lang": "kn"}, "asr"),
-        ("/tts", "/tts", {"text": SAMPLE_EN, "lang": "kn"}, "tts"),
+        ("/tts", "/tts", {"text": SAMPLE_KN, "lang": "kn"}, "tts"),  # kn text: mms-tts-kan is Kannada-only
     ]
     cases = [(l, p, b) for (l, p, b, role) in all_cases if role in roles]
     skipped = [l for (l, p, b, role) in all_cases if role not in roles]
