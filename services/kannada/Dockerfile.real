@@ -4,10 +4,10 @@
 # (int8 everywhere), 10s startup window (models lazy-load in a background thread, see app.py),
 # no persistent FS (models BAKED in here, HF_HUB_OFFLINE=1 at runtime).
 #
-# Role-aware: deps AND models are installed per the ROLES build-arg, so each service ships a
-# lean image (MT-only ≈ 1.2 GB vs 15.7 GB when everything rode along — measured 2026-07-09).
-# torch is only pulled for tts/ner; audio libs only for asr/tts; build-essential is installed
-# and purged in the SAME layer (a later-layer purge reclaims nothing).
+# TWO-STAGE: the `modelbake` stage carries the fat conversion toolchain (torch, transformers,
+# ctranslate2's converter — needed to BUILD asr/tts model artifacts), and the runtime stage
+# copies only the finished /models over lean, role-aware deps. MT-only runtime ≈ 1.9 GB
+# (vs 15.7 GB when everything rode along — measured 2026-07-09).
 #
 # Build ONE service's lean image by baking only its roles:
 #   docker buildx build --platform linux/amd64 -f Dockerfile.real \
@@ -16,6 +16,23 @@
 #
 # Recommended split (<=5 AppSail services/project): [mt] + [asr] + [tts].
 
+# ---------------------------------------------------------------------------- model bake
+FROM python:3.11-slim AS modelbake
+
+ARG ROLES="mt asr tts ner"
+RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+# conversion toolchain (build-time only; never ships): torch+transformers for the whisper CT2
+# conversion and the VITS save; harmless surplus for mt (which only needs wget+tar)
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install "transformers>=4.38,<5" "ctranslate2>=4.5.0" sentencepiece "numpy<2" protobuf
+
+COPY scripts/ scripts/
+RUN --mount=type=secret,id=hf \
+    bash -c 'export HF_TOKEN=$(cat /run/secrets/hf 2>/dev/null || true); \
+             HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 MODELS=/models bash scripts/fetch_models.sh '"$ROLES"
+
+# ---------------------------------------------------------------------------- runtime
 FROM python:3.11-slim
 
 ARG ROLES="mt asr tts ner"
@@ -26,13 +43,13 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
 
 WORKDIR /app
 
-# Base tools always; audio libs (libsndfile/ffmpeg) only for roles that touch audio
-RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates \
+# audio libs (libsndfile/ffmpeg) only for roles that touch audio
+RUN apt-get update \
     && case " $ROLES " in *" asr "*|*" tts "*) \
          apt-get install -y --no-install-recommends libsndfile1 ffmpeg;; esac \
     && rm -rf /var/lib/apt/lists/*
 
-# CPU-only torch wheel — ONLY for roles that need it (TTS VITS; NER torch fallback)
+# CPU-only torch wheel — ONLY for roles that need it at RUNTIME (TTS VITS; NER torch fallback)
 RUN case " $ROLES " in *" tts "*|*" ner "*) \
       pip install torch --index-url https://download.pytorch.org/whl/cpu;; esac
 
@@ -48,13 +65,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends build-essential
     && apt-get purge -y build-essential && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
 
-# Bake models BEFORE copying the app code, so code-only changes reuse the (heavy) model
-# layer instead of re-downloading gigabytes. HF_TOKEN provided as a build secret.
-COPY scripts/ scripts/
-RUN --mount=type=secret,id=hf \
-    bash -c 'export HF_TOKEN=$(cat /run/secrets/hf 2>/dev/null || true); \
-             HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 MODELS=/models bash scripts/fetch_models.sh '"$ROLES"
-
+COPY --from=modelbake /models /models
 COPY . .
 
 EXPOSE 9000

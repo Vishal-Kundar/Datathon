@@ -16,6 +16,14 @@
     {
       "source": "docker://kannada-mt:latest",
       "name": "kannada-mt"
+    },
+    {
+      "source": "docker://kannada-asr:latest",
+      "name": "kannada-asr"
+    },
+    {
+      "source": "docker://kannada-tts:latest",
+      "name": "kannada-tts"
     }
   ]
 }

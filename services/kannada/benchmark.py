@@ -61,17 +61,24 @@ def main():
     args = ap.parse_args()
 
     print(f"Target: {args.url}")
-    print("Health:", json.dumps(_get(args.url, "/health")))
+    health = _get(args.url, "/health")
+    print("Health:", json.dumps(health))
+    roles = set(health.get("roles") or [])
     print("\nWarming up…")
     print(_post(args.url, "/warmup", {})[1])
 
-    cases = [
-        ("/translate kn->en", "/translate", {"text": SAMPLE_KN, "src": "kn", "tgt": "en"}),
-        ("/translate en->kn", "/translate", {"text": SAMPLE_EN, "src": "en", "tgt": "kn"}),
-        ("/ner", "/ner", {"text": SAMPLE_KN, "lang": "kn"}),
-        ("/asr (1s utt)", "/asr", {"audio_b64": _SILENCE_WAV_B64, "sample_rate": 16000, "lang": "kn"}),
-        ("/tts", "/tts", {"text": SAMPLE_EN, "lang": "kn"}),
+    # services are deployed per-role (mt / asr / tts); benchmark only what THIS instance serves
+    all_cases = [
+        ("/translate kn->en", "/translate", {"text": SAMPLE_KN, "src": "kn", "tgt": "en"}, "mt"),
+        ("/translate en->kn", "/translate", {"text": SAMPLE_EN, "src": "en", "tgt": "kn"}, "mt"),
+        ("/ner", "/ner", {"text": SAMPLE_KN, "lang": "kn"}, "ner"),
+        ("/asr (1s utt)", "/asr", {"audio_b64": _SILENCE_WAV_B64, "sample_rate": 16000, "lang": "kn"}, "asr"),
+        ("/tts", "/tts", {"text": SAMPLE_EN, "lang": "kn"}, "tts"),
     ]
+    cases = [(l, p, b) for (l, p, b, role) in all_cases if role in roles]
+    skipped = [l for (l, p, b, role) in all_cases if role not in roles]
+    if skipped:
+        print(f"(skipping endpoints this instance doesn't serve: {', '.join(skipped)})")
 
     print(f"\n{'endpoint':22s} {'cold(ms)':>10s} {'warm p50(ms)':>14s} {'warm p95(ms)':>14s}")
     print("-" * 64)
@@ -88,7 +95,9 @@ def main():
     rt = (voice_warm.get("/asr (1s utt)", 0) + voice_warm.get("/translate kn->en", 0)
           + voice_warm.get("/translate en->kn", 0) + voice_warm.get("/tts", 0))
     print("-" * 64)
-    print(f"Est. voice round-trip (ASR+MT×2+TTS, excl. query/LLM): {rt:.0f} ms")
+    partial = " — PARTIAL (this instance lacks some voice roles; sum the per-service runs)" \
+        if not {"mt", "asr", "tts"} <= roles else ""
+    print(f"Est. voice round-trip (ASR+MT×2+TTS, excl. query/LLM): {rt:.0f} ms{partial}")
     print("NOTE: add the NL-routing + Qwen + ZCQL time to get the true on-stage latency.")
     print("Decision rule: if this blows the budget on real models, voice = pre-cached flourish, "
           "typed-Kannada (MT-only) = the live path.")

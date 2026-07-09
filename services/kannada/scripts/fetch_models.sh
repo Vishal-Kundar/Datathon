@@ -35,9 +35,18 @@ fi
 
 if [[ " $ROLES " == *" asr "* ]]; then
   echo "== ASR: vasista22/whisper-kannada-small -> CTranslate2 int8 =="
+  # the repo predates consolidated tokenizer.json (slow-tokenizer files only), so don't
+  # --copy_files it; synthesize it from the slow tokenizer afterwards (faster-whisper needs it)
   ct2-transformers-converter --model vasista22/whisper-kannada-small \
     --output_dir "$MODELS/whisper-kannada-small-ct2" \
-    --copy_files tokenizer.json preprocessor_config.json --quantization int8
+    --copy_files preprocessor_config.json --quantization int8
+  python - "$MODELS/whisper-kannada-small-ct2" <<'PY'
+import sys
+from transformers import AutoTokenizer
+AutoTokenizer.from_pretrained("vasista22/whisper-kannada-small").save_pretrained(sys.argv[1])
+PY
+  [[ -f "$MODELS/whisper-kannada-small-ct2/tokenizer.json" ]] \
+    || { echo "!! asr: tokenizer.json was not produced"; exit 1; }
 fi
 
 if [[ " $ROLES " == *" tts "* ]]; then
