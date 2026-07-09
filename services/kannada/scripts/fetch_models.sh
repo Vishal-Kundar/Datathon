@@ -12,10 +12,12 @@ mkdir -p "$MODELS"
 echo "Baking models [$ROLES] into $MODELS"
 
 if [[ " $ROLES " == *" mt "* ]]; then
-  echo "== MT: IndicTrans2 distilled (ungated BPCC dist tarballs, CT2-ready) =="
+  echo "== MT: IndicTrans2 distilled (BPCC dist tarballs, CT2-ready; HF auth required since 2026-07) =="
   cd "$MODELS"
+  auth=()
+  [[ -n "${HF_TOKEN:-}" ]] && auth=(--header="Authorization: Bearer ${HF_TOKEN}")
   for pair in en-indic indic-en; do
-    wget -q "https://huggingface.co/datasets/ai4bharat/BPCC/resolve/main/additional/${pair}-dist.tar.gz"
+    wget -q "${auth[@]}" "https://huggingface.co/datasets/ai4bharat/BPCC/resolve/main/additional/${pair}-dist.tar.gz"
     tar -xzf "${pair}-dist.tar.gz"
     rm -f "${pair}-dist.tar.gz"
   done

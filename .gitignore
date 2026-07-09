@@ -29,6 +29,7 @@ catalyst-config.json
 # ...but DO commit the gateway's config (deployment metadata only — no secrets; secrets live in the Console)
 !functions/gateway/catalyst-config.json
 .catalyst/
+.catalystrc
 
 # --- Models & large artifacts (never commit weights) ---
 *.bin

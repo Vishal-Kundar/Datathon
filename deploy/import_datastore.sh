@@ -23,7 +23,7 @@ FLAGS="--production"
 
 # table : csv-path  (masters first, then operational, then ER outputs)
 ROWS=(
-  "State:$RAW/State.csv"
+  # "State:$RAW/State.csv"          # imported 2026-07-08 (jobid 54963000000030001) — re-run would duplicate
   "District:$RAW/District.csv"
   "UnitType:$RAW/UnitType.csv"
   "Unit:$RAW/Unit.csv"
@@ -69,6 +69,8 @@ for row in "${ROWS[@]}"; do
   cmd=(catalyst ds:import "$csv" --table "$table" $FLAGS)
   echo ">> ${cmd[*]}"
   if [[ "${DRY_RUN:-0}" != "1" ]]; then
+    # NB: the CLI prompts per table (bucket picker + report y/N) and breaks on piped stdin
+    # ("Too many arguments" on non-TTY input) — answer interactively: Enter, then Enter.
     "${cmd[@]}"
   fi
 done
