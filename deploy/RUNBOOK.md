@@ -184,6 +184,10 @@ Endpoint : POST https://api.catalyst.zoho.in/quickml/v2/project/4783000000001304
 Headers  : CATALYST-ORG: 60073648836
            Authorization: Zoho-oauthtoken <access-token>     (NOT Bearer; no X-QUICKML-ENDPOINT-KEY)
 Body     : {"prompt","system_prompt","model","temperature","top_p","top_k","max_tokens"}
+           REQUIRED: prompt, model, max_tokens, temperature, top_p, top_k (only system_prompt is
+           optional). Omitting any yields 400 LESS_THAN_MIN_OCCURANCE "zoho-inputstream" — that
+           error means a required JSON field is missing, NOT a transport/body problem (verified
+           live 2026-07-20; body validation runs before auth, so it appears even with a bad token).
 Model id : crm-di-qwen_text_14b-fp8-it
 Reply    : {"response":"<text>","usage":{...}}                (text is the top-level "response")
 ```
@@ -202,7 +206,10 @@ curl -X POST 'https://accounts.zoho.in/oauth/v2/token' \
 curl -X POST 'https://api.catalyst.zoho.in/quickml/v2/project/47830000000013048/llm/chat' \
   -H 'Authorization: Zoho-oauthtoken <access_token>' -H 'CATALYST-ORG: 60073648836' \
   -H 'Content-Type: application/json' \
-  -d '{"prompt":"Reply with the single word OK.","model":"crm-di-qwen_text_14b-fp8-it","max_tokens":5}'
+  -d '{"prompt":"Reply with the single word OK.","model":"crm-di-qwen_text_14b-fp8-it","temperature":0.0,"top_p":0.9,"top_k":50,"max_tokens":2048}'
+# max_tokens is the TOTAL context budget (input+output): a tiny prompt still templates to ~213
+# input tokens, so max_tokens:50 500s with "Input token length exceeds model's maximum context
+# length". Use 2048 (what QuickMLClient defaults to).
 ```
 
 **(c) Real routing-accuracy number** (the headline metric — replaces the mock 100%):
@@ -270,6 +277,7 @@ then promote).
 | AppSail deploy "image platform" error | built arm64 | rebuild with `--platform linux/amd64` |
 | Function 500 immediately | called `app.listen()` / wrong stack string | we use `module.exports = app`; fix `stack` |
 | QuickML 401 | used `Bearer` / token expired (1 h) / DC mismatch | use `Zoho-oauthtoken`; re-mint; same DC |
+| QuickML 400 `LESS_THAN_MIN_OCCURANCE` (`zoho-inputstream`) | a required body field is missing (temperature/top_p/top_k are required) | send all six required fields (§8) |
 | import wrote only 5000 rows | forgot `--production` | re-import with `--production` |
 | No `catalyst logs` | there isn't one | Console › Deployments; `catalyst <cmd> --verbose` for deploy-time |
 
