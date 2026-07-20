@@ -58,6 +58,29 @@ Headline: **93.9% real-LLM routing accuracy (94.6% en / 91.7% kn), 100% OOS, cal
 - §8a token mint: PASS (client-credentials, no `soid` needed).
 - §8b smoke: PASS (above).
 - §8c routing eval: PASS (above).
-- §8d prod env-var flip: pending (add QWEN_URL / QUICKML_ORG / QUICKML_CLIENT_ID /
-  QUICKML_CLIENT_SECRET to prod analytics AppSail; restarts service → ≤8-min warm-up reruns,
-  next keep-warm ping auto-triggers it; then verify `/health` shows `router:"qwen"`).
+- §8d prod env-var flip: **DONE 12:34 IST** (see below).
+
+## §8d — Production flipped mock → real Qwen (12:34 IST)
+
+Four variables added to the **Production** analytics AppSail (`QWEN_URL`, `QUICKML_ORG`,
+`QUICKML_CLIENT_ID`, `QUICKML_CLIENT_SECRET`; `DATA_SOURCE=datastore` already present). The
+Configuration page has **no page-level Save** — each Add Variable dialog commits on its own Save,
+and the table's Value column is the only confirmation.
+
+- `GET /server/gateway/health` at 12:34:34 → `{"status":"warming","router":"qwen"}` (env change
+  restarted the service as expected; the keep-warm cron's ping re-triggered warm-up unattended).
+- `"status":"ready"` at **12:36:15 → warm-up ≈ 2–3 min** this time (faster than the 8-min cold
+  first run; snapshot path warm on the instance).
+
+### Live production answers with the real LLM (via gateway, 660k-row Data Store)
+
+| Query | Result | Latency |
+|---|---|---|
+| "What is the disposal funnel for Bengaluru City?" | routed `disposal_funnel`, conf **0.9**, asked the disambiguation question (category + period) | **1.5 s** |
+| "Show the disposal funnel for theft cases in Bengaluru City in 2024" | **516 cases** — chargesheet 23.8% (avg 48.3 days), undetected (C) 41.5%, pending 27.1%, false (B) 7.6%; conf 1.0 "high", full provenance SQL + params + lineage, audit_ref `seq:1:c7b64ee657c5`, fairness action none | **1.4 s** |
+| Kannada: "…2024 ರಲ್ಲಿ ಕಳ್ಳತನ ಪ್ರಕರಣಗಳ ವಿಲೇವಾರಿ…" | routed `crime_count` conf 1.0, then asked to disambiguate the unresolved Kannada category slot `ಕಳ್ಳತನ` | **2.2 s** |
+
+Warm end-to-end NL latency through the gateway is **1.4–2.2 s** (vs the 50 s cold first QuickML
+call). The Kannada run reproduces the eval's known gap (kn 91.7% routing / 81.5% slot recall):
+the Kannada category lexeme did not resolve to a category ID, and the system asked rather than
+guessed — the safe failure mode, consistent with the eval's OOS/disambiguation behaviour.

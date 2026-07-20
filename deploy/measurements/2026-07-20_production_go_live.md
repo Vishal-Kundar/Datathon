@@ -68,4 +68,6 @@ Cost: 4 always-warm 2 GB instances ≈ ₹15–16/day at ₹0.08/GB-hr — delet
 - The 4-min ping keeps instances resident; analytics' snapshot survives while the instance lives.
   A platform restart still costs the ≤8-min warm-up — the cron turns that into a once-per-restart
   event instead of once-per-5-min-idle.
-- QuickML routing eval and `router:"qwen"` flip are pending (§8 — needs Self Client credentials).
+- ~~QuickML routing eval and `router:"qwen"` flip are pending~~ **DONE 2026-07-20 12:36 IST** —
+  see `2026-07-20_quickml_smoke.md`: 93.9% routing accuracy on real Qwen, production now runs
+  `router:"qwen"` with 1.4–2.2 s warm NL latency.
