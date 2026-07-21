@@ -63,9 +63,17 @@ body {
   font: 14.5px/1.55 var(--font);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+/* Belt-and-braces only: the real fix for sideways scroll is min-width:0 on the grid
+   items below. `clip` (not `hidden`) because `hidden` would make the root a scroll
+   container and silently kill the sticky app bar. */
+html, body { overflow-x: clip; }
 ::selection { background: rgba(217, 164, 65, .28); }
 
-.app { display: flex; flex-direction: column; min-height: 100vh; }
+.app {
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;   /* phones: 100vh sits under the URL bar and jumps while scrolling */
+}
 
 /* ---------- header (on the stage) ---------- */
 .appbar {
@@ -107,18 +115,27 @@ body {
 .status-dot.ready { background: var(--signal-ok); box-shadow: 0 0 8px rgba(56, 193, 114, .6); }
 .status-dot.warming { background: var(--signal-amber); animation: pulse 1.4s ease-in-out infinite; }
 .status-dot.offline, .status-dot.error { background: var(--signal-red); }
+/* Amber, steady: answers are being replayed from the frozen cache, not computed live.
+   Deliberately not green, and deliberately not the pulsing "warming" amber. */
+.status-dot.cached { background: var(--signal-amber); }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
-/* ---------- the split: stage (left) + dossier dock (right) ---------- */
+/* ---------- the split: stage (left) + dossier dock (right) ----------
+   The `minmax(0, ...)` and `min-width: 0` below are load-bearing, not tidiness. A grid
+   item's automatic minimum size is its MIN-CONTENT width, and the nowrap FIR ticker has a
+   min-content width of ~33,000 px. With the old `1fr` mobile column the stage inflated to
+   33,318 px on a 375 px screen (measured live 2026-07-21): the page scrolled ~89 screens
+   sideways and every centred element sat thousands of pixels off-canvas. */
 .layout {
-  flex: 1; display: grid; grid-template-columns: minmax(420px, 58%) minmax(380px, 42%);
-  min-height: 0;
+  flex: 1; display: grid;
+  grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+  min-width: 0; min-height: 0;
 }
-@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
 
 /* ---------- STAGE ---------- */
 .stage {
   position: relative; display: flex; flex-direction: column; min-height: 62vh;
+  min-width: 0;
   border-right: 1px solid var(--stage-line);
 }
 .ticker {
@@ -134,8 +151,16 @@ body {
 .ticker-item { color: var(--stage-text); }
 .ticker-item .t-cat { color: var(--stage-gold); }
 .ticker-item .t-id { color: var(--stage-muted); }
-.ticker-track { display: inline-flex; gap: 36px; animation: tick 45s linear infinite; }
+/* Clips the belt so items vanish before the label instead of scrolling across it.
+   Doubles as a second min-content guard on the widest element in the app. */
+.ticker-mask { flex: 1; min-width: 0; overflow: hidden; }
+/* Duration is overridden inline from the measured track length (see TICKER_PX_PER_SEC in
+   App.jsx) so the belt holds a constant ~60 px/s whatever the feed size. The 240s here is
+   only the pre-measurement fallback. */
+.ticker-track { display: inline-flex; gap: 36px; animation: tick 240s linear infinite; }
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Hold it still while someone is actually trying to read an entry. */
+.ticker:hover .ticker-track { animation-play-state: paused; }
 
 .stage-body { position: relative; flex: 1; min-height: 420px; }
 .stage-body #map, .stage-body #cy, .stage-body .stage-chart {
@@ -164,25 +189,37 @@ body {
 
 /* ---------- DOCK (paper dossier) ---------- */
 .dock {
-  background: var(--paper); color: var(--ink); min-height: 0;
+  background: var(--paper); color: var(--ink); min-height: 0; min-width: 0;
   display: flex; flex-direction: column;
 }
 .dock-tabs {
   display: flex; gap: 4px; padding: 10px 16px 0; background: var(--paper);
   border-bottom: 1px solid var(--paper-line); position: sticky; top: 0; z-index: 10;
+  /* Three tabs plus the longer Kannada labels do not fit 360 px. Scroll the strip
+     rather than push the page wider. */
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.dock-tabs::-webkit-scrollbar { display: none; }
 .dock-tab {
   padding: 8px 16px 10px; cursor: pointer; color: var(--ink-2); white-space: nowrap;
-  font-weight: 600; font-size: 13px; border: 0; background: none;
+  font-weight: 600; font-size: 13px; border: 0; background: none; flex: none;
   border-bottom: 2.5px solid transparent; font-family: var(--font);
 }
 .dock-tab:hover { color: var(--ink); }
 .dock-tab.active { color: var(--accent-strong); border-bottom-color: var(--accent); }
-.dock-scroll { overflow-y: auto; padding: 16px; display: grid; gap: 14px; align-content: start; }
+.tab-short { display: none; }
+.dock-scroll {
+  overflow-y: auto; min-width: 0; padding: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start;
+}
 
 .card {
   background: var(--card); border: 1px solid var(--paper-line); border-radius: var(--r);
   padding: 18px; box-shadow: var(--shadow); color: var(--ink);
+  min-width: 0;
+  /* FIR ids, TIDs, audit hashes and template ids are long unbroken tokens; without this
+     a single one of them widens the card past the screen. */
+  overflow-wrap: anywhere;
 }
 .section-title {
   color: var(--ink-muted); text-transform: uppercase; letter-spacing: .09em;
@@ -263,11 +300,74 @@ body {
   border-radius: var(--r-sm); color: #3a4258; overflow-x: auto; white-space: pre-wrap; margin-top: 6px;
 }
 
+/* Every table lives inside one of these: tables have a min-content floor of their widest
+   cell, so an un-wrapped table is the second-commonest source of sideways page scroll. */
+.table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  max-width: 100%; overscroll-behavior-x: contain;
+}
 table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+/* 8 columns: scroll it, never squeeze it to soup. Without the nowrap, "USER" broke
+   across two lines inside a 40 px column. */
+.audit-table { min-width: 700px; }
+.audit-table th { white-space: nowrap; }
 th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--paper-line); }
 th { color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 10.5px; }
 td { color: var(--ink-2); }
 tbody tr:hover { background: var(--paper); }
+
+/* ---------- OVERVIEW panels: the console answers before it is asked ---------- */
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.panel {
+  display: flex; flex-direction: column; gap: 7px; text-align: left;
+  background: var(--card); border: 1px solid var(--paper-line); border-radius: var(--r);
+  padding: 14px; box-shadow: var(--shadow); color: var(--ink); min-width: 0;
+  font: inherit; cursor: default; overflow-wrap: anywhere;
+}
+.panel.clickable { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.panel.clickable:hover { border-color: rgba(45, 75, 175, .4); }
+.panel.clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel:disabled { opacity: .75; }
+.panel-title {
+  color: var(--ink-muted); text-transform: uppercase; letter-spacing: .08em;
+  font-size: 10px; font-weight: 700;
+}
+.panel-answer { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.panel-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.panel-cta { color: var(--accent-strong); font-size: 11.5px; font-weight: 600; margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .panel.clickable { transition: none; } }
+
+/* ---------- BROWSE: the finite capability surface, rendered ---------- */
+.tpl-list { display: grid; gap: 12px; }
+.tpl {
+  border: 1px solid var(--paper-line); border-radius: var(--r-sm);
+  padding: 12px; background: var(--paper); min-width: 0;
+}
+.tpl-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.tpl-name { font-weight: 650; font-size: 13.5px; color: var(--ink); }
+.tpl-desc { color: var(--ink-2); font-size: 12.5px; margin: 5px 0 9px; }
+.tpl-run { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tpl-run input {
+  flex: 1; min-width: 150px; padding: 8px 11px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--paper-line); background: #fff; color: var(--ink);
+  font: 13px var(--font);
+}
+.tpl-run input:focus { outline: none; border-color: var(--accent); }
+.tpl-slots { flex: 1; min-width: 0; color: var(--ink-muted); font: 11.5px var(--mono); }
+.tpl-id { display: block; margin-top: 8px; font: 10.5px var(--mono); color: var(--ink-muted); }
+.btn-sm { padding: 8px 14px; font-size: 12.5px; flex: none; }
+.tag {
+  padding: 2px 8px; border-radius: var(--r-pill); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .03em; white-space: nowrap;
+}
+.tag.guard { background: var(--suppress-soft); color: var(--suppress); }
+.tag.gate { background: var(--warn-soft); color: var(--warn); }
+.browse-back { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.linkbtn {
+  border: 0; background: none; color: var(--accent-strong); cursor: pointer;
+  font: 600 13px var(--font); padding: 4px 0;
+}
+.linkbtn:hover { text-decoration: underline; }
 
 /* ---------- limitation clock ---------- */
 .clock { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
@@ -287,6 +387,113 @@ tbody tr:hover { background: var(--paper); }
 .app-footer {
   padding: 12px clamp(14px, 3vw, 26px); border-top: 1px solid var(--stage-line);
   color: var(--stage-muted); font-size: 11.5px; text-align: center; background: var(--stage-bg);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   Measured on the live build 2026-07-21 at a 390 px viewport before this section
+   existed: documentElement.scrollWidth was 33,318 px against a 375 px client width,
+   the idle stage held 62vh of black above the fold, and the ask bar was off-screen.
+   ============================================================================ */
+
+/* ---- stacked, one column (tablet and below) ---- */
+@media (max-width: 980px) {
+  /* `1fr auto` gives the dossier the slack. With the default two auto rows the leftover
+     viewport height was split between them, leaving ~82 px of dead black hanging under
+     the red-zone strip on a 390 px screen (measured). */
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+
+  /* The product is the ask bar and the verified answer; the stage is the backdrop.
+     In one column the dossier leads and the stage follows it. */
+  .dock { order: 1; }
+  .stage {
+    order: 2; min-height: 0;
+    border-right: 0; border-top: 1px solid var(--stage-line);
+  }
+
+  /* An idle stage should occupy nothing. Only a real visualization earns screen.
+     `flex: none` is required, not decorative: .stage-body carries `flex: 1` (basis 0%),
+     and in a column flex container flex-basis wins over height, so the map/graph
+     rendered at exactly 0 px tall with its canvas alive but invisible. */
+  .stage-body { min-height: 0; display: none; }
+  .stage.has-viz .stage-body {
+    display: block; flex: none; height: clamp(280px, 52vh, 440px);
+  }
+
+  /* One page, one scrollbar: a nested scroller inside a page that also scrolls is the
+     classic mobile trap where a flick moves the wrong thing. */
+  .dock-scroll { overflow-y: visible; }
+  .dock-tabs { position: static; }
+
+  /* iOS Safari force-zooms the page whenever a focused field is under 16px. */
+  .querybar input { font-size: 16px; }
+}
+
+/* ---- phone ---- */
+@media (max-width: 640px) {
+  .appbar { gap: 10px; padding: 8px 12px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 16px; border-radius: 9px; }
+  .brand-title { font-size: 14.5px; }
+  .brand-sub { font-size: 10.5px; }
+  .lang-toggle { margin-left: 0; }
+  .status { margin-left: auto; font-size: 11px; padding: 5px 10px; }
+
+  .tab-full { display: none; }
+  .tab-short { display: inline; }
+  .dock-tabs { padding: 8px 12px 0; }
+
+  .dock-scroll { padding: 12px; gap: 12px; }
+  .card { padding: 14px; }
+  .vstrip { margin: -14px -14px 12px; padding: 8px 12px; }   /* must track .card padding */
+  .v-audit { margin-left: 0; }
+  .answer { font-size: 16px; }
+  .clock { font-size: 24px; }
+
+  /* Stack the ask bar: a 90 px button beside a 180 px field leaves neither usable. */
+  .querybar input, .querybar .btn { flex: 1 1 100%; }
+
+  /* Two overview panels side by side on a phone gives each ~150 px: one column instead. */
+  .panel-grid { grid-template-columns: minmax(0, 1fr); }
+  .tpl-run input { flex: 1 1 100%; }
+  .tpl-run .btn-sm { flex: 1 1 100%; }
+
+  /* Eight wrapped example chips cost ~140 px of vertical space before the answer.
+     One scrollable row keeps every example reachable and gives the space back.
+     The mask is the affordance: a hard cut at the edge reads as broken, a fade reads
+     as "there is more this way". */
+  .chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 82%, transparent 100%); }
+  .chips::-webkit-scrollbar { display: none; }
+  /* .pill belongs here too: the co-accused row reuses .chips, and without flex:none the
+     pills shrank to their minimum and .card's overflow-wrap broke names one letter
+     per line ("S/a/n/t/o/s/h"). */
+  .chips-label, .chip, .pill { flex: none; white-space: nowrap; }
+
+  .ticker { font-size: 11px; padding: 6px 12px; }
+  .stage-foot { padding: 8px 12px; }
+  .app-footer { font-size: 10.5px; padding: 12px; }
+
+  /* viewport-fit=cover lets the dark stage bleed to the edges; keep text off the notch.
+     Declared after the plain padding so browsers without env() keep the value above. */
+  .appbar, .ticker, .stage-foot, .dock-scroll, .app-footer {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .app-footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+/* ---- touch targets: a 30 px pill is a miss, not a tap ---- */
+@media (pointer: coarse) {
+  .dock-tab { padding: 12px 14px; min-height: 44px; }
+  .lang-toggle button { padding: 11px 16px; min-height: 44px; }
+  .btn { min-height: 46px; }
+  .querybar input { min-height: 46px; }
+  .chip { min-height: 40px; padding: 9px 13px; display: inline-flex; align-items: center; }
+  .dock-tab:hover, .chip:hover { background: none; }   /* no sticky hover state on touch */
+  .chip:hover { background: var(--paper); color: var(--ink-2); border-color: var(--paper-line); }
 }
 
 /* ---------- reduced motion: motion is a flourish, never a requirement ---------- */

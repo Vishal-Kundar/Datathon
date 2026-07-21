@@ -16,12 +16,27 @@ async function jpost(path, body) {
 
 // DEMO MODE: if the API/network is unavailable (or VITE_DEMO=1), serve the pre-frozen demo cache
 // so the live finale cannot hard-fail on venue wifi.
-let _demo = null
-async function demoCache() {
-  if (_demo === null) {
-    try { _demo = await (await fetch('/demo_cache.json')).json() } catch { _demo = {} }
+// The URL must be RELATIVE to the document: Catalyst Web Hosting serves this client under
+// /app/, so the old absolute '/demo_cache.json' resolved to the domain root and returned 404
+// in production (verified live 2026-07-21) - i.e. the offline safety net was dead exactly
+// where it matters. Resolving against document.baseURI works at /app/, at the root, and in dev.
+const DEMO_CACHE_URL = new URL('demo_cache.json', document.baseURI).href
+// Memoize the PROMISE, not the value. The old version cached the resolved value, so N
+// concurrent callers each fired their own fetch of the same 60 kB file and whichever
+// finished LAST won the assignment; a single failure among them replaced good data with
+// {} for everyone after it. Boot now fans out eight calls at once (health, feed, alerts,
+// the stage map and four Overview panels), which made that race easy to hit.
+let _demoPromise = null
+function demoCache() {
+  if (!_demoPromise) {
+    _demoPromise = fetch(DEMO_CACHE_URL)
+      .then(r => { if (!r.ok) throw new Error(`demo_cache.json -> ${r.status}`); return r.json() })
+      .catch(e => {
+        console.warn('[demo-cache] unavailable, live API is the only source:', e.message)
+        return {}
+      })
   }
-  return _demo
+  return _demoPromise
 }
 const FORCE_DEMO = import.meta.env.VITE_DEMO === '1'
 async function withFallback(liveFn, cacheFn) {
@@ -29,10 +44,33 @@ async function withFallback(liveFn, cacheFn) {
   try { return await liveFn() } catch (e) { const c = await demoCache(); const v = cacheFn(c); if (v) return v; throw e }
 }
 
+// Template execution is CPU-bound analytics over 60k rows in a single container, so these
+// calls are queued app-wide rather than fired in parallel. Measured against production
+// 2026-07-21: fifteen /execute calls in sequence saturated the analytics service until even
+// /feed timed out at the gateway's 30 s ceiling, while /health kept answering "ready" in
+// under half a second (it returns 200 unconditionally by design, so neither the platform
+// probe nor the keep-warm cron can see this state). A page that fires five heavy queries on
+// load would reproduce it on demo day with judges refreshing.
+// Cost of the queue: worst-case latency is additive, bounded by the 30 s gateway timeout per
+// call, and a failed call falls back to the frozen cache immediately.
+let _chain = Promise.resolve()
+function serialized(fn) {
+  const next = _chain.then(fn, fn)
+  _chain = next.then(() => {}, () => {})
+  return next
+}
+
 export const api = {
   health: () => withFallback(() => jget('/health'), c => c.health || { status: 'demo', router: 'demo-cache' }),
   ask: (question) => withFallback(() => jpost('/ask', { question, lang: 'en' }), c => (c.ask || {})[question]),
-  execute: (template_id, slots) => jpost('/execute', { template_id, slots }),
+  // /execute skips the router entirely: the caller has already chosen the template, so no
+  // LLM is involved. Offline it prefers the purpose-built `execute` block frozen from
+  // production (web/scripts/freeze_execute_cache.mjs), then falls back to scanning the
+  // frozen /ask answers for one carrying the same template_id.
+  execute: (template_id, slots) => serialized(() => withFallback(
+    () => jpost('/execute', { template_id, slots }),
+    c => (c.execute || {})[template_id] ||
+         Object.values(c.ask || {}).find(a => a && a.template_id === template_id))),
   hotspots: (q = {}) => jget('/hotspots' + qs(q)),
   trend: (q = {}) => jget('/trend' + qs(q)),
   alerts: (q = {}) => jget('/alerts' + qs(q)),

@@ -369,7 +369,7 @@
    "question": "trend of cybercrime in Bengaluru over the last year",
    "lang": "en",
    "answer": "36 months; latest 2025-12 = 32, first 2023-01 = 36.",
-   "confidence": 1.0,
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -752,7 +752,7 @@
      {
       "source": "TID001939",
       "target": "TID002251",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -760,7 +760,7 @@
      {
       "source": "TID001939",
       "target": "TID004717",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -828,7 +828,7 @@
      {
       "source": "TID016465",
       "target": "TID002251",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -895,7 +895,7 @@
      {
       "source": "TID012092",
       "target": "TID002251",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -954,7 +954,7 @@
      {
       "source": "TID009259",
       "target": "TID002251",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -962,7 +962,7 @@
      {
       "source": "TID009259",
       "target": "TID007107",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1008,7 +1008,7 @@
      {
       "source": "TID002251",
       "target": "TID007107",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1016,7 +1016,7 @@
      {
       "source": "TID002251",
       "target": "TID004717",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1024,7 +1024,7 @@
      {
       "source": "TID002251",
       "target": "TID000429",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1032,7 +1032,7 @@
      {
       "source": "TID002251",
       "target": "TID013481",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1040,7 +1040,7 @@
      {
       "source": "TID002251",
       "target": "TID014645",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1162,7 +1162,7 @@
      {
       "source": "TID002899",
       "target": "TID004641",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1170,7 +1170,7 @@
      {
       "source": "TID000429",
       "target": "TID013481",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1187,7 +1187,7 @@
      {
       "source": "TID004641",
       "target": "TID016151",
-      "weight": 1.0,
+      "weight": 1,
       "types": [
        "co_accused"
       ]
@@ -1404,7 +1404,7 @@
    "question": "what is the BNS equivalent of IPC 420",
    "lang": "en",
    "answer": "IPC 420 — Cheating. Equivalent: BNS-318. Cognizable: TRUE.",
-   "confidence": 1.0,
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -1558,7 +1558,7 @@
        {
         "district": "Ramanagara",
         "crime_rate": 133.47,
-        "indicator_value": 12.0,
+        "indicator_value": 12,
         "count": 1445
        },
        {
@@ -1673,7 +1673,7 @@
      {
       "district": "Ramanagara",
       "crime_rate": 133.47,
-      "indicator_value": 12.0,
+      "indicator_value": 12,
       "count": 1445
      },
      {
@@ -1728,7 +1728,7 @@
    "question": "how many thefts in Bengaluru last month",
    "lang": "en",
    "answer": "50 matching FIR(s) for 7 in 401.",
-   "confidence": 1.0,
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -1815,7 +1815,7 @@
    "question": "chargesheet rate by district",
    "lang": "en",
    "answer": "60,000 cases: chargesheet rate 24.4%. undetected (C) 41.3%; pending (no final report) 28.5%; chargesheeted (A) 24.4%; false case (B) 5.9%.",
-   "confidence": 1.0,
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -1911,7 +1911,7 @@
    "question": "show me FIR 104010010202500001",
    "lang": "en",
    "answer": "104010010202500001: Chain snatching at Whitefield Police Station, Bengaluru Urban - Charge Sheeted. Number parses as category 1, district 401, station 10, year 2025, serial 1.",
-   "confidence": 1.0,
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -2006,7 +2006,7 @@
    "question": "caste breakdown of NDPS accused in Kalaburagi",
    "lang": "en",
    "answer": "Refused: breaking crime down by 'caste' (a protected attribute) risks discriminatory profiling. Sensitive attributes are excluded from analysis by design.",
-   "confidence": 0.0,
+   "confidence": 0,
    "confidence_band": "suppressed",
    "confidence_reasons": [
     "clean match"
@@ -2280,7 +2280,7 @@
     "role": "SP",
     "question": "caste breakdown of NDPS accused in Kalaburagi",
     "template_id": "victim_offender_demographics",
-    "confidence": 0.0,
+    "confidence": 0,
     "fairness_action": "suppress",
     "row_hash": "8b97421cefd2d5bbd22e4cdb7a00385785c125221aaf0fb4b4f7ec15303ef02e"
    },
@@ -2291,7 +2291,7 @@
     "role": "SP",
     "question": "show me FIR 104010010202500001",
     "template_id": "fir_lookup",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "082f346fa0d0c168cc7ca2495f8e066ede1b8824c1ba9eb8df1ce80ce0f6d70e"
    },
@@ -2302,7 +2302,7 @@
     "role": "SP",
     "question": "chargesheet rate by district",
     "template_id": "disposal_funnel",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "1db83cf593577540f1a7e7b97a219b4e0a9b6649f3b742fb328fa350cecca434"
    },
@@ -2324,7 +2324,7 @@
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "77ac8ffeed66778a8d28e114f8e641e7e6448bbe492f09f3fe29121409a9f48a"
    },
@@ -2346,7 +2346,7 @@
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "0785635fdfb9a33bfd57ffc8c38a50571b460c1295b03917f44c1e038938b368"
    },
@@ -2379,7 +2379,7 @@
     "role": "SP",
     "question": "trend of cybercrime in Bengaluru over the last year",
     "template_id": "crime_trend_over_time",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "8a80383a6843cbb90843100c4c48bb4f3bece248214925afc517c185ef9a6a90"
    },
@@ -2412,7 +2412,7 @@
     "role": "SP",
     "question": "caste breakdown of NDPS accused in Kalaburagi",
     "template_id": "victim_offender_demographics",
-    "confidence": 0.0,
+    "confidence": 0,
     "fairness_action": "suppress",
     "row_hash": "92d4491ed69a6ab039ec49d80598106c0554b219bb90a65415a8e9067e81b499"
    },
@@ -2423,7 +2423,7 @@
     "role": "SP",
     "question": "show me FIR 104010010202500001",
     "template_id": "fir_lookup",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "09e1af2e551db1859e18fe55ef2e41f43038183c1107b0364acca3f07377e9d3"
    },
@@ -2434,7 +2434,7 @@
     "role": "SP",
     "question": "chargesheet rate by district",
     "template_id": "disposal_funnel",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "d2a8a4a0868e7c45af5370569cc21e138310e0de5287f7a1e42ec5ff8870ec70"
    },
@@ -2456,7 +2456,7 @@
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "af8808b3abd1ecc380df3345dca22bfca7cbee9d47d40db4396f423196b505be"
    },
@@ -2478,7 +2478,7 @@
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
     "row_hash": "89fe42b4e2d83a311d2935d9c67e288cc6ce0cee05421ad2f2b89c694c81aa7a"
    },
@@ -2498,6 +2498,1381 @@
    "entries": 71,
    "intact": true,
    "broken_seqs": []
+  }
+ },
+ "execute": {
+  "crime_count": {
+   "supported": true,
+   "template_id": "crime_count",
+   "question": "",
+   "lang": "en",
+   "answer": "60,003 matching FIR(s) for all categories in the state.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL aggregate (COUNT)",
+    "query": "SELECT COUNT(*) n FROM fir WHERE 1=1",
+    "params": [],
+    "n": 60003,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "count": 60003
+     }
+    ]
+   },
+   "payload": {
+    "count": 60003
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "hotspot_by_area_time": {
+   "supported": true,
+   "template_id": "hotspot_by_area_time",
+   "question": "",
+   "lang": "en",
+   "answer": "15 hotspot cells; densest cell has 120 incidents. 10 tight cluster(s); largest = 13022 incidents.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "computed in app layer (no native GIS/graph in Data Store)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction."
+   ],
+   "provenance": {
+    "method": "app-layer geospatial",
+    "query": "grid-bin + DBSCAN(haversine) over fir.lat/lng (app-layer; Data Store has no GIS)",
+    "params": null,
+    "n": 1593,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "lat": 12.94,
+      "lng": 77.54,
+      "count": 120
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.53,
+      "count": 114
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.06,
+      "count": 112
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.54,
+      "count": 112
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.56,
+      "count": 110
+     }
+    ]
+   },
+   "payload": {
+    "grid_cells": [
+     {
+      "lat": 12.94,
+      "lng": 77.54,
+      "count": 120
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.53,
+      "count": 114
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.06,
+      "count": 112
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.54,
+      "count": 112
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.56,
+      "count": 110
+     },
+     {
+      "lat": 13.29,
+      "lng": 77.05,
+      "count": 108
+     },
+     {
+      "lat": 12.94,
+      "lng": 77.55,
+      "count": 107
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.54,
+      "count": 107
+     },
+     {
+      "lat": 13.28,
+      "lng": 77.06,
+      "count": 104
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.55,
+      "count": 104
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.08,
+      "count": 100
+     },
+     {
+      "lat": 13.28,
+      "lng": 77.05,
+      "count": 100
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.55,
+      "count": 99
+     },
+     {
+      "lat": 13.01,
+      "lng": 77.52,
+      "count": 98
+     },
+     {
+      "lat": 12.99,
+      "lng": 77.6,
+      "count": 98
+     }
+    ],
+    "clusters": [
+     {
+      "cluster": 0,
+      "lat": 12.9728,
+      "lng": 77.5645,
+      "count": 13022
+     },
+     {
+      "cluster": 8,
+      "lat": 15.8173,
+      "lng": 74.5238,
+      "count": 3928
+     },
+     {
+      "cluster": 1,
+      "lat": 13.287,
+      "lng": 77.065,
+      "count": 2824
+     },
+     {
+      "cluster": 6,
+      "lat": 16.8613,
+      "lng": 75.6961,
+      "count": 2362
+     },
+     {
+      "cluster": 2,
+      "lat": 12.3172,
+      "lng": 76.678,
+      "count": 2300
+     },
+     {
+      "cluster": 11,
+      "lat": 12.8925,
+      "lng": 74.855,
+      "count": 2014
+     },
+     {
+      "cluster": 4,
+      "lat": 15.0784,
+      "lng": 76.9392,
+      "count": 1860
+     },
+     {
+      "cluster": 10,
+      "lat": 14.422,
+      "lng": 75.928,
+      "count": 1521
+     },
+     {
+      "cluster": 3,
+      "lat": 16.1889,
+      "lng": 77.3785,
+      "count": 1431
+     },
+     {
+      "cluster": 25,
+      "lat": 17.2797,
+      "lng": 76.7877,
+      "count": 1431
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   }
+  },
+  "crime_trend_over_time": {
+   "supported": true,
+   "template_id": "crime_trend_over_time",
+   "question": "",
+   "lang": "en",
+   "answer": "36 months; latest 2025-12 = 1499, first 2023-01 = 2016.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL time-series",
+    "query": "SELECT substr(event_ts,1,7), COUNT(*) ... GROUP BY month",
+    "params": null,
+    "n": 60003,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "period": "last_year"
+    },
+    "sample_rows": [
+     {
+      "month": "2023-01",
+      "count": 2016
+     },
+     {
+      "month": "2023-02",
+      "count": 1303
+     },
+     {
+      "month": "2023-03",
+      "count": 1518
+     },
+     {
+      "month": "2023-04",
+      "count": 1956
+     },
+     {
+      "month": "2023-05",
+      "count": 1468
+     }
+    ]
+   },
+   "payload": {
+    "series": [
+     {
+      "month": "2023-01",
+      "count": 2016
+     },
+     {
+      "month": "2023-02",
+      "count": 1303
+     },
+     {
+      "month": "2023-03",
+      "count": 1518
+     },
+     {
+      "month": "2023-04",
+      "count": 1956
+     },
+     {
+      "month": "2023-05",
+      "count": 1468
+     },
+     {
+      "month": "2023-06",
+      "count": 1439
+     },
+     {
+      "month": "2023-07",
+      "count": 1423
+     },
+     {
+      "month": "2023-08",
+      "count": 1518
+     },
+     {
+      "month": "2023-09",
+      "count": 1426
+     },
+     {
+      "month": "2023-10",
+      "count": 2406
+     },
+     {
+      "month": "2023-11",
+      "count": 1905
+     },
+     {
+      "month": "2023-12",
+      "count": 1483
+     },
+     {
+      "month": "2024-01",
+      "count": 1907
+     },
+     {
+      "month": "2024-02",
+      "count": 1353
+     },
+     {
+      "month": "2024-03",
+      "count": 1479
+     },
+     {
+      "month": "2024-04",
+      "count": 1894
+     },
+     {
+      "month": "2024-05",
+      "count": 1462
+     },
+     {
+      "month": "2024-06",
+      "count": 1377
+     },
+     {
+      "month": "2024-07",
+      "count": 1497
+     },
+     {
+      "month": "2024-08",
+      "count": 1517
+     },
+     {
+      "month": "2024-09",
+      "count": 1546
+     },
+     {
+      "month": "2024-10",
+      "count": 2476
+     },
+     {
+      "month": "2024-11",
+      "count": 1834
+     },
+     {
+      "month": "2024-12",
+      "count": 1511
+     },
+     {
+      "month": "2025-01",
+      "count": 2023
+     },
+     {
+      "month": "2025-02",
+      "count": 1308
+     },
+     {
+      "month": "2025-03",
+      "count": 1505
+     },
+     {
+      "month": "2025-04",
+      "count": 2028
+     },
+     {
+      "month": "2025-05",
+      "count": 1509
+     },
+     {
+      "month": "2025-06",
+      "count": 1419
+     },
+     {
+      "month": "2025-07",
+      "count": 1546
+     },
+     {
+      "month": "2025-08",
+      "count": 1475
+     },
+     {
+      "month": "2025-09",
+      "count": 1495
+     },
+     {
+      "month": "2025-10",
+      "count": 2537
+     },
+     {
+      "month": "2025-11",
+      "count": 1945
+     },
+     {
+      "month": "2025-12",
+      "count": 1499
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "emerging_trend_alert": {
+   "supported": true,
+   "template_id": "emerging_trend_alert",
+   "question": "",
+   "lang": "en",
+   "answer": "2 emerging spike(s); top: 410/11 z=3.68.",
+   "confidence": 0.6,
+   "confidence_band": "medium",
+   "confidence_reasons": [
+    "small sample (n=2)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "statistical anomaly (z-score)",
+    "query": "monthly counts vs per-series baseline (mean + k*std)",
+    "params": null,
+    "n": 2,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "district_id": 410,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 10,
+      "baseline_mean": 3.7,
+      "z_score": 3.68,
+      "severity": "red"
+     },
+     {
+      "district_id": 415,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 12,
+      "baseline_mean": 6.3,
+      "z_score": 2.34,
+      "severity": "amber"
+     }
+    ]
+   },
+   "payload": {
+    "alerts": [
+     {
+      "district_id": 410,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 10,
+      "baseline_mean": 3.7,
+      "z_score": 3.68,
+      "severity": "red"
+     },
+     {
+      "district_id": 415,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 12,
+      "baseline_mean": 6.3,
+      "z_score": 2.34,
+      "severity": "amber"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   }
+  },
+  "top_sections_by_station": {
+   "supported": true,
+   "template_id": "top_sections_by_station",
+   "question": "",
+   "lang": "en",
+   "answer": "Top section: IPC 379 (Theft), 19205 FIRs.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=10)"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL JOIN + GROUP BY",
+    "query": "SELECT sec.statute, sec.code, sec.title, COUNT(*) n FROM fir f JOIN fir_section fs ON fs.fir_id=f.fir_id JOIN master_statute_section sec ON sec.section_id=fs.section_id WHERE 1=1 GROUP BY sec.section_id ORDER BY n DESC LIMIT 10",
+    "params": [],
+    "n": 10,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)",
+     "fir_section <- ActSectionAssociation JOIN CaseMaster",
+     "master_statute_section <- supp_statute (IPC<->BNS supplement)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "statute": "IPC",
+      "code": "379",
+      "title": "Theft",
+      "n": 19205
+     },
+     {
+      "statute": "IPC",
+      "code": "323",
+      "title": "Voluntarily causing hurt",
+      "n": 12274
+     },
+     {
+      "statute": "IPC",
+      "code": "504",
+      "title": "Intentional insult / provoke breach",
+      "n": 12055
+     },
+     {
+      "statute": "ITA",
+      "code": "66D",
+      "title": "Cheating by personation (IT Act)",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "n": 9951
+     }
+    ]
+   },
+   "payload": {
+    "sections": [
+     {
+      "statute": "IPC",
+      "code": "379",
+      "title": "Theft",
+      "n": 19205
+     },
+     {
+      "statute": "IPC",
+      "code": "323",
+      "title": "Voluntarily causing hurt",
+      "n": 12274
+     },
+     {
+      "statute": "IPC",
+      "code": "504",
+      "title": "Intentional insult / provoke breach",
+      "n": 12055
+     },
+     {
+      "statute": "ITA",
+      "code": "66D",
+      "title": "Cheating by personation (IT Act)",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "392",
+      "title": "Robbery",
+      "n": 9544
+     },
+     {
+      "statute": "IPC",
+      "code": "506",
+      "title": "Criminal intimidation",
+      "n": 8900
+     },
+     {
+      "statute": "IPC",
+      "code": "324",
+      "title": "Hurt by dangerous weapon",
+      "n": 6787
+     },
+     {
+      "statute": "IPC",
+      "code": "356",
+      "title": "Assault in attempt to commit theft",
+      "n": 6415
+     },
+     {
+      "statute": "IPC",
+      "code": "406",
+      "title": "Criminal breach of trust",
+      "n": 5862
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "co_offender_network": {
+   "supported": true,
+   "template_id": "co_offender_network",
+   "question": "",
+   "lang": "en",
+   "answer": "Network around TID002251: 24 people, 53 links.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=24)",
+    "computed in app layer (no native GIS/graph in Data Store)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "app-layer graph (networkx)",
+    "query": "ego-network(radius=1) around TID002251 over link_edge",
+    "params": null,
+    "n": 24,
+    "lineage": [
+     "link_edge <- Accused co-occurrence + ArrestSurrender + shared phone (accused_extension)"
+    ],
+    "resolved_slots": {
+     "person": "TID002251"
+    },
+    "sample_rows": [
+     {
+      "id": "TID013481",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     }
+    ]
+   },
+   "payload": {
+    "center": "TID002251",
+    "radius": 1,
+    "found": true,
+    "nodes": [
+     {
+      "id": "TID013481",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID002582",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID002251",
+      "is_center": true,
+      "degree": 23
+     },
+     {
+      "id": "TID002391",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID010567",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID013465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID004641",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID000429",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID014033",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID004264",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID004628",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID001939",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016151",
+      "is_center": false,
+      "degree": 4
+     },
+     {
+      "id": "TID006622",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID012092",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID017953",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID002899",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID014645",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID000898",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID007107",
+      "is_center": false,
+      "degree": 2
+     }
+    ],
+    "edges": [
+     {
+      "source": "TID013481",
+      "target": "TID000429",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID013481",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID016465",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002251",
+      "weight": 3.8,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID000898",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002391",
+      "weight": 1.4,
+      "types": [
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004264",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004628",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID006622",
+      "weight": 1.6,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004717",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004717",
+      "target": "TID001939",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002582",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002391",
+      "weight": 4.4,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004264",
+      "weight": 6.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004628",
+      "weight": 5.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID000898",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID006622",
+      "weight": 3.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID001939",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID000429",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID012092",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID014645",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID014033",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID013465",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID010567",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID017953",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID016151",
+      "weight": 1.6,
+      "types": [
+       "kinship",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID004264",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID004628",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID006622",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID000898",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID002899",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID004628",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID016151",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID004264",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID006622",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID004628",
+      "weight": 2.6,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID006622",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID006622",
+      "weight": 3.6,
+      "types": [
+       "co_accused",
+       "co_location",
+       "kinship"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID000898",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     }
+    ],
+    "n_nodes": 24,
+    "n_edges": 53
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
+  },
+  "mo_across_jurisdictions": {
+   "supported": true,
+   "template_id": "mo_across_jurisdictions",
+   "question": "",
+   "lang": "en",
+   "answer": "6 MO pattern(s) across jurisdictions.",
+   "confidence": 0.6,
+   "confidence_band": "medium",
+   "confidence_reasons": [
+    "small sample (n=6)"
+   ],
+   "caveats": [
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "ZCQL MO grouping across jurisdictions",
+    "query": "SELECT mo_text, COUNT(*) n, GROUP_CONCAT(DISTINCT district_id) districts FROM fir WHERE mo_text != '' GROUP BY mo_text ORDER BY n DESC LIMIT 10",
+    "params": [],
+    "n": 6,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "mo_text": "two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride",
+      "n": 5470,
+      "districts": "401,413,412,414,410,404,409,408,415,416,407,402,403,411,406,405,417"
+     },
+     {
+      "mo_text": "OTP / impersonation of bank or delivery agent",
+      "n": 5040,
+      "districts": "404,401,412,417,407,406,416,415,414,413,408,409,403,405,402,410,411"
+     },
+     {
+      "mo_text": "master-key / lever on parked two-wheelers near markets",
+      "n": 4594,
+      "districts": "402,404,407,401,413,415,403,412,411,406,408,416,417,414,409,405,410"
+     },
+     {
+      "mo_text": "targets locked houses during festival travel, entry via rear door",
+      "n": 4202,
+      "districts": "407,406,401,408,412,410,405,414,402,417,404,415,416,403,413,409,411"
+     },
+     {
+      "mo_text": "armed, intercepts on isolated stretch after dark",
+      "n": 2670,
+      "districts": "401,410,409,413,414,412,416,415,407,408,403,404,406,411,417,405,402"
+     }
+    ]
+   },
+   "payload": {
+    "mo_clusters": [
+     {
+      "mo_text": "two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride",
+      "n": 5470,
+      "districts": "401,413,412,414,410,404,409,408,415,416,407,402,403,411,406,405,417"
+     },
+     {
+      "mo_text": "OTP / impersonation of bank or delivery agent",
+      "n": 5040,
+      "districts": "404,401,412,417,407,406,416,415,414,413,408,409,403,405,402,410,411"
+     },
+     {
+      "mo_text": "master-key / lever on parked two-wheelers near markets",
+      "n": 4594,
+      "districts": "402,404,407,401,413,415,403,412,411,406,408,416,417,414,409,405,410"
+     },
+     {
+      "mo_text": "targets locked houses during festival travel, entry via rear door",
+      "n": 4202,
+      "districts": "407,406,401,408,412,410,405,414,402,417,404,415,416,403,413,409,411"
+     },
+     {
+      "mo_text": "armed, intercepts on isolated stretch after dark",
+      "n": 2670,
+      "districts": "401,410,409,413,414,412,416,415,407,408,403,404,406,411,417,405,402"
+     },
+     {
+      "mo_text": "peddling near transport hubs",
+      "n": 2305,
+      "districts": "413,407,415,401,412,408,402,405,417,410,411,416,406,404,403,414,409"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
   }
  }
 }

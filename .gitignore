@@ -52,6 +52,10 @@ deploy/datastore_csv/
 data/*.csv
 !data/sample/*.csv
 
+# --- Local backups written by tooling (never deploy, never commit) ---
+# web/scripts/freeze_execute_cache.mjs snapshots the demo cache here before rewriting it.
+*.bak
+
 # --- OS / editor ---
 .DS_Store
 Thumbs.db

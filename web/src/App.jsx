@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, useEffect, useRef, useState } from 'react'
 import { api } from './api'
-import { MapView, TrendChart, NetworkGraph, BarChart } from './viz'
+import { MapView, TrendChart, NetworkGraph, BarChart, prefetchViz } from './viz'
+import { TEMPLATES, TEMPLATE_COUNT, FAMILY_LABELS, groupedTemplates, describeSlots } from './catalog'
 
 // Chrome labels, bilingual. Kannada chrome strings are MACHINE-DRAFT (short common words;
 // flagged for native review before submission — content answers come from the backend).
@@ -8,6 +9,22 @@ const L = {
   en: {
     sub: 'KSP Crime Intelligence · Team Aurora',
     ask: 'Ask', askTab: 'Ask (NL)', copilotTab: 'Chargesheet Co-pilot', auditTab: 'Audit Trail',
+    askTabS: 'Ask', copilotTabS: 'Co-pilot', auditTabS: 'Audit',
+    stageLabel: 'Stage', vizLoading: 'Loading visualization…',
+    vizFailed: 'Visualization could not load.',
+    vizFailedSub: 'The chart library did not download. The verified answer and its provenance are unaffected.',
+    overviewTab: 'Overview', overviewTabS: 'Overview',
+    browseTab: `Browse all ${TEMPLATE_COUNT}`, browseTabS: 'Browse',
+    overviewTitle: 'State snapshot — live, no question needed',
+    overviewSub: 'Four standing answers, computed on load. Tap any panel to put it on the stage.',
+    browseTitle: `Everything this system can answer — all ${TEMPLATE_COUNT}`,
+    browseSub: 'The model never writes a query; it only picks one of these verified templates. Running one from here skips the model entirely.',
+    run: 'Run', running: 'Running', backToCatalogue: 'All questions',
+    showOnStage: 'Show on stage', onStage: 'On stage',
+    gated: 'Human-confirmation gate', needsInput: 'Needs an input',
+    guarded: 'Fairness Guard', panelsLoading: 'Computing state snapshot…',
+    panelFailed: 'Unavailable right now.',
+    allScope: 'statewide · all categories · all time',
     askTitle: 'Ask the crime record — English or ಕನ್ನಡ',
     placeholder: 'e.g. show chain snatching hotspots in Mysuru…',
     try: 'Try:', asking: 'Asking', answer: 'Answer', clarify: 'Clarification needed',
@@ -32,6 +49,22 @@ const L = {
   kn: {
     sub: 'ಕರಾಪೊ ಅಪರಾಧ ಗುಪ್ತಚರ · ಟೀಮ್ ಅರೋರಾ',
     ask: 'ಕೇಳಿ', askTab: 'ಕೇಳಿ (NL)', copilotTab: 'ಚಾರ್ಜ್‌ಶೀಟ್ ಸಹಾಯಕ', auditTab: 'ಆಡಿಟ್ ಜಾಡು',
+    askTabS: 'ಕೇಳಿ', copilotTabS: 'ಸಹಾಯಕ', auditTabS: 'ಆಡಿಟ್',
+    stageLabel: 'ವೇದಿಕೆ', vizLoading: 'ದೃಶ್ಯ ಲೋಡ್ ಆಗುತ್ತಿದೆ…',
+    vizFailed: 'ದೃಶ್ಯ ಲೋಡ್ ಆಗಲಿಲ್ಲ.',
+    vizFailedSub: 'ಚಾರ್ಟ್ ಲೈಬ್ರರಿ ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಪರಿಶೀಲಿತ ಉತ್ತರ ಮತ್ತು ಅದರ ಮೂಲಾಧಾರ ಬದಲಾಗಿಲ್ಲ.',
+    overviewTab: 'ಸಾರಾಂಶ', overviewTabS: 'ಸಾರಾಂಶ',
+    browseTab: `ಎಲ್ಲಾ ${TEMPLATE_COUNT}`, browseTabS: 'ಪಟ್ಟಿ',
+    overviewTitle: 'ರಾಜ್ಯ ಸಾರಾಂಶ — ಪ್ರಶ್ನೆ ಇಲ್ಲದೆ',
+    overviewSub: 'ಲೋಡ್ ಆದಾಗಲೇ ಸಿದ್ಧವಾದ ನಾಲ್ಕು ಉತ್ತರಗಳು. ವೇದಿಕೆಯಲ್ಲಿ ತೋರಿಸಲು ಒತ್ತಿ.',
+    browseTitle: `ಈ ವ್ಯವಸ್ಥೆ ಉತ್ತರಿಸಬಲ್ಲ ಎಲ್ಲವೂ — ಒಟ್ಟು ${TEMPLATE_COUNT}`,
+    browseSub: 'ಮಾದರಿ ಎಂದಿಗೂ ಕ್ವೆರಿ ಬರೆಯುವುದಿಲ್ಲ; ಈ ಪರಿಶೀಲಿತ ಟೆಂಪ್ಲೇಟ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸುತ್ತದೆ ಅಷ್ಟೆ.',
+    run: 'ಚಲಾಯಿಸಿ', running: 'ಚಲಾಯಿಸಲಾಗುತ್ತಿದೆ', backToCatalogue: 'ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು',
+    showOnStage: 'ವೇದಿಕೆಯಲ್ಲಿ ತೋರಿಸಿ', onStage: 'ವೇದಿಕೆಯಲ್ಲಿ',
+    gated: 'ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ', needsInput: 'ಇನ್‌ಪುಟ್ ಬೇಕು',
+    guarded: 'ನ್ಯಾಯ ಕಾವಲು', panelsLoading: 'ರಾಜ್ಯ ಸಾರಾಂಶ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…',
+    panelFailed: 'ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ.',
+    allScope: 'ರಾಜ್ಯಾದ್ಯಂತ · ಎಲ್ಲಾ ವರ್ಗ · ಎಲ್ಲಾ ಕಾಲ',
     askTitle: 'ಅಪರಾಧ ದಾಖಲೆಯನ್ನು ಕೇಳಿ — ಕನ್ನಡ ಅಥವಾ English',
     placeholder: 'ಉದಾ: ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು…',
     try: 'ಪ್ರಯತ್ನಿಸಿ:', asking: 'ಕೇಳಲಾಗುತ್ತಿದೆ', answer: 'ಉತ್ತರ', clarify: 'ಸ್ಪಷ್ಟನೆ ಬೇಕು',
@@ -66,7 +99,18 @@ const EXAMPLES = [
   'what is the BNS equivalent of IPC 420',
 ]
 
-function dotClass(status) {
+// The views render "Error: {err}", so String(e) on an Error produced "Error: Error: /execute -> 404"
+// in front of a judge. Take the message only.
+function errText(e) {
+  return (e && e.message) ? e.message : String(e)
+}
+
+function dotClass(health) {
+  const status = (health && health.status) || 'connecting'
+  // Answers replayed from the frozen cache must not show a live green light. The product's
+  // whole claim is that it never gives a silent wrong answer, and "this is recorded, not
+  // live" is exactly the kind of thing that has to be visible rather than inferred.
+  if (health && health.router === 'demo-cache') return 'cached'
   if (status === 'ready' || status === 'ok' || status === 'demo') return 'ready'
   if (status === 'warming') return 'warming'
   if (status === 'error') return 'error'
@@ -95,7 +139,7 @@ function stageFor(ans) {
 export default function App() {
   const [lang, setLang] = useState('en')
   const t = L[lang]
-  const [tab, setTab] = useState('ask')
+  const [tab, setTab] = useState('overview')
   const [health, setHealth] = useState(null)
   const [feed, setFeed] = useState([])
   const [alerts, setAlerts] = useState([])
@@ -108,6 +152,14 @@ export default function App() {
     const id = setInterval(check, 30_000)
     api.feed().then(d => setFeed(d.feed || [])).catch(() => {})
     api.alerts().then(d => setAlerts((d.alerts || []).slice(0, 6))).catch(() => {})
+    // Viz libraries are code-split out of the first paint; warm them while the user reads.
+    prefetchViz()
+    // The stage must never open empty. Statewide hotspots need no question and no slots,
+    // so the console can show real work the moment it loads. The functional setState means
+    // a user question that lands first is never clobbered by this slower boot call.
+    api.execute('hotspot_by_area_time', {})
+      .then(a => setStage(prev => prev || stageFor(a)))
+      .catch(() => {})
     return () => clearInterval(id)
   }, [])
   const status = health?.status || 'connecting'
@@ -127,7 +179,7 @@ export default function App() {
           <button className={lang === 'kn' ? 'active' : ''} onClick={() => setLang('kn')}>ಕನ್ನಡ</button>
         </div>
         <div className="status" title={health ? `router: ${health.router || '—'}` : 'connecting'}>
-          <span className={'status-dot ' + dotClass(status)} />
+          <span className={'status-dot ' + dotClass(health)} />
           {health ? <>{health.router ? `${health.router} · ` : ''}{status}</> : 'connecting…'}
         </div>
       </header>
@@ -135,14 +187,23 @@ export default function App() {
       <div className="layout">
         <Stage t={t} feed={feed} alerts={alerts} stage={stage} />
         <div className="dock">
-          <div className="dock-tabs">
-            {[['ask', t.askTab], ['copilot', t.copilotTab], ['audit', t.auditTab]].map(([k, label]) => (
+          <div className="dock-tabs" role="tablist">
+            {[['overview', t.overviewTab, t.overviewTabS], ['ask', t.askTab, t.askTabS],
+              ['browse', t.browseTab, t.browseTabS], ['copilot', t.copilotTab, t.copilotTabS],
+              ['audit', t.auditTab, t.auditTabS]].map(([k, label, short]) => (
               <button key={k} className={'dock-tab' + (tab === k ? ' active' : '')}
-                onClick={() => setTab(k)}>{label}</button>
+                role="tab" aria-selected={tab === k} title={label}
+                onClick={() => setTab(k)}>
+                {/* Full labels overflow a 360 px phone; CSS swaps in the short form there. */}
+                <span className="tab-full">{label}</span>
+                <span className="tab-short">{short}</span>
+              </button>
             ))}
           </div>
           <div className="dock-scroll">
+            {tab === 'overview' && <OverviewView t={t} onAnswer={a => setStage(stageFor(a))} />}
             {tab === 'ask' && <AskView t={t} onAnswer={a => setStage(stageFor(a))} />}
+            {tab === 'browse' && <BrowseView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
             {tab === 'copilot' && <CopilotView t={t} />}
             {tab === 'audit' && <AuditView t={t} />}
           </div>
@@ -156,13 +217,60 @@ export default function App() {
 
 /* ============================ THE DARK STAGE ============================ */
 
+// Code-splitting the viz libraries moved them from the initial bundle to runtime chunk
+// fetches, which introduced a failure mode that did not exist before: if a chunk cannot be
+// downloaded (venue wifi - precisely the scenario DEMO MODE exists for), the rejected import
+// throws past Suspense and React unmounts the entire console to a blank white page.
+// This boundary contains that to the stage. React.lazy caches the rejected promise, so a
+// retry cannot succeed in the same session; the honest move is to say so rather than to
+// offer a button that silently does nothing.
+class VizBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false } }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(err) { console.warn('[viz] chunk failed to load:', err && err.message) }
+  render() { return this.state.failed ? this.props.fallback : this.props.children }
+}
+
+// Readable belt speed, in pixels per second. A fixed 45s loop made the ticker run at
+// ~370 px/s with a full feed (the duration was constant while the track length was not),
+// which is a blur, not a feed. Duration is now derived so the SPEED is what stays fixed.
+const TICKER_PX_PER_SEC = 60
+
 function Stage({ t, feed, alerts, stage }) {
+  const trackRef = useRef(null)
+  const [tickerSecs, setTickerSecs] = useState(null)
+
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el || feed.length === 0) return
+    // The track renders the feed twice and translates exactly one copy (-50%),
+    // so the distance travelled per loop is half its scroll width.
+    const measure = () => {
+      const half = el.scrollWidth / 2
+      if (half > 0) setTickerSecs(Math.max(30, Math.round(half / TICKER_PX_PER_SEC)))
+    }
+    measure()
+    // Re-measure across breakpoints: the phone styles shrink the font, so the track
+    // shortens and a duration measured at desktop width would run slow there.
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [feed])
+
   return (
-    <section className="stage" aria-label="intelligence stage">
+    // has-viz drives the mobile layout: an EMPTY stage used to eat ~62vh above the fold,
+    // so on a phone the visitor met a black void and had to scroll to reach the ask bar.
+    <section className={'stage' + (stage ? ' has-viz' : '')} aria-label="intelligence stage">
       {feed.length > 0 && (
         <div className="ticker" aria-hidden="true">
           <span className="ticker-label">{t.liveFeed}</span>
-          <div className="ticker-track">
+          {/* The mask clips the belt before it reaches the label. Without it the moving
+              items slide straight over "LIVE FIR FEED" and the two render on top of
+              each other. */}
+          <div className="ticker-mask">
+          <div className="ticker-track" ref={trackRef}
+            style={tickerSecs ? { animationDuration: `${tickerSecs}s` } : undefined}>
             {[...feed, ...feed].map((f, i) => (
               <span className="ticker-item" key={i}>
                 <span className="t-id">{(f.registered_ts || '').slice(0, 10)}</span>{' '}
@@ -170,6 +278,7 @@ function Stage({ t, feed, alerts, stage }) {
                 <span className="t-id">#{f.fir_id}</span>
               </span>
             ))}
+          </div>
           </div>
         </div>
       )}
@@ -182,10 +291,19 @@ function Stage({ t, feed, alerts, stage }) {
             </div>
           </div>
         )}
-        {stage?.kind === 'map' && <MapView cells={stage.cells} clusters={stage.clusters} />}
-        {stage?.kind === 'network' && <NetworkGraph data={stage.data} />}
-        {stage?.kind === 'trend' && <TrendChart series={stage.series} />}
-        {stage?.kind === 'bars' && <BarChart items={stage.items} />}
+        {stage && (
+          <VizBoundary fallback={<div className="stage-empty"><div>
+            <div className="big">{t.vizFailed}</div>
+            <div>{t.vizFailedSub}</div></div></div>}>
+            <Suspense fallback={<div className="stage-empty"><div>
+              <span className="spinner" /> {t.vizLoading}</div></div>}>
+              {stage.kind === 'map' && <MapView cells={stage.cells} clusters={stage.clusters} />}
+              {stage.kind === 'network' && <NetworkGraph data={stage.data} />}
+              {stage.kind === 'trend' && <TrendChart series={stage.series} />}
+              {stage.kind === 'bars' && <BarChart items={stage.items} />}
+            </Suspense>
+          </VizBoundary>
+        )}
       </div>
       <div className="stage-foot">
         <span className="ticker-label">{t.redzone}</span>
@@ -213,7 +331,7 @@ function AskView({ t, onAnswer }) {
     try {
       const a = await api.ask(question)
       setAns(a); onAnswer(a)
-    } catch (e) { setErr(String(e)) } finally { setLoading(false) }
+    } catch (e) { setErr(errText(e)) } finally { setLoading(false) }
   }
   return (
     <>
@@ -291,11 +409,191 @@ function VerificationStrip({ t, ans }) {
 function RowsTable({ rows }) {
   if (!rows.length || typeof rows[0] !== 'object') return null
   const cols = Object.keys(rows[0]).slice(0, 5)
+  // A 5-column table of 40-char cells cannot fit a phone: scroll it inside its own
+  // box instead of letting it widen the page.
   return (
-    <table style={{ marginTop: 10 }}>
-      <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
-      <tbody>{rows.slice(0, 5).map((r, i) => <tr key={i}>{cols.map(c =>
-        <td key={c}>{String(r[c]).slice(0, 40)}</td>)}</tr>)}</tbody></table>
+    <div className="table-wrap" style={{ marginTop: 10 }}>
+      <table>
+        <thead><tr>{cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+        <tbody>{rows.slice(0, 5).map((r, i) => <tr key={i}>{cols.map(c =>
+          <td key={c}>{String(r[c]).slice(0, 40)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  )
+}
+
+/* ============================ OVERVIEW (the standing dashboard) ============================ */
+
+// Four standing answers the console produces without being asked. Each runs through
+// /execute, so no model is involved, and the frozen demo cache covers all four offline.
+// This is what stops the console opening as a blank canvas that only rewards a visitor
+// who already knows what to type.
+const OVERVIEW_PANELS = [
+  { id: 'emerging_trend_alert', slots: {} },
+  { id: 'disposal_funnel', slots: {} },
+  { id: 'crime_trend_over_time', slots: { period: 'last_year' } },
+  { id: 'station_resource_load', slots: {} },
+]
+
+// Panels are answers to standing questions, not live telemetry, so a tab's worth of reuse
+// costs nothing and saves the analytics container four heavy queries per revisit.
+const PANEL_CACHE_KEY = 'pn.overview.v1'
+const PANEL_TTL_MS = 10 * 60 * 1000
+function readPanelCache() {
+  try {
+    const o = JSON.parse(sessionStorage.getItem(PANEL_CACHE_KEY) || 'null')
+    return o && typeof o.at === 'number' && Date.now() - o.at < PANEL_TTL_MS ? o.rows : null
+  } catch { return null }
+}
+function writePanelCache(rows) {
+  try { sessionStorage.setItem(PANEL_CACHE_KEY, JSON.stringify({ at: Date.now(), rows })) } catch { /* private mode */ }
+}
+
+function OverviewView({ t, onAnswer }) {
+  const [panels, setPanels] = useState(() => readPanelCache())
+  const [done, setDone] = useState(() => readPanelCache() != null)
+
+  useEffect(() => {
+    if (done) return
+    let live = true
+    // Sequential on purpose. api.execute also queues globally, but running the loop serially
+    // lets each panel render the moment it lands instead of the grid appearing all at once
+    // after the slowest one.
+    ;(async () => {
+      const rows = []
+      for (const p of OVERVIEW_PANELS) {
+        let ans = null
+        try { ans = await api.execute(p.id, p.slots) } catch { ans = null }
+        if (!live) return
+        rows.push({ ...p, ans })
+        setPanels([...rows])
+      }
+      if (!live) return
+      setDone(true)
+      if (rows.some(r => r.ans)) writePanelCache(rows)
+    })()
+    return () => { live = false }
+  }, [])
+
+  const nameOf = id => (TEMPLATES.find(x => x.id === id) || {}).name || id
+  const pending = OVERVIEW_PANELS.length - ((panels && panels.length) || 0)
+  return (
+    <>
+      <div className="card">
+        <div className="section-title">{t.overviewTitle}</div>
+        <div className="kv">{t.overviewSub}</div>
+      </div>
+      {panels && panels.length > 0 && (
+        <div className="panel-grid">
+          {panels.map(p => (
+            <PanelCard key={p.id} t={t} title={nameOf(p.id)} ans={p.ans}
+              onClick={() => p.ans && onAnswer(p.ans)} />
+          ))}
+        </div>
+      )}
+      {pending > 0 && <div className="card"><div className="empty">
+        <span className="spinner" /> {t.panelsLoading}</div></div>}
+    </>
+  )
+}
+
+// Spans, not divs: a <button> may only contain phrasing content, and CSS makes them block.
+// Keeping the real <button> keeps keyboard activation and focus rings for free.
+function PanelCard({ t, title, ans, onClick }) {
+  const ok = ans && ans.supported && !ans.needs_disambiguation
+  const band = (ans && ans.confidence_band) || 'low'
+  const conf = Math.round(((ans && ans.confidence) || 0) * 100)
+  const canStage = !!(ok && stageFor(ans))
+  return (
+    <button type="button" className={'panel' + (canStage ? ' clickable' : '')}
+      onClick={canStage ? onClick : undefined} disabled={!canStage}>
+      <span className="panel-title">{title}</span>
+      {ok ? <>
+        <span className="panel-answer">{ans.answer}</span>
+        <span className="panel-foot">
+          <span className={'band ' + band}>{band.toUpperCase()} {conf}%</span>
+          {ans.provenance && ans.provenance.n != null && <span className="kv">n = {ans.provenance.n}</span>}
+          {canStage && <span className="panel-cta">{t.showOnStage} →</span>}
+        </span>
+      </> : <span className="muted">{t.panelFailed}</span>}
+    </button>
+  )
+}
+
+/* ==================== BROWSE (the whole capability surface, visible) ==================== */
+
+function BrowseView({ t, lang, onAnswer }) {
+  const [ans, setAns] = useState(null)
+  const [ranId, setRanId] = useState(null)
+  const [busy, setBusy] = useState(null)
+  const [err, setErr] = useState(null)
+  const [inputs, setInputs] = useState({})
+
+  async function run(tpl) {
+    const slots = { ...tpl.slots }
+    if (tpl.needsInput) {
+      const v = (inputs[tpl.id] || '').trim()
+      if (!v) return                       // gated templates never run on an empty input
+      slots[tpl.needsInput.slot] = v
+    }
+    setBusy(tpl.id); setErr(null)
+    try {
+      const a = await api.execute(tpl.id, slots)
+      setAns(a); setRanId(tpl.id); onAnswer(a)
+    } catch (e) { setErr(errText(e)) } finally { setBusy(null) }
+  }
+
+  if (ans) {
+    const ran = TEMPLATES.find(x => x.id === ranId)
+    return (
+      <>
+        <div className="card browse-back">
+          <button className="linkbtn" onClick={() => { setAns(null); setRanId(null) }}>
+            ◂ {t.backToCatalogue}</button>
+          <span className="kv">{ran ? ran.name : ranId}</span>
+        </div>
+        <AnswerDossier t={t} ans={ans} />
+      </>
+    )
+  }
+
+  return (
+    <>
+      <div className="card">
+        <div className="section-title">{t.browseTitle}</div>
+        <div className="kv">{t.browseSub}</div>
+      </div>
+      {err && <div className="card" style={{ color: 'var(--bad)' }}>Error: {err}</div>}
+      {groupedTemplates().map(g => (
+        <div className="card" key={g.family}>
+          <div className="section-title">{(FAMILY_LABELS[lang] || FAMILY_LABELS.en)[g.family] || g.family}</div>
+          <div className="tpl-list">
+            {g.items.map(tpl => (
+              <div className="tpl" key={tpl.id}>
+                <div className="tpl-head">
+                  <span className="tpl-name">{tpl.name}</span>
+                  {tpl.fairnessFlag && <span className="tag guard">🛡 {t.guarded}</span>}
+                  {tpl.needsInput && <span className="tag gate">
+                    {tpl.id === 'repeat_offender_profile' ? t.gated : t.needsInput}</span>}
+                </div>
+                <div className="tpl-desc">{tpl.description}</div>
+                <div className="tpl-run">
+                  {tpl.needsInput
+                    ? <input value={inputs[tpl.id] || ''} placeholder={tpl.needsInput.example}
+                        aria-label={tpl.needsInput.slot}
+                        onChange={e => setInputs({ ...inputs, [tpl.id]: e.target.value })}
+                        onKeyDown={e => e.key === 'Enter' && run(tpl)} />
+                    : <span className="tpl-slots">{describeSlots(tpl.slots, t.allScope)}</span>}
+                  <button className="btn btn-sm" onClick={() => run(tpl)} disabled={busy === tpl.id}>
+                    {busy === tpl.id ? <><span className="spinner" /> {t.running}</> : t.run}</button>
+                </div>
+                <code className="tpl-id">{tpl.id}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
   )
 }
 
@@ -308,7 +606,7 @@ function CopilotView({ t }) {
   const [loading, setLoading] = useState(false)
   async function run() {
     setErr(null); setCp(null); setLoading(true)
-    try { setCp(await api.copilot(name)) } catch (e) { setErr(String(e)) } finally { setLoading(false) }
+    try { setCp(await api.copilot(name)) } catch (e) { setErr(errText(e)) } finally { setLoading(false) }
   }
   return (
     <>
@@ -356,9 +654,11 @@ function CopilotPacket({ t, cp }) {
           {filed && <> · filed {cl.filed_on}</>}
         </div>
         <div className="section-title" style={{ marginTop: 14 }}>{t.suggested}</div>
-        <table><thead><tr><th>IPC</th><th>BNS</th><th>Title</th></tr></thead>
-          <tbody>{cp.suggested_sections.map((s, i) => <tr key={i}>
-            <td>{s.code}</td><td>{s.bns_equivalent || '—'}</td><td>{s.title}</td></tr>)}</tbody></table>
+        <div className="table-wrap">
+          <table><thead><tr><th>IPC</th><th>BNS</th><th>Title</th></tr></thead>
+            <tbody>{cp.suggested_sections.map((s, i) => <tr key={i}>
+              <td>{s.code}</td><td>{s.bns_equivalent || '—'}</td><td>{s.title}</td></tr>)}</tbody></table>
+        </div>
         <div className="caveat" style={{ marginTop: 12 }}>⚠ {cp.disclaimer}</div>
       </div>
     </>
@@ -381,8 +681,8 @@ function AuditView({ t }) {
         <span className={'band ' + (verify.intact ? 'high' : 'low')}>
           {verify.intact ? t.chainIntact : t.tampering}</span>
         <span className="kv">{verify.entries} {t.entries}</span></div>}
-      <div style={{ overflowX: 'auto' }}>
-        <table><thead><tr><th>#</th><th>time</th><th>user</th><th>question</th><th>template</th>
+      <div className="table-wrap">
+        <table className="audit-table"><thead><tr><th>#</th><th>time</th><th>user</th><th>question</th><th>template</th>
           <th>conf</th><th>fairness</th><th>hash</th></tr></thead>
           <tbody>{recent.map(r => <tr key={r.seq}>
             <td>{r.seq}</td><td className="muted">{(r.ts || '').slice(11, 19)}</td><td>{r.role}</td>

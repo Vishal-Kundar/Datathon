@@ -1,0 +1,15 @@
+{
+  "_comment": "Shared by web/src/catalog.js (Browse cards) and web/scripts/freeze_execute_cache.mjs (offline cache builder). Kept as JSON so the browser and the Node script read the SAME literals and the frozen answers can never be built with different slots than the UI sends. Values use only the vocabulary declared in nl-routing/templates.json slot_types.",
+
+  "defaultSlots": {
+    "crime_trend_over_time": { "period": "last_year" },
+    "socio_economic_correlation": { "socio_indicator": "youth_unemployment_pct" },
+    "victim_offender_demographics": { "demographic_dim": "age_band" },
+    "co_offender_network": { "person": "TID002251" }
+  },
+
+  "needsInput": {
+    "fir_lookup": { "slot": "crime_no", "example": "104010010202500001" },
+    "repeat_offender_profile": { "slot": "person", "example": "Chandru Jadhav" }
+  }
+}
