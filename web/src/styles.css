@@ -421,6 +421,11 @@ tbody tr:hover { background: var(--paper); }
   .stage.has-viz .stage-body {
     display: block; flex: none; height: clamp(280px, 52vh, 440px);
   }
+  /* An answer with no visualization still owes the reader a reason. Shown as a compact band
+     rather than the 52vh viz slot, and static rather than absolutely positioned so it sizes
+     to its own text instead of collapsing to nothing. */
+  .stage.has-note .stage-body { display: block; flex: none; height: auto; }
+  .stage.has-note .stage-empty { position: static; padding: 16px 14px; text-align: left; }
 
   /* One page, one scrollbar: a nested scroller inside a page that also scrolls is the
      classic mobile trap where a flick moves the wrong thing. */
