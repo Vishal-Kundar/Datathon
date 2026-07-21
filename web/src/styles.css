@@ -362,6 +362,8 @@ tbody tr:hover { background: var(--paper); }
 }
 .tag.guard { background: var(--suppress-soft); color: var(--suppress); }
 .tag.gate { background: var(--warn-soft); color: var(--warn); }
+/* Amber, matching the status dot: this answer was replayed, not computed just now. */
+.tag.cache { background: var(--warn-soft); color: var(--warn); letter-spacing: .06em; }
 .browse-back { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
 .linkbtn {
   border: 0; background: none; color: var(--accent-strong); cursor: pointer;

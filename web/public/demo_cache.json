@@ -3873,6 +3873,681 @@
     "reasons": [],
     "blocked": false
    }
+  },
+  "repeat_offender_profile": {
+   "supported": true,
+   "template_id": "repeat_offender_profile",
+   "question": "",
+   "lang": "en",
+   "answer": "50 record(s) for 'Chandru Jadhav'.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "ZCQL person history",
+    "query": "SELECT f.fir_id, f.event_ts, f.category_id, f.district_id, p.role FROM person_raw p JOIN fir f ON f.fir_id=p.fir_id WHERE p.name LIKE ? ORDER BY f.event_ts DESC LIMIT 50",
+    "params": [
+     "%Chandru Jadhav%"
+    ],
+    "n": 50,
+    "lineage": [
+     "person_raw <- Accused(+extension) UNION Victim UNION ComplainantDetails",
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "person": "Chandru Jadhav"
+    },
+    "sample_rows": [
+     {
+      "fir_id": "104120088202500400",
+      "event_ts": "2025-12-30 13:34:00",
+      "category_id": 5,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104060047202500197",
+      "event_ts": "2025-12-24 12:09:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104130092202500191",
+      "event_ts": "2025-12-12 10:37:00",
+      "category_id": 11,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "complainant"
+     }
+    ]
+   },
+   "payload": {
+    "person": "Chandru Jadhav",
+    "history": [
+     {
+      "fir_id": "104120088202500400",
+      "event_ts": "2025-12-30 13:34:00",
+      "category_id": 5,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104060047202500197",
+      "event_ts": "2025-12-24 12:09:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104130092202500191",
+      "event_ts": "2025-12-12 10:37:00",
+      "category_id": 11,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010012202500144",
+      "event_ts": "2025-12-08 12:02:00",
+      "category_id": 7,
+      "district_id": 401,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104140098202500240",
+      "event_ts": "2025-12-06 16:33:00",
+      "category_id": 11,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104100076202500068",
+      "event_ts": "2025-12-04 14:57:00",
+      "category_id": 7,
+      "district_id": 410,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104160110202500332",
+      "event_ts": "2025-12-03 06:25:00",
+      "category_id": 8,
+      "district_id": 416,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104160110202500332",
+      "event_ts": "2025-12-03 06:25:00",
+      "category_id": 8,
+      "district_id": 416,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104170115202500124",
+      "event_ts": "2025-11-22 09:53:00",
+      "category_id": 10,
+      "district_id": 417,
+      "role": "co_accused"
+     },
+     {
+      "fir_id": "104060047202500116",
+      "event_ts": "2025-11-16 12:54:00",
+      "category_id": 7,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104070051202500103",
+      "event_ts": "2025-11-14 09:53:00",
+      "category_id": 11,
+      "district_id": 407,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104140099202500135",
+      "event_ts": "2025-11-12 19:08:00",
+      "category_id": 3,
+      "district_id": 414,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104140099202500135",
+      "event_ts": "2025-11-12 19:08:00",
+      "category_id": 3,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104060046202500227",
+      "event_ts": "2025-11-09 18:07:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104060046202500227",
+      "event_ts": "2025-11-09 18:07:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010005202500075",
+      "event_ts": "2025-11-08 14:10:00",
+      "category_id": 13,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010005202500075",
+      "event_ts": "2025-11-08 14:10:00",
+      "category_id": 13,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104170115202500029",
+      "event_ts": "2025-11-05 17:57:00",
+      "category_id": 5,
+      "district_id": 417,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104170115202500029",
+      "event_ts": "2025-11-05 17:57:00",
+      "category_id": 5,
+      "district_id": 417,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010013202500148",
+      "event_ts": "2025-10-31 12:36:00",
+      "category_id": 3,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010013202500148",
+      "event_ts": "2025-10-31 12:36:00",
+      "category_id": 3,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010010202500299",
+      "event_ts": "2025-10-30 20:58:00",
+      "category_id": 8,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010010202500299",
+      "event_ts": "2025-10-30 20:58:00",
+      "category_id": 8,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110080202500208",
+      "event_ts": "2025-10-27 07:38:00",
+      "category_id": 15,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110080202500208",
+      "event_ts": "2025-10-27 07:38:00",
+      "category_id": 15,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010004202500307",
+      "event_ts": "2025-10-25 21:43:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010004202500307",
+      "event_ts": "2025-10-25 21:43:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104050042202500019",
+      "event_ts": "2025-10-22 15:03:00",
+      "category_id": 7,
+      "district_id": 405,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104050042202500019",
+      "event_ts": "2025-10-22 15:03:00",
+      "category_id": 7,
+      "district_id": 405,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110079202500035",
+      "event_ts": "2025-10-19 21:18:00",
+      "category_id": 7,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110079202500035",
+      "event_ts": "2025-10-19 21:18:00",
+      "category_id": 7,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110080202500237",
+      "event_ts": "2025-10-08 23:57:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110080202500237",
+      "event_ts": "2025-10-08 23:57:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104100074202500133",
+      "event_ts": "2025-10-08 08:40:00",
+      "category_id": 5,
+      "district_id": 410,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104100074202500133",
+      "event_ts": "2025-10-08 08:40:00",
+      "category_id": 5,
+      "district_id": 410,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104130091202500035",
+      "event_ts": "2025-10-08 06:04:00",
+      "category_id": 9,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104010021202500177",
+      "event_ts": "2025-10-07 10:47:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104120084202500357",
+      "event_ts": "2025-10-05 01:34:00",
+      "category_id": 1,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104110080202500236",
+      "event_ts": "2025-10-05 00:05:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104070053202500177",
+      "event_ts": "2025-09-29 14:38:00",
+      "category_id": 6,
+      "district_id": 407,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104010014202500041",
+      "event_ts": "2025-09-19 13:48:00",
+      "category_id": 10,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010014202500041",
+      "event_ts": "2025-09-19 13:48:00",
+      "category_id": 10,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104060046202500146",
+      "event_ts": "2025-09-17 14:57:00",
+      "category_id": 10,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "804100074202500003",
+      "event_ts": "2025-09-07 20:18:00",
+      "category_id": 3,
+      "district_id": 410,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104160112202500208",
+      "event_ts": "2025-09-06 16:50:00",
+      "category_id": 12,
+      "district_id": 416,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104160112202500208",
+      "event_ts": "2025-09-06 16:50:00",
+      "category_id": 12,
+      "district_id": 416,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104140099202500229",
+      "event_ts": "2025-09-03 01:42:00",
+      "category_id": 11,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "304010016202500003",
+      "event_ts": "2025-08-31 06:10:00",
+      "category_id": 1,
+      "district_id": 401,
+      "role": "victim"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
+  },
+  "io_workload": {
+   "supported": true,
+   "template_id": "io_workload",
+   "question": "",
+   "lang": "en",
+   "answer": "15 investigating officers; heaviest load: Venkatesh Shetty (Tilakwadi Police Station) with 218 arrests handled and 574 chargesheets filed.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=15)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.",
+    "Workload support only - NOT a performance ranking; no outcome rates are computed."
+   ],
+   "provenance": {
+    "method": "official Employee/IOID workload aggregate",
+    "query": "SELECT e.EmployeeID, e.FirstName AS io_name, e.KGID, u.UnitName AS station, d.DistrictName AS district, (SELECT COUNT(*) FROM ArrestSurrender ar WHERE ar.IOID = e.EmployeeID) AS arrests_handled, (SELECT COUNT(*) FROM ChargesheetDetails cs WHERE cs.PolicePersonID = e.EmployeeID) AS chargesheets_filed, (SELECT COUNT(*) FROM CaseMaster cm WHERE cm.PoliceStationID = e.UnitID AND cm.CaseStatusID = 1) AS open_cases_at_station FROM Employee e JOIN Unit u ON u.UnitID = e.UnitID JOIN District d ON d.DistrictID = e.DistrictID WHERE e.DesignationID = 5 ORDER BY (arrests_handled + chargesheets_filed) DESC LIMIT 15",
+    "params": [],
+    "n": 15,
+    "lineage": [
+     "reads official Employee/ArrestSurrender.IOID/ChargesheetDetails directly"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "EmployeeID": 653,
+      "io_name": "Venkatesh Shetty",
+      "KGID": "K0000653",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 218,
+      "chargesheets_filed": 574,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 652,
+      "io_name": "Mahadevi Kulkarni",
+      "KGID": "K0000652",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 186,
+      "chargesheets_filed": 533,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 68,
+      "io_name": "Prakash Patil",
+      "KGID": "K0000068",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 193,
+      "chargesheets_filed": 458,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 270,
+      "io_name": "Basavaraj Reddy",
+      "KGID": "K0000270",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 155,
+      "chargesheets_filed": 432,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 15,
+      "io_name": "Girish Shetty",
+      "KGID": "K0000015",
+      "station": "Cubbon Park Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 144,
+      "chargesheets_filed": 419,
+      "open_cases_at_station": 322
+     }
+    ]
+   },
+   "payload": {
+    "officers": [
+     {
+      "EmployeeID": 653,
+      "io_name": "Venkatesh Shetty",
+      "KGID": "K0000653",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 218,
+      "chargesheets_filed": 574,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 652,
+      "io_name": "Mahadevi Kulkarni",
+      "KGID": "K0000652",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 186,
+      "chargesheets_filed": 533,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 68,
+      "io_name": "Prakash Patil",
+      "KGID": "K0000068",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 193,
+      "chargesheets_filed": 458,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 270,
+      "io_name": "Basavaraj Reddy",
+      "KGID": "K0000270",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 155,
+      "chargesheets_filed": 432,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 15,
+      "io_name": "Girish Shetty",
+      "KGID": "K0000015",
+      "station": "Cubbon Park Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 144,
+      "chargesheets_filed": 419,
+      "open_cases_at_station": 322
+     },
+     {
+      "EmployeeID": 67,
+      "io_name": "Mahadeva Shetty",
+      "KGID": "K0000067",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 175,
+      "chargesheets_filed": 388,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 36,
+      "io_name": "Yogesh Acharya",
+      "KGID": "K0000036",
+      "station": "Commercial Street Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 155,
+      "chargesheets_filed": 401,
+      "open_cases_at_station": 303
+     },
+     {
+      "EmployeeID": 35,
+      "io_name": "Anand Swamy",
+      "KGID": "K0000035",
+      "station": "Commercial Street Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 165,
+      "chargesheets_filed": 384,
+      "open_cases_at_station": 303
+     },
+     {
+      "EmployeeID": 843,
+      "io_name": "Chandru Acharya",
+      "KGID": "K0000843",
+      "station": "Ballari Extension Police Station",
+      "district": "Ballari",
+      "arrests_handled": 159,
+      "chargesheets_filed": 386,
+      "open_cases_at_station": 309
+     },
+     {
+      "EmployeeID": 111,
+      "io_name": "Suresh Patil",
+      "KGID": "K0000111",
+      "station": "Yeshwanthpur Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 154,
+      "chargesheets_filed": 387,
+      "open_cases_at_station": 316
+     },
+     {
+      "EmployeeID": 842,
+      "io_name": "Kavya Hegde",
+      "KGID": "K0000842",
+      "station": "Ballari Extension Police Station",
+      "district": "Ballari",
+      "arrests_handled": 147,
+      "chargesheets_filed": 393,
+      "open_cases_at_station": 309
+     },
+     {
+      "EmployeeID": 89,
+      "io_name": "Roopa Kulkarni",
+      "KGID": "K0000089",
+      "station": "Banashankari Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 148,
+      "chargesheets_filed": 384,
+      "open_cases_at_station": 351
+     },
+     {
+      "EmployeeID": 90,
+      "io_name": "Vidya Bhat",
+      "KGID": "K0000090",
+      "station": "Banashankari Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 143,
+      "chargesheets_filed": 381,
+      "open_cases_at_station": 351
+     },
+     {
+      "EmployeeID": 269,
+      "io_name": "Venkatesh Poojary",
+      "KGID": "K0000269",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 129,
+      "chargesheets_filed": 393,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 642,
+      "io_name": "Chandru Reddy",
+      "KGID": "K0000642",
+      "station": "Belagavi Rural Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 154,
+      "chargesheets_filed": 363,
+      "open_cases_at_station": 455
+     }
+    ],
+    "framing": "Workload support for allocation decisions - NOT officer performance measurement; no outcome rates are computed."
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Officer-level rows are WORKLOAD support for allocation only - not a performance ranking; no outcome rates are computed. Human confirmation required before any staffing action."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
   }
  }
 }

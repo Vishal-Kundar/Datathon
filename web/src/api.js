@@ -39,9 +39,22 @@ function demoCache() {
   return _demoPromise
 }
 const FORCE_DEMO = import.meta.env.VITE_DEMO === '1'
+
+// Mark anything served from the frozen cache. Each endpoint falls back INDEPENDENTLY, so a
+// single connection-level indicator lies: /health can answer live while /execute is replaying
+// a recording, and the UI would show a healthy light above a stale number. For a product whose
+// claim is that it never gives a silent wrong answer, "this is recorded, not live" has to
+// travel with the answer itself. Shallow copy so the shared cache object is never mutated.
+function tagCached(v) {
+  return v && typeof v === 'object' && !Array.isArray(v) ? { ...v, _cached: true } : v
+}
 async function withFallback(liveFn, cacheFn) {
-  if (FORCE_DEMO) { const c = await demoCache(); return cacheFn(c) }
-  try { return await liveFn() } catch (e) { const c = await demoCache(); const v = cacheFn(c); if (v) return v; throw e }
+  if (FORCE_DEMO) { const c = await demoCache(); return tagCached(cacheFn(c)) }
+  try { return await liveFn() } catch (e) {
+    const c = await demoCache(); const v = cacheFn(c)
+    if (v) return tagCached(v)
+    throw e
+  }
 }
 
 // Template execution is CPU-bound analytics over 60k rows in a single container, so these

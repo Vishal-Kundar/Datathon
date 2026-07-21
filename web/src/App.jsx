@@ -25,6 +25,7 @@ const L = {
     guarded: 'Fairness Guard', panelsLoading: 'Computing state snapshot…',
     panelFailed: 'Unavailable right now.',
     allScope: 'statewide · all categories · all time',
+    cached: 'CACHED',
     askTitle: 'Ask the crime record — English or ಕನ್ನಡ',
     placeholder: 'e.g. show chain snatching hotspots in Mysuru…',
     try: 'Try:', asking: 'Asking', answer: 'Answer', clarify: 'Clarification needed',
@@ -65,6 +66,7 @@ const L = {
     guarded: 'ನ್ಯಾಯ ಕಾವಲು', panelsLoading: 'ರಾಜ್ಯ ಸಾರಾಂಶ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…',
     panelFailed: 'ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ.',
     allScope: 'ರಾಜ್ಯಾದ್ಯಂತ · ಎಲ್ಲಾ ವರ್ಗ · ಎಲ್ಲಾ ಕಾಲ',
+    cached: 'ಸಂಗ್ರಹಿತ',
     askTitle: 'ಅಪರಾಧ ದಾಖಲೆಯನ್ನು ಕೇಳಿ — ಕನ್ನಡ ಅಥವಾ English',
     placeholder: 'ಉದಾ: ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು…',
     try: 'ಪ್ರಯತ್ನಿಸಿ:', asking: 'ಕೇಳಲಾಗುತ್ತಿದೆ', answer: 'ಉತ್ತರ', clarify: 'ಸ್ಪಷ್ಟನೆ ಬೇಕು',
@@ -110,7 +112,7 @@ function dotClass(health) {
   // Answers replayed from the frozen cache must not show a live green light. The product's
   // whole claim is that it never gives a silent wrong answer, and "this is recorded, not
   // live" is exactly the kind of thing that has to be visible rather than inferred.
-  if (health && health.router === 'demo-cache') return 'cached'
+  if (health && (health._cached || health.router === 'demo-cache')) return 'cached'
   if (status === 'ready' || status === 'ok' || status === 'demo') return 'ready'
   if (status === 'warming') return 'warming'
   if (status === 'error') return 'error'
@@ -399,6 +401,9 @@ function VerificationStrip({ t, ans }) {
       </span>
       {ans.router_confidence != null && <>
         <span className="v-sep">|</span><span>router {Math.round(ans.router_confidence * 100)}%</span></>}
+      {/* Replayed from the frozen cache, not computed just now. Sits in the verification
+          strip because that is where every other honesty signal for this answer lives. */}
+      {ans._cached && <span className="tag cache">{t.cached}</span>}
       {ans.audit_ref && <span className="v-audit">🔗 {ans.audit_ref}</span>}
       {p.lineage && p.lineage.length > 0 &&
         <span className="v-lineage">{t.schemaLineage} {p.lineage.join(' · ')}</span>}
@@ -513,6 +518,7 @@ function PanelCard({ t, title, ans, onClick }) {
         <span className="panel-foot">
           <span className={'band ' + band}>{band.toUpperCase()} {conf}%</span>
           {ans.provenance && ans.provenance.n != null && <span className="kv">n = {ans.provenance.n}</span>}
+          {ans._cached && <span className="tag cache">{t.cached}</span>}
           {canStage && <span className="panel-cta">{t.showOnStage} →</span>}
         </span>
       </> : <span className="muted">{t.panelFailed}</span>}
