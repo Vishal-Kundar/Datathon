@@ -1,0 +1,7 @@
+# MT — IndicTrans2 distilled, CTranslate2 int8. No torch on this path, but IndicTransToolkit's
+# package init imports transformers (and v5 moved PreTrainedTokenizerBase) — pin <5.
+ctranslate2>=4.5.0
+sentencepiece>=0.2.0
+indictranstoolkit          # Cython — requires build-essential at build time
+transformers>=4.38,<5
+numpy<2

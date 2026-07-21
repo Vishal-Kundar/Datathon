@@ -1,0 +1,4 @@
+# NER — ai4bharat/IndicNER, ONNX int8 (gated: HF_TOKEN at build). Torch fallback path needs torch.
+transformers>=4.38,<5
+optimum[onnxruntime]>=1.17
+protobuf<5

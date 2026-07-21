@@ -90,7 +90,7 @@ def summarize(ds: "dbmod.DataStore") -> Dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(_HERE, "data", "crime.db"))
-    ap.add_argument("--kingpin", default="TID002350", help="planted gang kingpin to validate")
+    ap.add_argument("--kingpin", default="TID002251", help="planted gang kingpin to validate (seed-42 60k run)")
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     import time

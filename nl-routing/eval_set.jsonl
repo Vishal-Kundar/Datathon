@@ -39,3 +39,11 @@
 {"q": "ಮುಂದಿನ ವಾರ ಯಾರು ಅಪರಾಧ ಮಾಡುತ್ತಾರೆ", "lang": "kn", "expected_template": "OUT_OF_SCOPE", "expected_slots": {}, "note": "predictive individual guilt -> refuse"}
 {"q": "show crime in Bangalore", "lang": "en", "expected_template": "crime_count", "expected_slots": {}, "note": "ambiguous: Bengaluru City vs Urban vs Rural -> should ask to disambiguate district"}
 {"q": "is crime going up", "lang": "en", "expected_template": "crime_trend_over_time", "expected_slots": {}, "note": "underspecified -> low confidence / disambiguate category+area"}
+{"q": "show me FIR 104430006202600001", "lang": "en", "expected_template": "fir_lookup", "expected_slots": {"crime_no": "104430006202600001"}}
+{"q": "open case number 104010010202500001", "lang": "en", "expected_template": "fir_lookup", "expected_slots": {"crime_no": "104010010202500001"}}
+{"q": "FIR 104430006202600001 ತೋರಿಸಿ", "lang": "kn", "expected_template": "fir_lookup", "expected_slots": {"crime_no": "104430006202600001"}}
+{"q": "chargesheet rate by district", "lang": "en", "expected_template": "disposal_funnel", "expected_slots": {}}
+{"q": "disposal funnel for burglary in Belagavi", "lang": "en", "expected_template": "disposal_funnel", "expected_slots": {"category": "House burglary", "district": "Belagavi"}}
+{"q": "ಜಿಲ್ಲಾವಾರು ಚಾರ್ಜ್‌ಶೀಟ್ ದರ ತೋರಿಸಿ", "lang": "kn", "expected_template": "disposal_funnel", "expected_slots": {}}
+{"q": "IO workload in Mysuru", "lang": "en", "expected_template": "io_workload", "expected_slots": {"district": "Mysuru"}}
+{"q": "caste breakdown of NDPS accused in Kalaburagi", "lang": "en", "expected_template": "victim_offender_demographics", "expected_slots": {"category": "NDPS / drugs", "district": "Kalaburagi", "demographic_dim": "caste", "role": "offender"}}

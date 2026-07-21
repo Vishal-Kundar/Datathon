@@ -1,0 +1,5 @@
+# Serving deps common to every role (KANNADA_IMPL=real). Role-specific deps live in
+# requirements-<role>.txt; Dockerfile.real installs only the sets its ROLES arg names.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.0

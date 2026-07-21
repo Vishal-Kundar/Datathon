@@ -76,7 +76,9 @@ def _suggested_sections(ds, category_id: Optional[str], cited: List[str]) -> Lis
 
 
 def _limitation_clock(ds, fir: Dict, as_of: Optional[str]) -> Dict:
-    """BNSS chargesheet limitation: deadline = registration + max section limitation_days."""
+    """BNSS chargesheet limitation: deadline = registration + max section limitation_days.
+    When the case ALREADY has a filed chargesheet (official ChargesheetDetails.csdate),
+    the clock reports the real filed-on-time/filed-late outcome instead of a countdown."""
     secs = ds.query(
         "SELECT sec.limitation_days FROM fir_section fs JOIN master_statute_section sec "
         "ON sec.section_id=fs.section_id WHERE fs.fir_id=?", [fir["fir_id"]])
@@ -84,6 +86,18 @@ def _limitation_clock(ds, fir: Dict, as_of: Optional[str]) -> Dict:
     limit_days = max(lims) if lims else 60
     reg = datetime.strptime(fir["registered_ts"][:10], "%Y-%m-%d").date()
     deadline = reg + timedelta(days=limit_days)
+    filed = ds.one(
+        "SELECT cs.csdate, cs.cstype FROM ChargesheetDetails cs "
+        "JOIN CaseMaster cm ON cm.CaseMasterID = cs.CaseMasterID "
+        "WHERE cm.CrimeNo = ? AND cs.cstype = 'A'", [fir["fir_id"]])
+    if filed and filed.get("csdate"):
+        filed_date = datetime.strptime(filed["csdate"][:10], "%Y-%m-%d").date()
+        late_by = (filed_date - deadline).days
+        return {"registered": reg.isoformat(), "limitation_days": limit_days,
+                "chargesheet_deadline": deadline.isoformat(),
+                "filed_on": filed_date.isoformat(),
+                "days_remaining": -late_by,
+                "status": ("FILED LATE (+%dd)" % late_by) if late_by > 0 else "FILED ON TIME"}
     today = datetime.strptime(as_of, "%Y-%m-%d").date() if as_of else date.today()
     remaining = (deadline - today).days
     status = ("OVERDUE" if remaining < 0 else "DUE SOON" if remaining <= 14 else "on track")

@@ -1,9 +1,29 @@
 {
   "functions": {
     "source": "functions",
-    "targets": ["gateway"]
+    "targets": [
+      "gateway"
+    ]
   },
   "client": {
     "source": "web/dist"
-  }
+  },
+  "appsail": [
+    {
+      "source": "docker://pratibimba-analytics:latest",
+      "name": "analytics"
+    },
+    {
+      "source": "docker://kannada-mt:latest",
+      "name": "kannada-mt"
+    },
+    {
+      "source": "docker://kannada-asr:latest",
+      "name": "kannada-asr"
+    },
+    {
+      "source": "docker://kannada-tts:latest",
+      "name": "kannada-tts"
+    }
+  ]
 }

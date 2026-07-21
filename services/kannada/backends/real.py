@@ -15,6 +15,7 @@ Serving choices (forced by AppSail's CPU-only, 2GB, 30s-request limits):
 from __future__ import annotations
 import io
 import os
+import re
 from typing import List, Dict
 
 from .base import MTBackend, ASRBackend, TTSBackend, NERBackend
@@ -43,12 +44,22 @@ class _CT2Engine:
         self.sp_src = spm.SentencePieceProcessor(model_file=os.path.join(vocab, "model.SRC"))
         self.sp_tgt = spm.SentencePieceProcessor(model_file=os.path.join(vocab, "model.TGT"))
 
+    _TAG = re.compile(r"^[a-z]{3}_[A-Za-z]{4}$")   # FLORES tags, e.g. eng_Latn / kan_Knda
+
     def run(self, ip, sents, src_lang, tgt_lang, beam_size=5):
         proc = ip.preprocess_batch(sents, src_lang=src_lang, tgt_lang=tgt_lang)   # MANDATORY
-        toks = [self.sp_src.encode(s, out_type=str) for s in proc]                # token strings, not ids
+        # preprocess embeds "src_tag tgt_tag body" as plain text. SPM shreds the tags into
+        # sub-pieces, which breaks en->indic (decoder degenerates to quote junk — found by
+        # the 2026-07-09 container proof). The tags are full atomic entries in the CT2
+        # vocabulary, so keep them whole and SPM-encode only the sentence body.
+        toks = []
+        for s in proc:
+            src_tag, tgt_tag, body = s.split(" ", 2)
+            toks.append([src_tag, tgt_tag] + self.sp_src.encode(body, out_type=str))
         res = self.tr.translate_batch(toks, max_batch_size=9216, batch_type="tokens",
                                       max_input_length=160, max_decoding_length=256, beam_size=beam_size)
-        out = [self.sp_tgt.decode(r.hypotheses[0]) for r in res]
+        out = [self.sp_tgt.decode([t for t in r.hypotheses[0] if not self._TAG.match(t)])
+               for r in res]
         return ip.postprocess_batch(out, lang=tgt_lang)                           # MANDATORY
 
 

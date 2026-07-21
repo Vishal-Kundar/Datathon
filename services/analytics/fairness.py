@@ -38,6 +38,13 @@ def assess(result: Dict) -> Dict:
         reasons.append("Individual-level output: requires human confirmation before any action "
                        "(no automatic targeting; a wrongly-merged identity is a DPDP harm).")
 
+    # 2b) officer-facing output: workload framing, never performance scoring
+    if tid == "io_workload":
+        action = "human_confirm"
+        reasons.append("Officer-level rows are WORKLOAD support for allocation only - not a "
+                       "performance ranking; no outcome rates are computed. Human confirmation "
+                       "required before any staffing action.")
+
     # 3) base-rate normalization for spatial output
     base_rate = None
     if tid in SPATIAL:
@@ -73,6 +80,11 @@ def apply(answer: Dict, assessment: Dict) -> Dict:
         answer["confidence"] = 0.0
         answer["confidence_band"] = "suppressed"
         answer["suppressed"] = True
+        # strip the computed data too: a suppressed answer that still ships its payload
+        # (and sample rows) is a data leak, not a refusal — the guard acts at the boundary
+        answer["payload"] = {}
+        if isinstance(answer.get("provenance"), dict):
+            answer["provenance"] = dict(answer["provenance"], sample_rows=[])
     elif assessment["action"] == "human_confirm":
         answer["requires_human_confirmation"] = True
     return answer

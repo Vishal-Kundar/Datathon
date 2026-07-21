@@ -81,7 +81,8 @@ def _resolve(ctx, slots) -> Dict:
            "period": slots.get("period"), "person": slots.get("person"),
            "time_of_day": slots.get("time_of_day"), "section": slots.get("section"),
            "demographic_dim": slots.get("demographic_dim"), "role": slots.get("role"),
-           "socio_indicator": slots.get("socio_indicator"), "unresolved": []}
+           "socio_indicator": slots.get("socio_indicator"),
+           "crime_no": slots.get("crime_no"), "unresolved": []}
     if slots.get("district"):
         out["district_id"] = ctx.district_id(slots["district"])
         if not out["district_id"]:
@@ -152,7 +153,12 @@ def _h_demographics(ctx, s):
     role = s["role"] or "victim"
     dim = s["demographic_dim"] or "gender"
     col = {"gender": "p.gender", "age_band": "CAST(p.age_stated/10 AS INT)*10",
-           "occupation": "p.occupation"}.get(dim, "p.gender")
+           "occupation": "p.occupation",
+           # sensitive dims exist as REAL columns (official ComplainantDetails FKs) -
+           # the Fairness Guard suppresses these upstream; the mapping existing is what
+           # makes the on-stage refusal genuine, not a fallback
+           "caste": "p.caste", "religion": "p.religion",
+           "social_category": "p.caste"}.get(dim, "p.gender")
     cond, params = ["p.role=?"], [role]
     if s["category_id"]:
         cond.append("f.category_id=?"); params.append(s["category_id"])
@@ -248,6 +254,101 @@ def _h_bns(ctx, s):
             "method": "statute lookup (RAG path in prod)", "n": len(rows)}
 
 
+def _h_fir_lookup(ctx, s):
+    """Resolve one case by its official 18-digit CrimeNo; the number itself is parsed
+    (category/district/station/year/serial) and each component is verified against the row."""
+    cn = "".join(ch for ch in str(s.get("crime_no") or "") if ch.isdigit())
+    if len(cn) != 18:
+        return {"payload": {"error": "A Crime Number is 18 digits: 1 category + 4 district + "
+                                     "4 station + 4 year + 5 serial.", "given": s.get("crime_no")},
+                "columns": [], "query": "CrimeNo format validation", "method": "CrimeNo parse",
+                "n": 0}
+    parsed = {"case_category_code": int(cn[0]), "district_id": int(cn[1:5]),
+              "unit_id": int(cn[5:9]), "year": int(cn[9:13]), "serial": int(cn[13:18])}
+    sql = ("SELECT cm.CrimeNo, cm.CaseNo, cm.CrimeRegisteredDate, cm.IncidentFromDate, "
+           "cm.latitude, cm.longitude, cm.BriefFacts, cc.LookupValue AS case_category, "
+           "st.CaseStatusName AS status, sh.CrimeHeadName AS crime_sub_head, "
+           "u.UnitName AS police_station, d.DistrictName AS district, "
+           "(SELECT COUNT(*) FROM Accused a WHERE a.CaseMasterID = cm.CaseMasterID) AS accused_count, "
+           "(SELECT COUNT(*) FROM Victim v WHERE v.CaseMasterID = cm.CaseMasterID) AS victim_count, "
+           "(SELECT GROUP_CONCAT(asa.ActID || ' ' || asa.SectionID, ', ') "
+           "   FROM ActSectionAssociation asa WHERE asa.CaseMasterID = cm.CaseMasterID) AS sections, "
+           "(SELECT cs.cstype FROM ChargesheetDetails cs WHERE cs.CaseMasterID = cm.CaseMasterID) AS cstype "
+           "FROM CaseMaster cm "
+           "JOIN Unit u ON u.UnitID = cm.PoliceStationID "
+           "JOIN District d ON d.DistrictID = u.DistrictID "
+           "JOIN CaseCategory cc ON cc.CaseCategoryID = cm.CaseCategoryID "
+           "JOIN CaseStatusMaster st ON st.CaseStatusID = cm.CaseStatusID "
+           "JOIN CrimeSubHead sh ON sh.CrimeSubHeadID = cm.CrimeMinorHeadID "
+           "WHERE cm.CrimeNo = ?")
+    rows = ctx.ds.query(sql, [cn])
+    return {"payload": {"parsed": parsed, "case": rows[0] if rows else None,
+                        "found": bool(rows)},
+            "columns": ["CrimeNo", "status", "police_station", "district"],
+            "query": sql, "params": [cn],
+            "method": "official CaseMaster lookup (CrimeNo parsed + verified)",
+            "n": len(rows), "touches_individuals": True}
+
+
+def _h_disposal_funnel(ctx, s):
+    """Disposal outcomes over the official ChargesheetDetails: cstype A (chargesheet) /
+    B (false case) / C (undetected) + pending, with chargesheet rate and days-to-file."""
+    cond, params = ["1=1"], []
+    if s["district_id"]:
+        cond.append("u.DistrictID = ?"); params.append(s["district_id"])
+    if s["category_id"]:
+        cond.append("cm.CrimeMinorHeadID = ?"); params.append(s["category_id"])
+    start, end = hs.resolve_period(ctx.ds, s["period"])
+    if start:
+        cond.append("cm.CrimeRegisteredDate >= ? AND cm.CrimeRegisteredDate <= ?")
+        params += [start, end]
+    where = " AND ".join(cond)
+    sql = (f"SELECT COALESCE(cs.cstype, 'pending') AS outcome, COUNT(*) AS n, "
+           f"ROUND(AVG(CASE WHEN cs.cstype = 'A' THEN "
+           f"  julianday(substr(cs.csdate, 1, 10)) - julianday(cm.CrimeRegisteredDate) END), 1) "
+           f"  AS avg_days_to_chargesheet "
+           f"FROM CaseMaster cm JOIN Unit u ON u.UnitID = cm.PoliceStationID "
+           f"LEFT JOIN ChargesheetDetails cs ON cs.CaseMasterID = cm.CaseMasterID "
+           f"WHERE {where} GROUP BY outcome ORDER BY n DESC")
+    rows = ctx.ds.query(sql, params)
+    total = sum(r["n"] for r in rows) or 1
+    labels = {"A": "chargesheeted (A)", "B": "false case (B)", "C": "undetected (C)",
+              "pending": "pending (no final report)"}
+    funnel = [{"outcome": labels.get(r["outcome"], r["outcome"]), "cstype": r["outcome"],
+               "n": r["n"], "share_pct": round(100.0 * r["n"] / total, 1),
+               "avg_days_to_chargesheet": r["avg_days_to_chargesheet"]} for r in rows]
+    cs_rate = round(100.0 * sum(r["n"] for r in rows if r["outcome"] == "A") / total, 1)
+    return {"payload": {"funnel": funnel, "total_cases": total, "chargesheet_rate_pct": cs_rate},
+            "columns": ["outcome", "n", "share_pct"], "query": sql, "params": params,
+            "method": "official ChargesheetDetails A/B/C funnel", "n": total}
+
+
+def _h_io_workload(ctx, s):
+    """Caseload per investigating officer - WORKLOAD SUPPORT (aggregate counts only;
+    deliberately no outcome/'performance' rates; rows gated by the Fairness Guard)."""
+    cond, params = ["e.DesignationID = 5"], []
+    if s["district_id"]:
+        cond.append("e.DistrictID = ?"); params.append(s["district_id"])
+    if s["station_id"]:
+        cond.append("e.UnitID = ?"); params.append(s["station_id"])
+    where = " AND ".join(cond)
+    sql = (f"SELECT e.EmployeeID, e.FirstName AS io_name, e.KGID, u.UnitName AS station, "
+           f"d.DistrictName AS district, "
+           f"(SELECT COUNT(*) FROM ArrestSurrender ar WHERE ar.IOID = e.EmployeeID) AS arrests_handled, "
+           f"(SELECT COUNT(*) FROM ChargesheetDetails cs WHERE cs.PolicePersonID = e.EmployeeID) AS chargesheets_filed, "
+           f"(SELECT COUNT(*) FROM CaseMaster cm WHERE cm.PoliceStationID = e.UnitID AND cm.CaseStatusID = 1) AS open_cases_at_station "
+           f"FROM Employee e JOIN Unit u ON u.UnitID = e.UnitID "
+           f"JOIN District d ON d.DistrictID = e.DistrictID "
+           f"WHERE {where} ORDER BY (arrests_handled + chargesheets_filed) DESC LIMIT 15")
+    rows = ctx.ds.query(sql, params)
+    return {"payload": {"officers": rows,
+                        "framing": "Workload support for allocation decisions - NOT officer "
+                                   "performance measurement; no outcome rates are computed."},
+            "columns": ["io_name", "station", "arrests_handled", "chargesheets_filed"],
+            "query": sql, "params": params, "method": "official Employee/IOID workload aggregate",
+            "n": len(rows), "touches_individuals": True}
+
+
 HANDLERS = {
     "crime_count": _h_crime_count, "hotspot_by_area_time": _h_hotspots,
     "crime_trend_over_time": _h_trend, "emerging_trend_alert": _h_emerging,
@@ -255,6 +356,8 @@ HANDLERS = {
     "station_resource_load": _h_resource, "socio_economic_correlation": _h_socio,
     "co_offender_network": _h_network, "mo_across_jurisdictions": _h_mo,
     "repeat_offender_profile": _h_repeat_offender, "bns_section_lookup": _h_bns,
+    "fir_lookup": _h_fir_lookup, "disposal_funnel": _h_disposal_funnel,
+    "io_workload": _h_io_workload,
 }
 
 

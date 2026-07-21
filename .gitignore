@@ -29,6 +29,7 @@ catalyst-config.json
 # ...but DO commit the gateway's config (deployment metadata only — no secrets; secrets live in the Console)
 !functions/gateway/catalyst-config.json
 .catalyst/
+.catalystrc
 
 # --- Models & large artifacts (never commit weights) ---
 *.bin
@@ -50,6 +51,10 @@ deploy/datastore_csv/
 *.db
 data/*.csv
 !data/sample/*.csv
+
+# --- Local backups written by tooling (never deploy, never commit) ---
+# web/scripts/freeze_execute_cache.mjs snapshots the demo cache here before rewriting it.
+*.bak
 
 # --- OS / editor ---
 .DS_Store

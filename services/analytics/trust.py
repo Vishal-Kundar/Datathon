@@ -16,12 +16,49 @@ import os
 from typing import Dict, List
 
 _HERE = os.path.dirname(__file__)
-_CATALOG = os.path.join(_HERE, "..", "..", "nl-routing", "templates.json")
+# repo layout vs Docker-image layout (nl-routing is copied under the app dir)
+_CATALOG = next(p for p in (os.path.join(_HERE, "..", "..", "nl-routing", "templates.json"),
+                            os.path.join(_HERE, "nl-routing", "templates.json"))
+                if os.path.exists(p))
 
 with open(_CATALOG, encoding="utf-8") as _f:
     _TEMPLATES = {t["id"]: t for t in json.load(_f)["templates"]}
 
 SMALL_N = {"default": 20, "list": 5}
+
+# Schema lineage shown in the Trust panel: which OFFICIAL tables each answer was derived
+# from (strategy (b), plan Q1). Logical-table strings come from the adapter itself.
+try:
+    from schema_adapter import LINEAGE as _ADAPTER_LINEAGE
+except ImportError:                                   # nl-routing-only contexts
+    _ADAPTER_LINEAGE = {}
+_TEMPLATE_TABLES = {
+    "crime_count": ["fir"], "hotspot_by_area_time": ["fir"],
+    "crime_trend_over_time": ["fir"], "emerging_trend_alert": ["fir"],
+    "mo_across_jurisdictions": ["fir"],
+    "top_sections_by_station": ["fir", "fir_section", "master_statute_section"],
+    "victim_offender_demographics": ["person_raw", "fir"],
+    "repeat_offender_profile": ["person_raw", "fir"],
+    "station_resource_load": ["master_police_station", "fir"],
+    "socio_economic_correlation": ["fir", "master_district", "master_socioeconomic"],
+    "bns_section_lookup": ["master_statute_section"],
+    "co_offender_network": [],
+    "fir_lookup": [], "disposal_funnel": [], "io_workload": [],
+}
+_DIRECT_OFFICIAL = {
+    "co_offender_network": "link_edge <- Accused co-occurrence + ArrestSurrender + shared "
+                           "phone (accused_extension)",
+    "fir_lookup": "reads official CaseMaster/Unit/District/CrimeSubHead/CaseStatusMaster directly",
+    "disposal_funnel": "reads official ChargesheetDetails (cstype A/B/C) + CaseMaster directly",
+    "io_workload": "reads official Employee/ArrestSurrender.IOID/ChargesheetDetails directly",
+}
+
+
+def _lineage(tid):
+    lines = [_ADAPTER_LINEAGE[t] for t in _TEMPLATE_TABLES.get(tid, []) if t in _ADAPTER_LINEAGE]
+    if tid in _DIRECT_OFFICIAL:
+        lines.append(_DIRECT_OFFICIAL[tid])
+    return lines
 
 
 def _band(c: float) -> str:
@@ -29,7 +66,7 @@ def _band(c: float) -> str:
 
 
 # exact lookups/counts are correct regardless of size — don't penalize them as "small sample"
-_NO_SMALL_N = {"bns_section_lookup", "crime_count"}
+_NO_SMALL_N = {"bns_section_lookup", "crime_count", "fir_lookup", "disposal_funnel"}
 
 
 def confidence(ds, result: Dict) -> Dict:
@@ -66,6 +103,11 @@ def caveats(result: Dict) -> List[str]:
         out.append("Repeat-offender list is name-based (pre entity-resolution) and may conflate distinct people.")
     if tid == "socio_economic_correlation":
         out.append("Correlation is NOT causation.")
+    if tid == "io_workload":
+        out.append("Workload support only - NOT a performance ranking; no outcome rates are computed.")
+    if tid == "disposal_funnel":
+        out.append("Disposal mix reflects recording practice as well as investigation outcomes; "
+                   "compare stations with care.")
     if result.get("n", 0) and result.get("n") < 8:
         out.append("Small sample — interpret with caution.")
     return out
@@ -79,7 +121,7 @@ def _narrative(result: Dict) -> str:
         rs = result.get("resolved_slots", {})
         bits = []
         if rs.get("category_id"):
-            bits.append(rs["category_id"])
+            bits.append(str(rs["category_id"]))
         loc = rs.get("district_id") or "the state"
         return f"{p.get('count', 0):,} matching FIR(s) for {' '.join(bits) or 'all categories'} in {loc}."
     if tid == "hotspot_by_area_time":
@@ -126,6 +168,31 @@ def _narrative(result: Dict) -> str:
             eq = r.get("bns_equivalent") if r["statute"] == "IPC" else r.get("ipc_equivalent")
             return f"{r['statute']} {r['code']} — {r['title']}. Equivalent: {eq}. Cognizable: {r['cognizable']}."
         return "No matching section."
+    if tid == "fir_lookup":
+        if p.get("found"):
+            c = p["case"]
+            pr = p.get("parsed", {})
+            return (f"{c['CrimeNo']}: {c['crime_sub_head']} at {c['police_station']}, "
+                    f"{c['district']} - {c['status']}. Number parses as category "
+                    f"{pr.get('case_category_code')}, district {pr.get('district_id')}, "
+                    f"station {pr.get('unit_id')}, year {pr.get('year')}, "
+                    f"serial {pr.get('serial')}.")
+        if p.get("error"):
+            return p["error"]
+        return "No case found for that Crime Number."
+    if tid == "disposal_funnel":
+        f = p.get("funnel", [])
+        return (f"{p.get('total_cases', 0):,} cases: chargesheet rate "
+                f"{p.get('chargesheet_rate_pct')}%. " +
+                "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f) + ".")
+    if tid == "io_workload":
+        offs = p.get("officers", [])
+        if not offs:
+            return "No investigating officers matched."
+        top = offs[0]
+        return (f"{len(offs)} investigating officers; heaviest load: {top['io_name']} "
+                f"({top['station']}) with {top['arrests_handled']} arrests handled and "
+                f"{top['chargesheets_filed']} chargesheets filed.")
     if tid == "mo_across_jurisdictions":
         mo = p.get("mo_clusters", [])
         return f"{len(mo)} MO pattern(s) across jurisdictions." if mo else "No MO patterns."
@@ -140,7 +207,8 @@ def _narrative(result: Dict) -> str:
 def _sample_rows(result: Dict, k: int = 5):
     p = result.get("payload", {})
     for key in ("sections", "series", "buckets", "stations", "matches", "alerts",
-                "grid_cells", "mo_clusters", "repeat_offenders", "history", "key_players"):
+                "grid_cells", "mo_clusters", "repeat_offenders", "history", "key_players",
+                "funnel", "officers"):
         if isinstance(p.get(key), list):
             return p[key][:k]
     if "nodes" in p:
@@ -162,6 +230,7 @@ def wrap(ds, result: Dict, question: str = "", lang: str = "en", audit_ref: str 
         "caveats": caveats(result),
         "provenance": {"method": result.get("method"), "query": result.get("query"),
                        "params": result.get("params"), "n": result.get("n"),
+                       "lineage": _lineage(result.get("template_id")),
                        "resolved_slots": result.get("resolved_slots", {}),
                        "sample_rows": _sample_rows(result)},
         "payload": result.get("payload"),

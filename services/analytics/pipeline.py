@@ -14,7 +14,13 @@ import os
 import sys
 
 _HERE = os.path.dirname(__file__)
-sys.path.insert(0, os.path.join(_HERE, "..", "..", "nl-routing"))
+# nl-routing lives at ../../nl-routing in the repo but ./nl-routing inside the
+# Docker image (both Dockerfiles COPY it under /app) — resolve whichever exists
+for _cand in (os.path.join(_HERE, "..", "..", "nl-routing"),
+              os.path.join(_HERE, "nl-routing")):
+    if os.path.isdir(_cand):
+        sys.path.insert(0, _cand)
+        break
 
 from router_prompt import build_messages, load_registry   # noqa: E402
 from llm_client import get_client                          # noqa: E402
@@ -95,7 +101,7 @@ def _demo():
     print("\n--- Fairness Guard suppression demo ---")
     res = qe.execute(pipe.ctx, "victim_offender_demographics",
                      {"category": "NDPS / drugs", "district": "Kalaburagi",
-                      "role": "offender", "demographic_dim": "social_category"})
+                      "role": "offender", "demographic_dim": "caste"})
     wrapped = fairness.apply(trust.wrap(ds, res), fairness.assess(res))
     print(f"Q: demographics of NDPS accused by caste in Kalaburagi")
     print(f"   {'SUPPRESSED' if wrapped.get('suppressed') else 'allowed'}: {wrapped['answer']}")

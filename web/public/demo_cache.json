@@ -4,17 +4,229 @@
   "status": "ok",
   "router": "demo-cache"
  },
+ "feed": [
+  {
+   "fir_id": "104010013202600001",
+   "registered_ts": "2026-01-15 00:00:00",
+   "category": "Assault / hurt",
+   "district": "Bengaluru Urban",
+   "station": "Banashankari"
+  },
+  {
+   "fir_id": "104010020202600008",
+   "registered_ts": "2026-01-15 00:00:00",
+   "category": "Crime against women",
+   "district": "Bengaluru Urban",
+   "station": "Vijayanagar"
+  },
+  {
+   "fir_id": "104140100202600002",
+   "registered_ts": "2026-01-14 00:00:00",
+   "category": "Chain snatching",
+   "district": "Vijayapura",
+   "station": "Vijayapura Extension"
+  },
+  {
+   "fir_id": "104150104202600001",
+   "registered_ts": "2026-01-14 00:00:00",
+   "category": "Cheating / online fraud",
+   "district": "Kalaburagi",
+   "station": "Brahmpur"
+  },
+  {
+   "fir_id": "104100075202600003",
+   "registered_ts": "2026-01-14 00:00:00",
+   "category": "Crime against women",
+   "district": "Mandya",
+   "station": "Mandya Rural"
+  },
+  {
+   "fir_id": "104060047202600001",
+   "registered_ts": "2026-01-14 00:00:00",
+   "category": "Dowry harassment",
+   "district": "Davanagere",
+   "station": "Davanagere Rural"
+  },
+  {
+   "fir_id": "104130095202600001",
+   "registered_ts": "2026-01-13 00:00:00",
+   "category": "Assault / hurt",
+   "district": "Dharwad",
+   "station": "Vidyanagar"
+  },
+  {
+   "fir_id": "104110080202600003",
+   "registered_ts": "2026-01-13 00:00:00",
+   "category": "Vehicle theft",
+   "district": "Hassan",
+   "station": "Hassan Rural"
+  },
+  {
+   "fir_id": "104030033202600001",
+   "registered_ts": "2026-01-13 00:00:00",
+   "category": "Cheating / online fraud",
+   "district": "Ramanagara",
+   "station": "Ramanagara Extension"
+  },
+  {
+   "fir_id": "104050043202600001",
+   "registered_ts": "2026-01-12 00:00:00",
+   "category": "Murder",
+   "district": "Shivamogga",
+   "station": "Shivamogga Extension"
+  },
+  {
+   "fir_id": "104010012202600003",
+   "registered_ts": "2026-01-12 00:00:00",
+   "category": "Chain snatching",
+   "district": "Bengaluru Urban",
+   "station": "Electronic City"
+  },
+  {
+   "fir_id": "104160112202600001",
+   "registered_ts": "2026-01-12 00:00:00",
+   "category": "Dowry harassment",
+   "district": "Ballari",
+   "station": "Ballari Extension"
+  },
+  {
+   "fir_id": "104110080202600001",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "Chain snatching",
+   "district": "Hassan",
+   "station": "Hassan Rural"
+  },
+  {
+   "fir_id": "104090070202600002",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "Chain snatching",
+   "district": "Udupi",
+   "station": "Manipal"
+  },
+  {
+   "fir_id": "104080061202600001",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "House burglary",
+   "district": "Dakshina Kannada",
+   "station": "Mangaluru South"
+  },
+  {
+   "fir_id": "104070057202600001",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "Theft",
+   "district": "Mysuru",
+   "station": "Mysuru Rural"
+  },
+  {
+   "fir_id": "104010020202600006",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "Cheating / online fraud",
+   "district": "Bengaluru Urban",
+   "station": "Vijayanagar"
+  },
+  {
+   "fir_id": "104120085202600006",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "Dowry harassment",
+   "district": "Belagavi",
+   "station": "Belagavi Rural"
+  },
+  {
+   "fir_id": "104110081202600001",
+   "registered_ts": "2026-01-11 00:00:00",
+   "category": "NDPS / drugs",
+   "district": "Hassan",
+   "station": "Hassan Extension"
+  },
+  {
+   "fir_id": "104070055202600001",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Vehicle theft",
+   "district": "Mysuru",
+   "station": "Vijayanagar (Mysuru)"
+  },
+  {
+   "fir_id": "104020026202600001",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Vehicle theft",
+   "district": "Bengaluru Rural",
+   "station": "Hoskote"
+  },
+  {
+   "fir_id": "104070051202600002",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Cheating / online fraud",
+   "district": "Mysuru",
+   "station": "Devaraja"
+  },
+  {
+   "fir_id": "104120084202600002",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Cybercrime",
+   "district": "Belagavi",
+   "station": "Belagavi City"
+  },
+  {
+   "fir_id": "104080065202600001",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Crime against women",
+   "district": "Dakshina Kannada",
+   "station": "Bantwal Town"
+  },
+  {
+   "fir_id": "104010017202600003",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Crime against women",
+   "district": "Bengaluru Urban",
+   "station": "KR Puram"
+  },
+  {
+   "fir_id": "104100076202600002",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "Crime against women",
+   "district": "Mandya",
+   "station": "Mandya Extension"
+  },
+  {
+   "fir_id": "104010017202600002",
+   "registered_ts": "2026-01-10 00:00:00",
+   "category": "NDPS / drugs",
+   "district": "Bengaluru Urban",
+   "station": "KR Puram"
+  },
+  {
+   "fir_id": "304110079202600001",
+   "registered_ts": "2026-01-09 00:00:00",
+   "category": "Assault / hurt",
+   "district": "Hassan",
+   "station": "Hassan Town"
+  },
+  {
+   "fir_id": "104070051202600001",
+   "registered_ts": "2026-01-09 00:00:00",
+   "category": "Chain snatching",
+   "district": "Mysuru",
+   "station": "Devaraja"
+  },
+  {
+   "fir_id": "104010021202600002",
+   "registered_ts": "2026-01-09 00:00:00",
+   "category": "Theft",
+   "district": "Bengaluru Urban",
+   "station": "Peenya"
+  }
+ ],
  "ask": {
   "show chain snatching hotspots in Mysuru last quarter": {
    "supported": true,
    "template_id": "hotspot_by_area_time",
    "question": "show chain snatching hotspots in Mysuru last quarter",
    "lang": "en",
-   "answer": "15 hotspot cells; densest cell has 2 incidents.",
+   "answer": "15 hotspot cells; densest cell has 3 incidents.",
    "confidence": 0.85,
    "confidence_band": "high",
    "confidence_reasons": [
-    "modest sample (n=21)",
+    "modest sample (n=19)",
     "computed in app layer (no native GIS/graph in Data Store)"
    ],
    "caveats": [
@@ -24,60 +236,53 @@
     "method": "app-layer geospatial",
     "query": "grid-bin + DBSCAN(haversine) over fir.lat/lng (app-layer; Data Store has no GIS)",
     "params": null,
-    "n": 21,
+    "n": 19,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
     "resolved_slots": {
-     "district_id": "MYS",
-     "category_id": "CAT-CHAIN",
+     "district_id": 407,
+     "category_id": 4,
      "period": "last_quarter"
     },
     "sample_rows": [
      {
-      "lat": 12.28,
+      "lat": 12.36,
+      "lng": 76.66,
+      "count": 3
+     },
+     {
+      "lat": 12.26,
       "lng": 76.68,
-      "count": 2
-     },
-     {
-      "lat": 12.33,
-      "lng": 76.63,
-      "count": 2
-     },
-     {
-      "lat": 12.27,
-      "lng": 76.64,
-      "count": 2
-     },
-     {
-      "lat": 12.25,
-      "lng": 76.65,
       "count": 2
      },
      {
       "lat": 12.34,
       "lng": 76.7,
       "count": 2
+     },
+     {
+      "lat": 12.32,
+      "lng": 76.64,
+      "count": 1
+     },
+     {
+      "lat": 12.3,
+      "lng": 76.64,
+      "count": 1
      }
     ]
    },
    "payload": {
     "grid_cells": [
      {
-      "lat": 12.28,
+      "lat": 12.36,
+      "lng": 76.66,
+      "count": 3
+     },
+     {
+      "lat": 12.26,
       "lng": 76.68,
-      "count": 2
-     },
-     {
-      "lat": 12.33,
-      "lng": 76.63,
-      "count": 2
-     },
-     {
-      "lat": 12.27,
-      "lng": 76.64,
-      "count": 2
-     },
-     {
-      "lat": 12.25,
-      "lng": 76.65,
       "count": 2
      },
      {
@@ -86,59 +291,69 @@
       "count": 2
      },
      {
-      "lat": 12.27,
-      "lng": 76.65,
-      "count": 2
-     },
-     {
-      "lat": 12.27,
-      "lng": 76.66,
-      "count": 1
-     },
-     {
-      "lat": 12.27,
-      "lng": 76.55,
-      "count": 1
-     },
-     {
       "lat": 12.32,
-      "lng": 76.65,
+      "lng": 76.64,
       "count": 1
      },
      {
-      "lat": 12.34,
-      "lng": 76.65,
+      "lat": 12.3,
+      "lng": 76.64,
       "count": 1
      },
      {
-      "lat": 12.32,
+      "lat": 12.33,
+      "lng": 76.68,
+      "count": 1
+     },
+     {
+      "lat": 12.25,
+      "lng": 76.72,
+      "count": 1
+     },
+     {
+      "lat": 12.36,
       "lng": 76.67,
       "count": 1
      },
      {
-      "lat": 12.27,
-      "lng": 76.6,
+      "lat": 12.26,
+      "lng": 76.61,
+      "count": 1
+     },
+     {
+      "lat": 12.37,
+      "lng": 76.69,
+      "count": 1
+     },
+     {
+      "lat": 12.39,
+      "lng": 76.67,
       "count": 1
      },
      {
       "lat": 12.28,
-      "lng": 76.59,
+      "lng": 76.62,
       "count": 1
      },
      {
-      "lat": 12.34,
-      "lng": 76.67,
+      "lat": 12.36,
+      "lng": 76.7,
       "count": 1
      },
      {
       "lat": 12.29,
-      "lng": 76.6,
+      "lng": 76.65,
+      "count": 1
+     },
+     {
+      "lat": 12.36,
+      "lng": 76.68,
       "count": 1
      }
     ],
     "clusters": []
    },
-   "audit_ref": "seq:1:37a6e12a4fe1",
+   "audit_ref": "seq:61:42c26a86a064",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -153,8 +368,8 @@
    "template_id": "crime_trend_over_time",
    "question": "trend of cybercrime in Bengaluru over the last year",
    "lang": "en",
-   "answer": "36 months; latest 2025-12 = 41, first 2023-01 = 37.",
-   "confidence": 1.0,
+   "answer": "36 months; latest 2025-12 = 32, first 2023-01 = 36.",
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -164,20 +379,23 @@
     "method": "ZCQL time-series",
     "query": "SELECT substr(event_ts,1,7), COUNT(*) ... GROUP BY month",
     "params": null,
-    "n": 1283,
+    "n": 1298,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
     "resolved_slots": {
-     "district_id": "BLR-U",
-     "category_id": "CAT-CYBER",
+     "district_id": 401,
+     "category_id": 10,
      "period": "last_year"
     },
     "sample_rows": [
      {
       "month": "2023-01",
-      "count": 37
+      "count": 36
      },
      {
       "month": "2023-02",
-      "count": 33
+      "count": 35
      },
      {
       "month": "2023-03",
@@ -185,11 +403,11 @@
      },
      {
       "month": "2023-04",
-      "count": 35
+      "count": 31
      },
      {
       "month": "2023-05",
-      "count": 37
+      "count": 34
      }
     ]
    },
@@ -197,11 +415,11 @@
     "series": [
      {
       "month": "2023-01",
-      "count": 37
+      "count": 36
      },
      {
       "month": "2023-02",
-      "count": 33
+      "count": 35
      },
      {
       "month": "2023-03",
@@ -209,79 +427,79 @@
      },
      {
       "month": "2023-04",
-      "count": 35
+      "count": 31
      },
      {
       "month": "2023-05",
-      "count": 37
+      "count": 34
      },
      {
       "month": "2023-06",
-      "count": 38
+      "count": 28
      },
      {
       "month": "2023-07",
-      "count": 32
-     },
-     {
-      "month": "2023-08",
-      "count": 35
-     },
-     {
-      "month": "2023-09",
       "count": 37
      },
      {
-      "month": "2023-10",
-      "count": 41
-     },
-     {
-      "month": "2023-11",
-      "count": 30
-     },
-     {
-      "month": "2023-12",
-      "count": 32
-     },
-     {
-      "month": "2024-01",
+      "month": "2023-08",
       "count": 40
      },
      {
-      "month": "2024-02",
-      "count": 35
-     },
-     {
-      "month": "2024-03",
-      "count": 31
-     },
-     {
-      "month": "2024-04",
+      "month": "2023-09",
       "count": 41
      },
      {
-      "month": "2024-05",
-      "count": 35
+      "month": "2023-10",
+      "count": 50
      },
      {
-      "month": "2024-06",
-      "count": 31
-     },
-     {
-      "month": "2024-07",
-      "count": 35
-     },
-     {
-      "month": "2024-08",
+      "month": "2023-11",
       "count": 32
      },
      {
+      "month": "2023-12",
+      "count": 37
+     },
+     {
+      "month": "2024-01",
+      "count": 45
+     },
+     {
+      "month": "2024-02",
+      "count": 31
+     },
+     {
+      "month": "2024-03",
+      "count": 36
+     },
+     {
+      "month": "2024-04",
+      "count": 34
+     },
+     {
+      "month": "2024-05",
+      "count": 34
+     },
+     {
+      "month": "2024-06",
+      "count": 38
+     },
+     {
+      "month": "2024-07",
+      "count": 36
+     },
+     {
+      "month": "2024-08",
+      "count": 44
+     },
+     {
       "month": "2024-09",
-      "count": 35
+      "count": 43
      },
      {
       "month": "2024-10",
-      "count": 33
+      "count": 27
      },
      {
       "month": "2024-11",
@@ -289,43 +507,43 @@
      },
      {
       "month": "2024-12",
-      "count": 26
+      "count": 29
      },
      {
       "month": "2025-01",
-      "count": 51
-     },
-     {
-      "month": "2025-02",
-      "count": 27
-     },
-     {
-      "month": "2025-03",
-      "count": 30
-     },
-     {
-      "month": "2025-04",
-      "count": 39
-     },
-     {
-      "month": "2025-05",
-      "count": 50
-     },
-     {
-      "month": "2025-06",
       "count": 44
      },
      {
-      "month": "2025-07",
-      "count": 33
+      "month": "2025-02",
+      "count": 35
      },
      {
-      "month": "2025-08",
+      "month": "2025-03",
+      "count": 34
+     },
+     {
+      "month": "2025-04",
+      "count": 19
+     },
+     {
+      "month": "2025-05",
+      "count": 35
+     },
+     {
+      "month": "2025-06",
+      "count": 32
+     },
+     {
+      "month": "2025-07",
       "count": 37
      },
      {
+      "month": "2025-08",
+      "count": 31
+     },
+     {
       "month": "2025-09",
-      "count": 32
+      "count": 52
      },
      {
       "month": "2025-10",
@@ -333,15 +551,15 @@
      },
      {
       "month": "2025-11",
-      "count": 27
+      "count": 38
      },
      {
       "month": "2025-12",
-      "count": 41
+      "count": 32
      }
     ]
    },
-   "audit_ref": "seq:2:d922cb579ecb",
+   "audit_ref": "seq:62:8a80383a6843",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -349,100 +567,644 @@
    },
    "router_confidence": 0.9
   },
-  "show the network around TID002350": {
+  "show the network around TID002251": {
    "supported": true,
    "template_id": "co_offender_network",
-   "question": "show the network around TID002350",
+   "question": "show the network around TID002251",
    "lang": "en",
-   "answer": "Top 10 key players by centrality.",
+   "answer": "Network around TID002251: 24 people, 53 links.",
    "confidence": 0.85,
    "confidence_band": "high",
    "confidence_reasons": [
-    "modest sample (n=10)"
+    "modest sample (n=24)",
+    "computed in app layer (no native GIS/graph in Data Store)"
    ],
    "caveats": [
     "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
     "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
    ],
    "provenance": {
-    "method": "graph centrality",
-    "query": "eigenvector centrality over the link graph",
+    "method": "app-layer graph (networkx)",
+    "query": "ego-network(radius=1) around TID002251 over link_edge",
     "params": null,
-    "n": 10,
-    "resolved_slots": {},
+    "n": 24,
+    "lineage": [
+     "link_edge <- Accused co-occurrence + ArrestSurrender + shared phone (accused_extension)"
+    ],
+    "resolved_slots": {
+     "person": "TID002251"
+    },
     "sample_rows": [
      {
-      "id": "TID002350",
-      "eigenvector": 0.5524
+      "id": "TID001939",
+      "is_center": false,
+      "degree": 2
      },
      {
-      "id": "TID003044",
-      "eigenvector": 0.3896
+      "id": "TID000898",
+      "is_center": false,
+      "degree": 6
      },
      {
-      "id": "TID005821",
-      "eigenvector": 0.3501
+      "id": "TID014033",
+      "is_center": false,
+      "degree": 1
      },
      {
-      "id": "TID003530",
-      "eigenvector": 0.3297
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
      },
      {
-      "id": "TID010037",
-      "eigenvector": 0.2801
+      "id": "TID004264",
+      "is_center": false,
+      "degree": 8
      }
     ]
    },
    "payload": {
-    "key_players": [
+    "center": "TID002251",
+    "radius": 1,
+    "found": true,
+    "nodes": [
      {
-      "id": "TID002350",
-      "eigenvector": 0.5524
+      "id": "TID001939",
+      "is_center": false,
+      "degree": 2
      },
      {
-      "id": "TID003044",
-      "eigenvector": 0.3896
+      "id": "TID000898",
+      "is_center": false,
+      "degree": 6
      },
      {
-      "id": "TID005821",
-      "eigenvector": 0.3501
+      "id": "TID014033",
+      "is_center": false,
+      "degree": 1
      },
      {
-      "id": "TID003530",
-      "eigenvector": 0.3297
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
      },
      {
-      "id": "TID010037",
-      "eigenvector": 0.2801
+      "id": "TID004264",
+      "is_center": false,
+      "degree": 8
      },
      {
-      "id": "TID006398",
-      "eigenvector": 0.2762
+      "id": "TID012092",
+      "is_center": false,
+      "degree": 1
      },
      {
-      "id": "TID006491",
-      "eigenvector": 0.2623
+      "id": "TID006622",
+      "is_center": false,
+      "degree": 8
      },
      {
-      "id": "TID010895",
-      "eigenvector": 0.148
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
      },
      {
-      "id": "TID011967",
-      "eigenvector": 0.1459
+      "id": "TID002251",
+      "is_center": true,
+      "degree": 23
      },
      {
-      "id": "TID009419",
-      "eigenvector": 0.0763
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID004628",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID002899",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID007107",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID000429",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID002391",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID014645",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID010567",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID004641",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID017953",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID002582",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID016151",
+      "is_center": false,
+      "degree": 4
+     },
+     {
+      "id": "TID013465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID013481",
+      "is_center": false,
+      "degree": 2
      }
-    ]
+    ],
+    "edges": [
+     {
+      "source": "TID001939",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID001939",
+      "target": "TID004717",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID006622",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID002251",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID004264",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID012478",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID002391",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000898",
+      "target": "TID004628",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID014033",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID016465",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002251",
+      "weight": 6.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID004628",
+      "weight": 2.6,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002391",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID012478",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID006622",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012092",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002251",
+      "weight": 3.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID004628",
+      "weight": 3.6,
+      "types": [
+       "co_accused",
+       "co_location",
+       "kinship"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002391",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID012478",
+      "weight": 1.6,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002391",
+      "weight": 4.4,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004628",
+      "weight": 5.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID012478",
+      "weight": 3.8,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004717",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID000429",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID013481",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID014645",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID013465",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID010567",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID017953",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002582",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002391",
+      "weight": 1.4,
+      "types": [
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004628",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID004641",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID002391",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002899",
+      "target": "TID004641",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID000429",
+      "target": "TID013481",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID016151",
+      "weight": 1.6,
+      "types": [
+       "kinship",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID016151",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     }
+    ],
+    "n_nodes": 24,
+    "n_edges": 53
    },
-   "audit_ref": "seq:3:2ea140032c52",
+   "audit_ref": "seq:63:3c243b940a5f",
    "fairness": {
-    "action": "none",
-    "reasons": [],
+    "action": "human_confirm",
+    "reasons": [
+     "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
+    ],
     "blocked": false
    },
+   "requires_human_confirmation": true,
    "router_confidence": 0.9
   },
   "which stations are overloaded in Bengaluru": {
@@ -450,7 +1212,7 @@
    "template_id": "station_resource_load",
    "question": "which stations are overloaded in Bengaluru",
    "lang": "en",
-   "answer": "14 stations; most loaded: Koramangala at 29.1 cases/officer.",
+   "answer": "14 stations; most loaded: Whitefield at 165.3 cases/officer.",
    "confidence": 0.85,
    "confidence_band": "high",
    "confidence_reasons": [
@@ -462,169 +1224,173 @@
     "query": "cases per station / current_strength",
     "params": null,
     "n": 14,
+    "lineage": [
+     "master_police_station <- Unit + supp_unit_geo; staffing=COUNT(Employee)",
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
     "resolved_slots": {
-     "district_id": "BLR-U"
+     "district_id": 401
     },
     "sample_rows": [
      {
-      "station_id": "BLR-U-PS05",
+      "station_id": 10,
+      "station": "Whitefield",
+      "district_id": 401,
+      "current_strength": 7,
+      "cases": 1157,
+      "cases_per_officer": 165.3
+     },
+     {
+      "station_id": 13,
+      "station": "Banashankari",
+      "district_id": 401,
+      "current_strength": 7,
+      "cases": 1116,
+      "cases_per_officer": 159.4
+     },
+     {
+      "station_id": 9,
       "station": "Koramangala",
-      "district_id": "BLR-U",
-      "current_strength": 35,
-      "cases": 1020,
-      "cases_per_officer": 29.1
+      "district_id": 401,
+      "current_strength": 8,
+      "cases": 1114,
+      "cases_per_officer": 139.2
      },
      {
-      "station_id": "BLR-U-PS07",
-      "station": "Electronic City",
-      "district_id": "BLR-U",
-      "current_strength": 46,
-      "cases": 1096,
-      "cases_per_officer": 23.8
+      "station_id": 16,
+      "station": "Yeshwanthpur",
+      "district_id": 401,
+      "current_strength": 8,
+      "cases": 1082,
+      "cases_per_officer": 135.2
      },
      {
-      "station_id": "BLR-U-PS12",
-      "station": "Madiwala",
-      "district_id": "BLR-U",
-      "current_strength": 48,
-      "cases": 1096,
-      "cases_per_officer": 22.8
-     },
-     {
-      "station_id": "BLR-U-PS14",
-      "station": "Peenya",
-      "district_id": "BLR-U",
-      "current_strength": 47,
-      "cases": 1064,
-      "cases_per_officer": 22.6
-     },
-     {
-      "station_id": "BLR-U-PS13",
-      "station": "Vijayanagar",
-      "district_id": "BLR-U",
-      "current_strength": 60,
-      "cases": 1139,
-      "cases_per_officer": 19.0
+      "station_id": 4,
+      "station": "Cubbon Park",
+      "district_id": 401,
+      "current_strength": 9,
+      "cases": 1101,
+      "cases_per_officer": 122.3
      }
     ]
    },
    "payload": {
     "stations": [
      {
-      "station_id": "BLR-U-PS05",
-      "station": "Koramangala",
-      "district_id": "BLR-U",
-      "current_strength": 35,
-      "cases": 1020,
-      "cases_per_officer": 29.1
-     },
-     {
-      "station_id": "BLR-U-PS07",
-      "station": "Electronic City",
-      "district_id": "BLR-U",
-      "current_strength": 46,
-      "cases": 1096,
-      "cases_per_officer": 23.8
-     },
-     {
-      "station_id": "BLR-U-PS12",
-      "station": "Madiwala",
-      "district_id": "BLR-U",
-      "current_strength": 48,
-      "cases": 1096,
-      "cases_per_officer": 22.8
-     },
-     {
-      "station_id": "BLR-U-PS14",
-      "station": "Peenya",
-      "district_id": "BLR-U",
-      "current_strength": 47,
-      "cases": 1064,
-      "cases_per_officer": 22.6
-     },
-     {
-      "station_id": "BLR-U-PS13",
-      "station": "Vijayanagar",
-      "district_id": "BLR-U",
-      "current_strength": 60,
-      "cases": 1139,
-      "cases_per_officer": 19.0
-     },
-     {
-      "station_id": "BLR-U-PS03",
-      "station": "Commercial Street",
-      "district_id": "BLR-U",
-      "current_strength": 66,
-      "cases": 1103,
-      "cases_per_officer": 16.7
-     },
-     {
-      "station_id": "BLR-U-PS06",
+      "station_id": 10,
       "station": "Whitefield",
-      "district_id": "BLR-U",
-      "current_strength": 74,
-      "cases": 1137,
-      "cases_per_officer": 15.4
+      "district_id": 401,
+      "current_strength": 7,
+      "cases": 1157,
+      "cases_per_officer": 165.3
      },
      {
-      "station_id": "BLR-U-PS01",
-      "station": "Cubbon Park",
-      "district_id": "BLR-U",
-      "current_strength": 77,
-      "cases": 1048,
-      "cases_per_officer": 13.6
-     },
-     {
-      "station_id": "BLR-U-PS09",
-      "station": "Jayanagar",
-      "district_id": "BLR-U",
-      "current_strength": 87,
-      "cases": 1085,
-      "cases_per_officer": 12.5
-     },
-     {
-      "station_id": "BLR-U-PS11",
-      "station": "KR Puram",
-      "district_id": "BLR-U",
-      "current_strength": 85,
-      "cases": 997,
-      "cases_per_officer": 11.7
-     },
-     {
-      "station_id": "BLR-U-PS08",
+      "station_id": 13,
       "station": "Banashankari",
-      "district_id": "BLR-U",
-      "current_strength": 94,
-      "cases": 1086,
-      "cases_per_officer": 11.6
+      "district_id": 401,
+      "current_strength": 7,
+      "cases": 1116,
+      "cases_per_officer": 159.4
      },
      {
-      "station_id": "BLR-U-PS10",
+      "station_id": 9,
+      "station": "Koramangala",
+      "district_id": 401,
+      "current_strength": 8,
+      "cases": 1114,
+      "cases_per_officer": 139.2
+     },
+     {
+      "station_id": 16,
       "station": "Yeshwanthpur",
-      "district_id": "BLR-U",
-      "current_strength": 106,
-      "cases": 1097,
-      "cases_per_officer": 10.3
+      "district_id": 401,
+      "current_strength": 8,
+      "cases": 1082,
+      "cases_per_officer": 135.2
      },
      {
-      "station_id": "BLR-U-PS02",
+      "station_id": 4,
+      "station": "Cubbon Park",
+      "district_id": 401,
+      "current_strength": 9,
+      "cases": 1101,
+      "cases_per_officer": 122.3
+     },
+     {
+      "station_id": 21,
+      "station": "Peenya",
+      "district_id": 401,
+      "current_strength": 9,
+      "cases": 1093,
+      "cases_per_officer": 121.4
+     },
+     {
+      "station_id": 6,
+      "station": "Commercial Street",
+      "district_id": 401,
+      "current_strength": 9,
+      "cases": 1088,
+      "cases_per_officer": 120.9
+     },
+     {
+      "station_id": 17,
+      "station": "KR Puram",
+      "district_id": 401,
+      "current_strength": 9,
+      "cases": 1060,
+      "cases_per_officer": 117.8
+     },
+     {
+      "station_id": 5,
       "station": "Halasuru Gate",
-      "district_id": "BLR-U",
-      "current_strength": 116,
-      "cases": 1084,
-      "cases_per_officer": 9.3
+      "district_id": 401,
+      "current_strength": 11,
+      "cases": 1131,
+      "cases_per_officer": 102.8
      },
      {
-      "station_id": "BLR-U-PS04",
+      "station_id": 20,
+      "station": "Vijayanagar",
+      "district_id": 401,
+      "current_strength": 11,
+      "cases": 1072,
+      "cases_per_officer": 97.5
+     },
+     {
+      "station_id": 14,
+      "station": "Jayanagar",
+      "district_id": 401,
+      "current_strength": 11,
+      "cases": 1061,
+      "cases_per_officer": 96.5
+     },
+     {
+      "station_id": 8,
       "station": "Indiranagar",
-      "district_id": "BLR-U",
-      "current_strength": 135,
-      "cases": 1136,
-      "cases_per_officer": 8.4
+      "district_id": 401,
+      "current_strength": 12,
+      "cases": 1115,
+      "cases_per_officer": 92.9
+     },
+     {
+      "station_id": 18,
+      "station": "Madiwala",
+      "district_id": 401,
+      "current_strength": 12,
+      "cases": 1096,
+      "cases_per_officer": 91.3
+     },
+     {
+      "station_id": 12,
+      "station": "Electronic City",
+      "district_id": 401,
+      "current_strength": 12,
+      "cases": 1027,
+      "cases_per_officer": 85.6
      }
     ]
    },
-   "audit_ref": "seq:4:10a41eb8b0fe",
+   "audit_ref": "seq:64:bdec09838633",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -637,8 +1403,8 @@
    "template_id": "bns_section_lookup",
    "question": "what is the BNS equivalent of IPC 420",
    "lang": "en",
-   "answer": "IPC 420 — Cheating. Equivalent: BNS-318. Cognizable: True.",
-   "confidence": 1.0,
+   "answer": "IPC 420 — Cheating. Equivalent: BNS-318. Cognizable: TRUE.",
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -651,6 +1417,9 @@
     "query": "SELECT ... FROM master_statute_section WHERE code=?",
     "params": null,
     "n": 1,
+    "lineage": [
+     "master_statute_section <- supp_statute (IPC<->BNS supplement)"
+    ],
     "resolved_slots": {
      "section": "IPC 420"
     },
@@ -661,7 +1430,7 @@
       "title": "Cheating",
       "ipc_equivalent": "420",
       "bns_equivalent": "BNS-318",
-      "cognizable": "True",
+      "cognizable": "TRUE",
       "limitation_days": "90"
      }
     ]
@@ -674,13 +1443,13 @@
       "title": "Cheating",
       "ipc_equivalent": "420",
       "bns_equivalent": "BNS-318",
-      "cognizable": "True",
+      "cognizable": "TRUE",
       "limitation_days": "90"
      }
     ],
     "query_text": "IPC 420"
    },
-   "audit_ref": "seq:5:e3a96b3355a0",
+   "audit_ref": "seq:65:0785635fdfb9",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -693,7 +1462,7 @@
    "template_id": "socio_economic_correlation",
    "question": "correlate property crime with youth unemployment across districts",
    "lang": "en",
-   "answer": "Pearson r = -0.55 (moderate negative correlation) between all crime rate and youth_unemployment_pct across 17 districts.",
+   "answer": "Pearson r = -0.481 (moderate negative correlation) between all crime rate and youth_unemployment_pct across 17 districts.",
    "confidence": 0.85,
    "confidence_band": "high",
    "confidence_reasons": [
@@ -708,6 +1477,11 @@
     "query": "per-district crime rate vs youth_unemployment_pct; Pearson r",
     "params": null,
     "n": 17,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)",
+     "master_district <- District + supp_district_info",
+     "master_socioeconomic <- supp_socioeconomic (supplement)"
+    ],
     "resolved_slots": {
      "socio_indicator": "youth_unemployment_pct"
     },
@@ -716,94 +1490,94 @@
       "indicator": "youth_unemployment_pct",
       "category": null,
       "per_capita": true,
-      "pearson_r": -0.55,
+      "pearson_r": -0.481,
       "n_districts": 17,
       "interpretation": "moderate negative correlation",
       "caveat": "Correlation, NOT causation; over REPORTED crime (reporting varies by area).",
       "points": [
        {
         "district": "Dakshina Kannada",
-        "crime_rate": 138.97,
+        "crime_rate": 135.05,
         "indicator_value": 8.4,
-        "count": 2904
+        "count": 2822
        },
        {
         "district": "Udupi",
-        "crime_rate": 129.02,
+        "crime_rate": 135.13,
         "indicator_value": 8.9,
-        "count": 1519
+        "count": 1591
        },
        {
         "district": "Bengaluru Urban",
-        "crime_rate": 157.85,
+        "crime_rate": 159.15,
         "indicator_value": 9.1,
-        "count": 15188
+        "count": 15313
        },
        {
         "district": "Mysuru",
-        "crime_rate": 135.95,
+        "crime_rate": 133.12,
         "indicator_value": 10.2,
-        "count": 4080
+        "count": 3995
        },
        {
         "district": "Dharwad",
-        "crime_rate": 143.47,
+        "crime_rate": 144.83,
         "indicator_value": 10.6,
-        "count": 2650
+        "count": 2675
        },
        {
         "district": "Shivamogga",
-        "crime_rate": 130.25,
+        "crime_rate": 127.51,
         "indicator_value": 10.9,
-        "count": 2283
+        "count": 2235
        },
        {
         "district": "Bengaluru Rural",
-        "crime_rate": 129.68,
+        "crime_rate": 126.45,
         "indicator_value": 11.4,
-        "count": 1285
+        "count": 1253
        },
        {
         "district": "Davanagere",
-        "crime_rate": 132.92,
+        "crime_rate": 135.24,
         "indicator_value": 11.6,
-        "count": 2586
+        "count": 2631
        },
        {
         "district": "Hassan",
-        "crime_rate": 128.52,
+        "crime_rate": 127.79,
         "indicator_value": 11.7,
-        "count": 2283
+        "count": 2270
        },
        {
         "district": "Tumakuru",
-        "crime_rate": 126.95,
+        "crime_rate": 124.67,
         "indicator_value": 11.8,
-        "count": 3401
+        "count": 3340
        },
        {
         "district": "Ramanagara",
-        "crime_rate": 134.3,
-        "indicator_value": 12.0,
-        "count": 1454
+        "crime_rate": 133.47,
+        "indicator_value": 12,
+        "count": 1445
        },
        {
         "district": "Belagavi",
-        "crime_rate": 127.44,
+        "crime_rate": 129.55,
         "indicator_value": 12.1,
-        "count": 6091
+        "count": 6192
        },
        {
         "district": "Mandya",
-        "crime_rate": 129.42,
+        "crime_rate": 122.33,
         "indicator_value": 12.3,
-        "count": 2337
+        "count": 2209
        },
        {
         "district": "Ballari",
-        "crime_rate": 135.77,
+        "crime_rate": 134.84,
         "indicator_value": 12.7,
-        "count": 3330
+        "count": 3307
        },
        {
         "district": "Vijayapura",
@@ -813,15 +1587,15 @@
        },
        {
         "district": "Kalaburagi",
-        "crime_rate": 131.43,
+        "crime_rate": 131.59,
         "indicator_value": 13.8,
-        "count": 3373
+        "count": 3377
        },
        {
         "district": "Raichur",
-        "crime_rate": 125.83,
+        "crime_rate": 131.48,
         "indicator_value": 14.1,
-        "count": 2427
+        "count": 2536
        }
       ]
      }
@@ -831,94 +1605,94 @@
     "indicator": "youth_unemployment_pct",
     "category": null,
     "per_capita": true,
-    "pearson_r": -0.55,
+    "pearson_r": -0.481,
     "n_districts": 17,
     "interpretation": "moderate negative correlation",
     "caveat": "Correlation, NOT causation; over REPORTED crime (reporting varies by area).",
     "points": [
      {
       "district": "Dakshina Kannada",
-      "crime_rate": 138.97,
+      "crime_rate": 135.05,
       "indicator_value": 8.4,
-      "count": 2904
+      "count": 2822
      },
      {
       "district": "Udupi",
-      "crime_rate": 129.02,
+      "crime_rate": 135.13,
       "indicator_value": 8.9,
-      "count": 1519
+      "count": 1591
      },
      {
       "district": "Bengaluru Urban",
-      "crime_rate": 157.85,
+      "crime_rate": 159.15,
       "indicator_value": 9.1,
-      "count": 15188
+      "count": 15313
      },
      {
       "district": "Mysuru",
-      "crime_rate": 135.95,
+      "crime_rate": 133.12,
       "indicator_value": 10.2,
-      "count": 4080
+      "count": 3995
      },
      {
       "district": "Dharwad",
-      "crime_rate": 143.47,
+      "crime_rate": 144.83,
       "indicator_value": 10.6,
-      "count": 2650
+      "count": 2675
      },
      {
       "district": "Shivamogga",
-      "crime_rate": 130.25,
+      "crime_rate": 127.51,
       "indicator_value": 10.9,
-      "count": 2283
+      "count": 2235
      },
      {
       "district": "Bengaluru Rural",
-      "crime_rate": 129.68,
+      "crime_rate": 126.45,
       "indicator_value": 11.4,
-      "count": 1285
+      "count": 1253
      },
      {
       "district": "Davanagere",
-      "crime_rate": 132.92,
+      "crime_rate": 135.24,
       "indicator_value": 11.6,
-      "count": 2586
+      "count": 2631
      },
      {
       "district": "Hassan",
-      "crime_rate": 128.52,
+      "crime_rate": 127.79,
       "indicator_value": 11.7,
-      "count": 2283
+      "count": 2270
      },
      {
       "district": "Tumakuru",
-      "crime_rate": 126.95,
+      "crime_rate": 124.67,
       "indicator_value": 11.8,
-      "count": 3401
+      "count": 3340
      },
      {
       "district": "Ramanagara",
-      "crime_rate": 134.3,
-      "indicator_value": 12.0,
-      "count": 1454
+      "crime_rate": 133.47,
+      "indicator_value": 12,
+      "count": 1445
      },
      {
       "district": "Belagavi",
-      "crime_rate": 127.44,
+      "crime_rate": 129.55,
       "indicator_value": 12.1,
-      "count": 6091
+      "count": 6192
      },
      {
       "district": "Mandya",
-      "crime_rate": 129.42,
+      "crime_rate": 122.33,
       "indicator_value": 12.3,
-      "count": 2337
+      "count": 2209
      },
      {
       "district": "Ballari",
-      "crime_rate": 135.77,
+      "crime_rate": 134.84,
       "indicator_value": 12.7,
-      "count": 3330
+      "count": 3307
      },
      {
       "district": "Vijayapura",
@@ -928,19 +1702,19 @@
      },
      {
       "district": "Kalaburagi",
-      "crime_rate": 131.43,
+      "crime_rate": 131.59,
       "indicator_value": 13.8,
-      "count": 3373
+      "count": 3377
      },
      {
       "district": "Raichur",
-      "crime_rate": 125.83,
+      "crime_rate": 131.48,
       "indicator_value": 14.1,
-      "count": 2427
+      "count": 2536
      }
     ]
    },
-   "audit_ref": "seq:6:601347645697",
+   "audit_ref": "seq:66:231c04730034",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -953,8 +1727,8 @@
    "template_id": "crime_count",
    "question": "how many thefts in Bengaluru last month",
    "lang": "en",
-   "answer": "37 matching FIR(s) for CAT-THEFT in BLR-U.",
-   "confidence": 1.0,
+   "answer": "50 matching FIR(s) for 7 in 401.",
+   "confidence": 1,
    "confidence_band": "high",
    "confidence_reasons": [
     "clean match"
@@ -964,27 +1738,30 @@
     "method": "ZCQL aggregate (COUNT)",
     "query": "SELECT COUNT(*) n FROM fir WHERE 1=1 AND category_id=? AND district_id=? AND event_ts>=? AND event_ts<=?",
     "params": [
-     "CAT-THEFT",
-     "BLR-U",
+     7,
+     401,
      "2025-12-01",
      "2025-12-31 23:59"
     ],
-    "n": 37,
+    "n": 50,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
     "resolved_slots": {
-     "district_id": "BLR-U",
-     "category_id": "CAT-THEFT",
+     "district_id": 401,
+     "category_id": 7,
      "period": "last_month"
     },
     "sample_rows": [
      {
-      "count": 37
+      "count": 50
      }
     ]
    },
    "payload": {
-    "count": 37
+    "count": 50
    },
-   "audit_ref": "seq:7:93e249562beb",
+   "audit_ref": "seq:67:77ac8ffeed66",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1011,15 +1788,18 @@
     "query": "monthly counts vs per-series baseline (mean + k*std)",
     "params": null,
     "n": 0,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
     "resolved_slots": {
-     "category_id": "CAT-CHAIN"
+     "category_id": 4
     },
     "sample_rows": []
    },
    "payload": {
     "alerts": []
    },
-   "audit_ref": "seq:8:2f1c4a6bbc16",
+   "audit_ref": "seq:68:fdd56dbebf34",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -1027,6 +1807,245 @@
     ],
     "blocked": false
    },
+   "router_confidence": 0.9
+  },
+  "chargesheet rate by district": {
+   "supported": true,
+   "template_id": "disposal_funnel",
+   "question": "chargesheet rate by district",
+   "lang": "en",
+   "answer": "60,000 cases: chargesheet rate 24.4%. undetected (C) 41.3%; pending (no final report) 28.5%; chargesheeted (A) 24.4%; false case (B) 5.9%.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Disposal mix reflects recording practice as well as investigation outcomes; compare stations with care."
+   ],
+   "provenance": {
+    "method": "official ChargesheetDetails A/B/C funnel",
+    "query": "SELECT COALESCE(cs.cstype, 'pending') AS outcome, COUNT(*) AS n, ROUND(AVG(CASE WHEN cs.cstype = 'A' THEN   julianday(substr(cs.csdate, 1, 10)) - julianday(cm.CrimeRegisteredDate) END), 1)   AS avg_days_to_chargesheet FROM CaseMaster cm JOIN Unit u ON u.UnitID = cm.PoliceStationID LEFT JOIN ChargesheetDetails cs ON cs.CaseMasterID = cm.CaseMasterID WHERE 1=1 GROUP BY outcome ORDER BY n DESC",
+    "params": [],
+    "n": 60000,
+    "lineage": [
+     "reads official ChargesheetDetails (cstype A/B/C) + CaseMaster directly"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "outcome": "undetected (C)",
+      "cstype": "C",
+      "n": 24753,
+      "share_pct": 41.3,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "pending (no final report)",
+      "cstype": "pending",
+      "n": 17076,
+      "share_pct": 28.5,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "chargesheeted (A)",
+      "cstype": "A",
+      "n": 14636,
+      "share_pct": 24.4,
+      "avg_days_to_chargesheet": 61.3
+     },
+     {
+      "outcome": "false case (B)",
+      "cstype": "B",
+      "n": 3535,
+      "share_pct": 5.9,
+      "avg_days_to_chargesheet": null
+     }
+    ]
+   },
+   "payload": {
+    "funnel": [
+     {
+      "outcome": "undetected (C)",
+      "cstype": "C",
+      "n": 24753,
+      "share_pct": 41.3,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "pending (no final report)",
+      "cstype": "pending",
+      "n": 17076,
+      "share_pct": 28.5,
+      "avg_days_to_chargesheet": null
+     },
+     {
+      "outcome": "chargesheeted (A)",
+      "cstype": "A",
+      "n": 14636,
+      "share_pct": 24.4,
+      "avg_days_to_chargesheet": 61.3
+     },
+     {
+      "outcome": "false case (B)",
+      "cstype": "B",
+      "n": 3535,
+      "share_pct": 5.9,
+      "avg_days_to_chargesheet": null
+     }
+    ],
+    "total_cases": 60000,
+    "chargesheet_rate_pct": 24.4
+   },
+   "audit_ref": "seq:69:1db83cf59357",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "show me FIR 104010010202500001": {
+   "supported": true,
+   "template_id": "fir_lookup",
+   "question": "show me FIR 104010010202500001",
+   "lang": "en",
+   "answer": "104010010202500001: Chain snatching at Whitefield Police Station, Bengaluru Urban - Charge Sheeted. Number parses as category 1, district 401, station 10, year 2025, serial 1.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.",
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "official CaseMaster lookup (CrimeNo parsed + verified)",
+    "query": "SELECT cm.CrimeNo, cm.CaseNo, cm.CrimeRegisteredDate, cm.IncidentFromDate, cm.latitude, cm.longitude, cm.BriefFacts, cc.LookupValue AS case_category, st.CaseStatusName AS status, sh.CrimeHeadName AS crime_sub_head, u.UnitName AS police_station, d.DistrictName AS district, (SELECT COUNT(*) FROM Accused a WHERE a.CaseMasterID = cm.CaseMasterID) AS accused_count, (SELECT COUNT(*) FROM Victim v WHERE v.CaseMasterID = cm.CaseMasterID) AS victim_count, (SELECT GROUP_CONCAT(asa.ActID || ' ' || asa.SectionID, ', ')    FROM ActSectionAssociation asa WHERE asa.CaseMasterID = cm.CaseMasterID) AS sections, (SELECT cs.cstype FROM ChargesheetDetails cs WHERE cs.CaseMasterID = cm.CaseMasterID) AS cstype FROM CaseMaster cm JOIN Unit u ON u.UnitID = cm.PoliceStationID JOIN District d ON d.DistrictID = u.DistrictID JOIN CaseCategory cc ON cc.CaseCategoryID = cm.CaseCategoryID JOIN CaseStatusMaster st ON st.CaseStatusID = cm.CaseStatusID JOIN CrimeSubHead sh ON sh.CrimeSubHeadID = cm.CrimeMinorHeadID WHERE cm.CrimeNo = ?",
+    "params": [
+     "104010010202500001"
+    ],
+    "n": 1,
+    "lineage": [
+     "reads official CaseMaster/Unit/District/CrimeSubHead/CaseStatusMaster directly"
+    ],
+    "resolved_slots": {
+     "crime_no": "104010010202500001"
+    },
+    "sample_rows": [
+     {
+      "parsed": {
+       "case_category_code": 1,
+       "district_id": 401,
+       "unit_id": 10,
+       "year": 2025,
+       "serial": 1
+      },
+      "case": {
+       "CrimeNo": "104010010202500001",
+       "CaseNo": "202500001",
+       "CrimeRegisteredDate": "2025-08-01",
+       "IncidentFromDate": "2025-07-16 22:00:00",
+       "latitude": 12.952496,
+       "longitude": 77.590125,
+       "BriefFacts": "16-07-2025 randu 22:00 samayadalli Imran Khan avaru Whitefield balidalli iddaaga, bike mele bandavaru saraa kittu paraari aadaru. Vehicle number gottilla. Modus operandi: two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride.",
+       "case_category": "FIR",
+       "status": "Charge Sheeted",
+       "crime_sub_head": "Chain snatching",
+       "police_station": "Whitefield Police Station",
+       "district": "Bengaluru Urban",
+       "accused_count": 2,
+       "victim_count": 1,
+       "sections": "IPC 379, IPC 356, IPC 392, IPC 323",
+       "cstype": "A"
+      },
+      "found": true
+     }
+    ]
+   },
+   "payload": {
+    "parsed": {
+     "case_category_code": 1,
+     "district_id": 401,
+     "unit_id": 10,
+     "year": 2025,
+     "serial": 1
+    },
+    "case": {
+     "CrimeNo": "104010010202500001",
+     "CaseNo": "202500001",
+     "CrimeRegisteredDate": "2025-08-01",
+     "IncidentFromDate": "2025-07-16 22:00:00",
+     "latitude": 12.952496,
+     "longitude": 77.590125,
+     "BriefFacts": "16-07-2025 randu 22:00 samayadalli Imran Khan avaru Whitefield balidalli iddaaga, bike mele bandavaru saraa kittu paraari aadaru. Vehicle number gottilla. Modus operandi: two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride.",
+     "case_category": "FIR",
+     "status": "Charge Sheeted",
+     "crime_sub_head": "Chain snatching",
+     "police_station": "Whitefield Police Station",
+     "district": "Bengaluru Urban",
+     "accused_count": 2,
+     "victim_count": 1,
+     "sections": "IPC 379, IPC 356, IPC 392, IPC 323",
+     "cstype": "A"
+    },
+    "found": true
+   },
+   "audit_ref": "seq:70:082f346fa0d0",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   },
+   "router_confidence": 0.9
+  },
+  "caste breakdown of NDPS accused in Kalaburagi": {
+   "supported": true,
+   "template_id": "victim_offender_demographics",
+   "question": "caste breakdown of NDPS accused in Kalaburagi",
+   "lang": "en",
+   "answer": "Refused: breaking crime down by 'caste' (a protected attribute) risks discriminatory profiling. Sensitive attributes are excluded from analysis by design.",
+   "confidence": 0,
+   "confidence_band": "suppressed",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "ZCQL JOIN + GROUP BY",
+    "query": "SELECT p.caste bucket, COUNT(*) n FROM person_raw p JOIN fir f ON f.fir_id=p.fir_id WHERE p.role=? AND f.category_id=? AND f.district_id=? GROUP BY bucket ORDER BY n DESC",
+    "params": [
+     "offender",
+     14,
+     415
+    ],
+    "n": 113,
+    "lineage": [
+     "person_raw <- Accused(+extension) UNION Victim UNION ComplainantDetails",
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "district_id": 415,
+     "category_id": 14,
+     "demographic_dim": "caste",
+     "role": "offender"
+    },
+    "sample_rows": []
+   },
+   "payload": {},
+   "audit_ref": "seq:71:8b97421cefd2",
+   "fairness": {
+    "action": "suppress",
+    "reasons": [
+     "Refused: breaking crime down by 'caste' (a protected attribute) risks discriminatory profiling. Sensitive attributes are excluded from analysis by design."
+    ],
+    "blocked": true
+   },
+   "suppressed": true,
    "router_confidence": 0.9
   },
   "show crime in Bangalore": {
@@ -1044,106 +2063,110 @@
   }
  },
  "copilot_examples": {
-  "Manjunath Murthy": {
-   "accused": "Manjunath Murthy",
+  "Chandru Jadhav": {
+   "accused": "Chandru Jadhav",
    "found": true,
    "current_case": {
-    "fir_id": "TMK-2024-000067",
-    "category": "Assault / hurt",
-    "district_id": "TMK",
-    "station_id": "TMK-PS02",
-    "event_ts": "2024-09-16 04:26",
+    "fir_id": "104160111202400325",
+    "category": "Dowry harassment",
+    "district_id": 416,
+    "station_id": 111,
+    "event_ts": "2024-12-26 18:41:00",
     "status": "under_investigation",
-    "narrative": "Tumakuru Rural hattira 04:26 ge vaagvaada nadedu, Basavaraj Rao iron rod ninda hoDedu gaaya maaDiddaare endu Basavaraj Kulkarni dooru neeDiddaare."
+    "narrative": "Complainant Lakshmi Poojary lodged a report regarding an incident near Ballari Rural on 26-12-2024 at about 18:41. Investigation taken up and statement recorded."
    },
    "prior_record": {
     "total_firs": 7,
     "prior_count": 6,
     "priors": [
      {
-      "fir_id": "BLR-U-2025-027738",
-      "category_id": "CAT-MVTHEFT",
-      "district_id": "BLR-U",
-      "event_ts": "2025-09-07 01:51",
+      "fir_id": "104080061202500065",
+      "category_id": 5,
+      "district_id": 408,
+      "event_ts": "2025-08-25 13:57:00",
       "status": "closed_undetected"
      },
      {
-      "fir_id": "BLR-U-2024-051344",
-      "category_id": "CAT-CYBER",
-      "district_id": "BLR-U",
-      "event_ts": "2024-08-18 22:48",
+      "fir_id": "104010010202500209",
+      "category_id": 9,
+      "district_id": 401,
+      "event_ts": "2025-07-17 16:39:00",
+      "status": "chargesheeted"
+     },
+     {
+      "fir_id": "104170116202500002",
+      "category_id": 15,
+      "district_id": 417,
+      "event_ts": "2025-06-04 12:30:00",
+      "status": "chargesheeted"
+     },
+     {
+      "fir_id": "104040036202400076",
+      "category_id": 12,
+      "district_id": 404,
+      "event_ts": "2024-06-12 17:33:00",
       "status": "closed_undetected"
      },
      {
-      "fir_id": "MYS-2024-057075",
-      "category_id": "CAT-ROB",
-      "district_id": "MYS",
-      "event_ts": "2024-02-19 16:06",
+      "fir_id": "104010010202300185",
+      "category_id": 4,
+      "district_id": 401,
+      "event_ts": "2023-12-28 02:36:00",
       "status": "closed_undetected"
      },
      {
-      "fir_id": "DWD-2023-021062",
-      "category_id": "CAT-CHAIN",
-      "district_id": "DWD",
-      "event_ts": "2023-10-01 05:10",
-      "status": "under_investigation"
-     },
-     {
-      "fir_id": "DK-2023-004065",
-      "category_id": "CAT-ROB",
-      "district_id": "DK",
-      "event_ts": "2023-07-08 03:34",
-      "status": "closed_undetected"
-     },
-     {
-      "fir_id": "BLR-U-2023-037522",
-      "category_id": "CAT-THEFT",
-      "district_id": "BLR-U",
-      "event_ts": "2023-04-27 08:56",
-      "status": "closed_undetected"
+      "fir_id": "104120086202300256",
+      "category_id": 2,
+      "district_id": 412,
+      "event_ts": "2023-05-25 22:27:00",
+      "status": "closed_false"
      }
     ]
    },
    "co_accused": [
     {
-     "name": "Manjunatha Murthy",
-     "shared_cases": 2
-    },
-    {
-     "name": "Basavraj Acharya",
+     "name": "Santosh Patil",
      "shared_cases": 1
     },
     {
-     "name": "Basavraj Rao",
+     "name": "Naagaraj Shetty",
      "shared_cases": 1
     },
     {
-     "name": "Manju Nath Murthy",
+     "name": "Mary D'Souza",
      "shared_cases": 1
     },
     {
-     "name": "Nagaraj Rao",
+     "name": "Lokesh Poojary",
      "shared_cases": 1
     },
     {
-     "name": "Nethra Hegde",
+     "name": "Lokesh Patil",
+     "shared_cases": 1
+    },
+    {
+     "name": "Geetha Setty",
+     "shared_cases": 1
+    },
+    {
+     "name": "Anand Patil",
      "shared_cases": 1
     }
    ],
    "suggested_sections": [
     {
      "statute": "IPC",
-     "code": "323",
-     "title": "Voluntarily causing hurt",
-     "bns_equivalent": "BNS-115",
-     "ipc_equivalent": "323"
+     "code": "498A",
+     "title": "Cruelty by husband/relatives",
+     "bns_equivalent": "BNS-85",
+     "ipc_equivalent": "498A"
     },
     {
      "statute": "IPC",
-     "code": "324",
-     "title": "Hurt by dangerous weapon",
-     "bns_equivalent": "BNS-118",
-     "ipc_equivalent": "324"
+     "code": "304B",
+     "title": "Dowry death",
+     "bns_equivalent": "BNS-80",
+     "ipc_equivalent": "304B"
     },
     {
      "statute": "IPC",
@@ -1158,14 +2181,21 @@
      "title": "Criminal intimidation",
      "bns_equivalent": "BNS-351",
      "ipc_equivalent": "506"
+    },
+    {
+     "statute": "IPC",
+     "code": "323",
+     "title": "Voluntarily causing hurt",
+     "bns_equivalent": "BNS-115",
+     "ipc_equivalent": "323"
     }
    ],
    "limitation_clock": {
-    "registered": "2024-09-18",
-    "limitation_days": 60,
-    "chargesheet_deadline": "2024-11-17",
-    "as_of": "2024-10-28",
-    "days_remaining": 20,
+    "registered": "2024-12-30",
+    "limitation_days": 90,
+    "chargesheet_deadline": "2025-03-30",
+    "as_of": "2025-02-08",
+    "days_remaining": 50,
     "status": "on track"
    },
    "disclaimer": "Decision-support only. Verify every section and identity; requires human confirmation before filing. A wrong identity match is a DPDP harm — confirm the accused."
@@ -1173,68 +2203,68 @@
  },
  "absconder": {
   "Bengaluru Urban": {
-   "district": "BLR-U",
-   "as_of": "2026-06-09",
+   "district": 401,
+   "as_of": "2026-07-08",
    "watch_list": [
     {
-     "name": "Yogesh Desai",
+     "name": "Salman Khan",
      "open_cases": 6,
-     "categories": "CAT-ROB,CAT-FRAUD,CAT-HURT,CAT-BURGL,CAT-CYBER"
+     "categories": "8,3,9,5"
     },
     {
-     "name": "Sushma Gowda",
+     "name": "Wilson Fernandes",
+     "open_cases": 6,
+     "categories": "15,10,9,7,4,3"
+    },
+    {
+     "name": "Vidya Hegde",
      "open_cases": 5,
-     "categories": "CAT-HURT,CAT-ROB,CAT-INTIM,CAT-MVTHEFT"
+     "categories": "9,5,8,12"
     },
     {
-     "name": "Nagaraj Naik",
+     "name": "Imran Khan",
      "open_cases": 5,
-     "categories": "CAT-ATTMUR,CAT-CHAIN,CAT-MVTHEFT,CAT-HURT,CAT-THEFT"
+     "categories": "12,14,9,7"
     },
     {
-     "name": "Santosh Kulkarni",
+     "name": "Mahesh Patil",
      "open_cases": 5,
-     "categories": "CAT-MVTHEFT,CAT-NDPS,CAT-ATTMUR,CAT-DOWRY,CAT-WOMEN"
+     "categories": "7,1,4,9,11"
     },
     {
-     "name": "Lokesh Desai",
+     "name": "Ananya Swamy",
      "open_cases": 5,
-     "categories": "CAT-MVTHEFT,CAT-NDPS,CAT-MURDER,CAT-FRAUD"
+     "categories": "11,3,4,7,14"
     },
     {
-     "name": "Prakash Hegde",
+     "name": "Abdul Sheikh",
      "open_cases": 5,
-     "categories": "CAT-ROB,CAT-DOWRY,CAT-CHAIN,CAT-HURT"
+     "categories": "7,11,9,15,2"
     },
     {
-     "name": "Ravi Bhat",
+     "name": "Anthony D'Souza",
      "open_cases": 5,
-     "categories": "CAT-FRAUD,CAT-MISSING,CAT-THEFT,CAT-CYBER,CAT-MVTHEFT"
+     "categories": "4,7,2,15"
     },
     {
-     "name": "Sushma Poojary",
-     "open_cases": 5,
-     "categories": "CAT-CYBER,CAT-NDPS,CAT-FRAUD,CAT-WOMEN,CAT-INTIM"
-    },
-    {
-     "name": "Yogesh Poojary",
-     "open_cases": 5,
-     "categories": "CAT-ROB,CAT-MVTHEFT,CAT-MISSING"
-    },
-    {
-     "name": "Basavaraj Hegde",
-     "open_cases": 5,
-     "categories": "CAT-MVTHEFT,CAT-CHAIN,CAT-THEFT,CAT-NDPS"
-    },
-    {
-     "name": "Mahadeva Shetty",
+     "name": "Geetha Swamy",
      "open_cases": 4,
-     "categories": "CAT-THEFT,CAT-WOMEN,CAT-DOWRY,CAT-MVTHEFT"
+     "categories": "5,7,12,3"
     },
     {
-     "name": "Divya Patil",
+     "name": "Venkatesh Swamy",
      "open_cases": 4,
-     "categories": "CAT-MVTHEFT,CAT-CHAIN,CAT-INTIM,CAT-WOMEN"
+     "categories": "15,9,6,4"
+    },
+    {
+     "name": "Manjunath Acharya",
+     "open_cases": 4,
+     "categories": "9,8,4,6"
+    },
+    {
+     "name": "Mahadeva Kulkarni",
+     "open_cases": 4,
+     "categories": "13,8,4,3"
     }
    ],
    "count": 12,
@@ -1244,98 +2274,2280 @@
  "audit": {
   "recent": [
    {
-    "seq": 8,
-    "ts": "2026-06-08T19:54:15.427835Z",
+    "seq": 71,
+    "ts": "2026-07-07T22:49:53.851681Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "caste breakdown of NDPS accused in Kalaburagi",
+    "template_id": "victim_offender_demographics",
+    "confidence": 0,
+    "fairness_action": "suppress",
+    "row_hash": "8b97421cefd2d5bbd22e4cdb7a00385785c125221aaf0fb4b4f7ec15303ef02e"
+   },
+   {
+    "seq": 70,
+    "ts": "2026-07-07T22:49:52.796754Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show me FIR 104010010202500001",
+    "template_id": "fir_lookup",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "082f346fa0d0c168cc7ca2495f8e066ede1b8824c1ba9eb8df1ce80ce0f6d70e"
+   },
+   {
+    "seq": 69,
+    "ts": "2026-07-07T22:49:52.731753Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "chargesheet rate by district",
+    "template_id": "disposal_funnel",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "1db83cf593577540f1a7e7b97a219b4e0a9b6649f3b742fb328fa350cecca434"
+   },
+   {
+    "seq": 68,
+    "ts": "2026-07-07T22:49:52.631867Z",
     "user_id": "demo",
     "role": "SP",
     "question": "where is chain snatching spiking right now",
     "template_id": "emerging_trend_alert",
     "confidence": 0.1,
     "fairness_action": "annotate",
-    "row_hash": "2f1c4a6bbc164fabeab50ecad80c250e904015f144084fd84d8d29555d79d71b"
+    "row_hash": "fdd56dbebf34a07e46ad3075f279aa9543e1506bcbf90cf188d9874ed2202fd7"
    },
    {
-    "seq": 7,
-    "ts": "2026-06-08T19:54:15.394586Z",
+    "seq": 67,
+    "ts": "2026-07-07T22:49:52.593727Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
-    "row_hash": "93e249562beb7e52021d31bed3ef258fc3c49394d118132ef830e04aac72cdfd"
+    "row_hash": "77ac8ffeed66778a8d28e114f8e641e7e6448bbe492f09f3fe29121409a9f48a"
    },
    {
-    "seq": 6,
-    "ts": "2026-06-08T19:54:15.334287Z",
+    "seq": 66,
+    "ts": "2026-07-07T22:49:52.542832Z",
     "user_id": "demo",
     "role": "SP",
     "question": "correlate property crime with youth unemployment across districts",
     "template_id": "socio_economic_correlation",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "601347645697651d0f826dfab7421a411d7f51cfc0551aab374402e51b03082a"
+    "row_hash": "231c0473003419fbb48514229862341db13347e74d944a624e6c1bd1f48286e3"
    },
    {
-    "seq": 5,
-    "ts": "2026-06-08T19:54:15.276556Z",
+    "seq": 65,
+    "ts": "2026-07-07T22:49:52.509692Z",
     "user_id": "demo",
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
-    "row_hash": "e3a96b3355a09c99a44b11d1ee92868440483893691219a6a045041cb12bd9eb"
+    "row_hash": "0785635fdfb9a33bfd57ffc8c38a50571b460c1295b03917f44c1e038938b368"
    },
    {
-    "seq": 4,
-    "ts": "2026-06-08T19:54:15.272453Z",
+    "seq": 64,
+    "ts": "2026-07-07T22:49:52.496692Z",
     "user_id": "demo",
     "role": "SP",
     "question": "which stations are overloaded in Bengaluru",
     "template_id": "station_resource_load",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "10a41eb8b0fe6d6648959642fae129e0f13da156e8ea102a84d1b29995392017"
+    "row_hash": "bdec098386337c219b2248dbae24eb70cb5b660a11994ae339cddfaf1bd052a9"
    },
    {
-    "seq": 3,
-    "ts": "2026-06-08T19:54:15.264024Z",
+    "seq": 63,
+    "ts": "2026-07-07T22:49:52.456693Z",
     "user_id": "demo",
     "role": "SP",
-    "question": "show the network around TID002350",
+    "question": "show the network around TID002251",
     "template_id": "co_offender_network",
     "confidence": 0.85,
-    "fairness_action": "none",
-    "row_hash": "2ea140032c52c0296f5cdae6bc6ba8641f5d1855fed35268cf10d262144f5693"
+    "fairness_action": "human_confirm",
+    "row_hash": "3c243b940a5f127a15e895d7788a0c89cb33af8b89bd7da870638a363b08bfac"
    },
    {
-    "seq": 2,
-    "ts": "2026-06-08T19:54:14.534409Z",
+    "seq": 62,
+    "ts": "2026-07-07T22:49:52.313655Z",
     "user_id": "demo",
     "role": "SP",
     "question": "trend of cybercrime in Bengaluru over the last year",
     "template_id": "crime_trend_over_time",
-    "confidence": 1.0,
+    "confidence": 1,
     "fairness_action": "none",
-    "row_hash": "d922cb579ecbd01ad54d83e1beed473deb799d00499a2297a06e2dc460f11c47"
+    "row_hash": "8a80383a6843cbb90843100c4c48bb4f3bece248214925afc517c185ef9a6a90"
    },
    {
-    "seq": 1,
-    "ts": "2026-06-08T19:54:14.434963Z",
+    "seq": 61,
+    "ts": "2026-07-07T22:49:52.279471Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show chain snatching hotspots in Mysuru last quarter",
     "template_id": "hotspot_by_area_time",
     "confidence": 0.85,
     "fairness_action": "annotate",
-    "row_hash": "37a6e12a4fe151e3fab34dea048b4212bf0e3b6291d8da7b64d882ef280a35f0"
+    "row_hash": "42c26a86a064dcb2899016a23818386fb4820886cbbac5a55b9a85a1d9c29062"
+   },
+   {
+    "seq": 60,
+    "ts": "2026-07-07T22:49:50.693705Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show the network around TID002251",
+    "template_id": "co_offender_network",
+    "confidence": 0.85,
+    "fairness_action": "human_confirm",
+    "row_hash": "65e7ad91493199a9fd5e08048d079370187351445d250cd65989feae7607ab4e"
+   },
+   {
+    "seq": 59,
+    "ts": "2026-07-07T22:48:16.902678Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "caste breakdown of NDPS accused in Kalaburagi",
+    "template_id": "victim_offender_demographics",
+    "confidence": 0,
+    "fairness_action": "suppress",
+    "row_hash": "92d4491ed69a6ab039ec49d80598106c0554b219bb90a65415a8e9067e81b499"
+   },
+   {
+    "seq": 58,
+    "ts": "2026-07-07T22:48:15.838224Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "show me FIR 104010010202500001",
+    "template_id": "fir_lookup",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "09e1af2e551db1859e18fe55ef2e41f43038183c1107b0364acca3f07377e9d3"
+   },
+   {
+    "seq": 57,
+    "ts": "2026-07-07T22:48:15.764224Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "chargesheet rate by district",
+    "template_id": "disposal_funnel",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "d2a8a4a0868e7c45af5370569cc21e138310e0de5287f7a1e42ec5ff8870ec70"
+   },
+   {
+    "seq": 56,
+    "ts": "2026-07-07T22:48:15.664429Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "where is chain snatching spiking right now",
+    "template_id": "emerging_trend_alert",
+    "confidence": 0.1,
+    "fairness_action": "annotate",
+    "row_hash": "a43f28ca83bff0837f11a9ed598b3862a5e801cd4659a662224ae657b1b5ae18"
+   },
+   {
+    "seq": 55,
+    "ts": "2026-07-07T22:48:15.612407Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "how many thefts in Bengaluru last month",
+    "template_id": "crime_count",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "af8808b3abd1ecc380df3345dca22bfca7cbee9d47d40db4396f423196b505be"
+   },
+   {
+    "seq": 54,
+    "ts": "2026-07-07T22:48:15.560041Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "correlate property crime with youth unemployment across districts",
+    "template_id": "socio_economic_correlation",
+    "confidence": 0.85,
+    "fairness_action": "none",
+    "row_hash": "3fd263a5037b1c6d8ba81b23e71f98e213fc94e98aeb021e2480ebb8bf7e7a0c"
+   },
+   {
+    "seq": 53,
+    "ts": "2026-07-07T22:48:15.525855Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "what is the BNS equivalent of IPC 420",
+    "template_id": "bns_section_lookup",
+    "confidence": 1,
+    "fairness_action": "none",
+    "row_hash": "89fe42b4e2d83a311d2935d9c67e288cc6ce0cee05421ad2f2b89c694c81aa7a"
+   },
+   {
+    "seq": 52,
+    "ts": "2026-07-07T22:48:15.502621Z",
+    "user_id": "demo",
+    "role": "SP",
+    "question": "which stations are overloaded in Bengaluru",
+    "template_id": "station_resource_load",
+    "confidence": 0.85,
+    "fairness_action": "none",
+    "row_hash": "e4595cb46d74303fd75952c3ee6de1504fad2f0e1ea39a880697dea5cdad9506"
    }
   ],
   "verify": {
-   "entries": 8,
+   "entries": 71,
    "intact": true,
    "broken_seqs": []
+  }
+ },
+ "execute": {
+  "crime_count": {
+   "supported": true,
+   "template_id": "crime_count",
+   "question": "",
+   "lang": "en",
+   "answer": "60,003 matching FIR(s) for all categories in the state.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL aggregate (COUNT)",
+    "query": "SELECT COUNT(*) n FROM fir WHERE 1=1",
+    "params": [],
+    "n": 60003,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "count": 60003
+     }
+    ]
+   },
+   "payload": {
+    "count": 60003
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "hotspot_by_area_time": {
+   "supported": true,
+   "template_id": "hotspot_by_area_time",
+   "question": "",
+   "lang": "en",
+   "answer": "15 hotspot cells; densest cell has 120 incidents. 10 tight cluster(s); largest = 13022 incidents.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "computed in app layer (no native GIS/graph in Data Store)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction."
+   ],
+   "provenance": {
+    "method": "app-layer geospatial",
+    "query": "grid-bin + DBSCAN(haversine) over fir.lat/lng (app-layer; Data Store has no GIS)",
+    "params": null,
+    "n": 1593,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "lat": 12.94,
+      "lng": 77.54,
+      "count": 120
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.53,
+      "count": 114
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.06,
+      "count": 112
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.54,
+      "count": 112
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.56,
+      "count": 110
+     }
+    ]
+   },
+   "payload": {
+    "grid_cells": [
+     {
+      "lat": 12.94,
+      "lng": 77.54,
+      "count": 120
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.53,
+      "count": 114
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.06,
+      "count": 112
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.54,
+      "count": 112
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.56,
+      "count": 110
+     },
+     {
+      "lat": 13.29,
+      "lng": 77.05,
+      "count": 108
+     },
+     {
+      "lat": 12.94,
+      "lng": 77.55,
+      "count": 107
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.54,
+      "count": 107
+     },
+     {
+      "lat": 13.28,
+      "lng": 77.06,
+      "count": 104
+     },
+     {
+      "lat": 12.93,
+      "lng": 77.55,
+      "count": 104
+     },
+     {
+      "lat": 13.3,
+      "lng": 77.08,
+      "count": 100
+     },
+     {
+      "lat": 13.28,
+      "lng": 77.05,
+      "count": 100
+     },
+     {
+      "lat": 12.92,
+      "lng": 77.55,
+      "count": 99
+     },
+     {
+      "lat": 13.01,
+      "lng": 77.52,
+      "count": 98
+     },
+     {
+      "lat": 12.99,
+      "lng": 77.6,
+      "count": 98
+     }
+    ],
+    "clusters": [
+     {
+      "cluster": 0,
+      "lat": 12.9728,
+      "lng": 77.5645,
+      "count": 13022
+     },
+     {
+      "cluster": 8,
+      "lat": 15.8173,
+      "lng": 74.5238,
+      "count": 3928
+     },
+     {
+      "cluster": 1,
+      "lat": 13.287,
+      "lng": 77.065,
+      "count": 2824
+     },
+     {
+      "cluster": 6,
+      "lat": 16.8613,
+      "lng": 75.6961,
+      "count": 2362
+     },
+     {
+      "cluster": 2,
+      "lat": 12.3172,
+      "lng": 76.678,
+      "count": 2300
+     },
+     {
+      "cluster": 11,
+      "lat": 12.8925,
+      "lng": 74.855,
+      "count": 2014
+     },
+     {
+      "cluster": 4,
+      "lat": 15.0784,
+      "lng": 76.9392,
+      "count": 1860
+     },
+     {
+      "cluster": 10,
+      "lat": 14.422,
+      "lng": 75.928,
+      "count": 1521
+     },
+     {
+      "cluster": 3,
+      "lat": 16.1889,
+      "lng": 77.3785,
+      "count": 1431
+     },
+     {
+      "cluster": 25,
+      "lat": 17.2797,
+      "lng": 76.7877,
+      "count": 1431
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   }
+  },
+  "crime_trend_over_time": {
+   "supported": true,
+   "template_id": "crime_trend_over_time",
+   "question": "",
+   "lang": "en",
+   "answer": "36 months; latest 2025-12 = 1499, first 2023-01 = 2016.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL time-series",
+    "query": "SELECT substr(event_ts,1,7), COUNT(*) ... GROUP BY month",
+    "params": null,
+    "n": 60003,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "period": "last_year"
+    },
+    "sample_rows": [
+     {
+      "month": "2023-01",
+      "count": 2016
+     },
+     {
+      "month": "2023-02",
+      "count": 1303
+     },
+     {
+      "month": "2023-03",
+      "count": 1518
+     },
+     {
+      "month": "2023-04",
+      "count": 1956
+     },
+     {
+      "month": "2023-05",
+      "count": 1468
+     }
+    ]
+   },
+   "payload": {
+    "series": [
+     {
+      "month": "2023-01",
+      "count": 2016
+     },
+     {
+      "month": "2023-02",
+      "count": 1303
+     },
+     {
+      "month": "2023-03",
+      "count": 1518
+     },
+     {
+      "month": "2023-04",
+      "count": 1956
+     },
+     {
+      "month": "2023-05",
+      "count": 1468
+     },
+     {
+      "month": "2023-06",
+      "count": 1439
+     },
+     {
+      "month": "2023-07",
+      "count": 1423
+     },
+     {
+      "month": "2023-08",
+      "count": 1518
+     },
+     {
+      "month": "2023-09",
+      "count": 1426
+     },
+     {
+      "month": "2023-10",
+      "count": 2406
+     },
+     {
+      "month": "2023-11",
+      "count": 1905
+     },
+     {
+      "month": "2023-12",
+      "count": 1483
+     },
+     {
+      "month": "2024-01",
+      "count": 1907
+     },
+     {
+      "month": "2024-02",
+      "count": 1353
+     },
+     {
+      "month": "2024-03",
+      "count": 1479
+     },
+     {
+      "month": "2024-04",
+      "count": 1894
+     },
+     {
+      "month": "2024-05",
+      "count": 1462
+     },
+     {
+      "month": "2024-06",
+      "count": 1377
+     },
+     {
+      "month": "2024-07",
+      "count": 1497
+     },
+     {
+      "month": "2024-08",
+      "count": 1517
+     },
+     {
+      "month": "2024-09",
+      "count": 1546
+     },
+     {
+      "month": "2024-10",
+      "count": 2476
+     },
+     {
+      "month": "2024-11",
+      "count": 1834
+     },
+     {
+      "month": "2024-12",
+      "count": 1511
+     },
+     {
+      "month": "2025-01",
+      "count": 2023
+     },
+     {
+      "month": "2025-02",
+      "count": 1308
+     },
+     {
+      "month": "2025-03",
+      "count": 1505
+     },
+     {
+      "month": "2025-04",
+      "count": 2028
+     },
+     {
+      "month": "2025-05",
+      "count": 1509
+     },
+     {
+      "month": "2025-06",
+      "count": 1419
+     },
+     {
+      "month": "2025-07",
+      "count": 1546
+     },
+     {
+      "month": "2025-08",
+      "count": 1475
+     },
+     {
+      "month": "2025-09",
+      "count": 1495
+     },
+     {
+      "month": "2025-10",
+      "count": 2537
+     },
+     {
+      "month": "2025-11",
+      "count": 1945
+     },
+     {
+      "month": "2025-12",
+      "count": 1499
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "emerging_trend_alert": {
+   "supported": true,
+   "template_id": "emerging_trend_alert",
+   "question": "",
+   "lang": "en",
+   "answer": "2 emerging spike(s); top: 410/11 z=3.68.",
+   "confidence": 0.6,
+   "confidence_band": "medium",
+   "confidence_reasons": [
+    "small sample (n=2)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "statistical anomaly (z-score)",
+    "query": "monthly counts vs per-series baseline (mean + k*std)",
+    "params": null,
+    "n": 2,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "district_id": 410,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 10,
+      "baseline_mean": 3.7,
+      "z_score": 3.68,
+      "severity": "red"
+     },
+     {
+      "district_id": 415,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 12,
+      "baseline_mean": 6.3,
+      "z_score": 2.34,
+      "severity": "amber"
+     }
+    ]
+   },
+   "payload": {
+    "alerts": [
+     {
+      "district_id": 410,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 10,
+      "baseline_mean": 3.7,
+      "z_score": 3.68,
+      "severity": "red"
+     },
+     {
+      "district_id": 415,
+      "category_id": 11,
+      "month": "2025-12",
+      "current": 12,
+      "baseline_mean": 6.3,
+      "z_score": 2.34,
+      "severity": "amber"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "annotate",
+    "reasons": [
+     "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
+    ],
+    "blocked": false
+   }
+  },
+  "top_sections_by_station": {
+   "supported": true,
+   "template_id": "top_sections_by_station",
+   "question": "",
+   "lang": "en",
+   "answer": "Top section: IPC 379 (Theft), 19205 FIRs.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=10)"
+   ],
+   "caveats": [],
+   "provenance": {
+    "method": "ZCQL JOIN + GROUP BY",
+    "query": "SELECT sec.statute, sec.code, sec.title, COUNT(*) n FROM fir f JOIN fir_section fs ON fs.fir_id=f.fir_id JOIN master_statute_section sec ON sec.section_id=fs.section_id WHERE 1=1 GROUP BY sec.section_id ORDER BY n DESC LIMIT 10",
+    "params": [],
+    "n": 10,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)",
+     "fir_section <- ActSectionAssociation JOIN CaseMaster",
+     "master_statute_section <- supp_statute (IPC<->BNS supplement)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "statute": "IPC",
+      "code": "379",
+      "title": "Theft",
+      "n": 19205
+     },
+     {
+      "statute": "IPC",
+      "code": "323",
+      "title": "Voluntarily causing hurt",
+      "n": 12274
+     },
+     {
+      "statute": "IPC",
+      "code": "504",
+      "title": "Intentional insult / provoke breach",
+      "n": 12055
+     },
+     {
+      "statute": "ITA",
+      "code": "66D",
+      "title": "Cheating by personation (IT Act)",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "n": 9951
+     }
+    ]
+   },
+   "payload": {
+    "sections": [
+     {
+      "statute": "IPC",
+      "code": "379",
+      "title": "Theft",
+      "n": 19205
+     },
+     {
+      "statute": "IPC",
+      "code": "323",
+      "title": "Voluntarily causing hurt",
+      "n": 12274
+     },
+     {
+      "statute": "IPC",
+      "code": "504",
+      "title": "Intentional insult / provoke breach",
+      "n": 12055
+     },
+     {
+      "statute": "ITA",
+      "code": "66D",
+      "title": "Cheating by personation (IT Act)",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "420",
+      "title": "Cheating",
+      "n": 9951
+     },
+     {
+      "statute": "IPC",
+      "code": "392",
+      "title": "Robbery",
+      "n": 9544
+     },
+     {
+      "statute": "IPC",
+      "code": "506",
+      "title": "Criminal intimidation",
+      "n": 8900
+     },
+     {
+      "statute": "IPC",
+      "code": "324",
+      "title": "Hurt by dangerous weapon",
+      "n": 6787
+     },
+     {
+      "statute": "IPC",
+      "code": "356",
+      "title": "Assault in attempt to commit theft",
+      "n": 6415
+     },
+     {
+      "statute": "IPC",
+      "code": "406",
+      "title": "Criminal breach of trust",
+      "n": 5862
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "co_offender_network": {
+   "supported": true,
+   "template_id": "co_offender_network",
+   "question": "",
+   "lang": "en",
+   "answer": "Network around TID002251: 24 people, 53 links.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=24)",
+    "computed in app layer (no native GIS/graph in Data Store)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "app-layer graph (networkx)",
+    "query": "ego-network(radius=1) around TID002251 over link_edge",
+    "params": null,
+    "n": 24,
+    "lineage": [
+     "link_edge <- Accused co-occurrence + ArrestSurrender + shared phone (accused_extension)"
+    ],
+    "resolved_slots": {
+     "person": "TID002251"
+    },
+    "sample_rows": [
+     {
+      "id": "TID013481",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     }
+    ]
+   },
+   "payload": {
+    "center": "TID002251",
+    "radius": 1,
+    "found": true,
+    "nodes": [
+     {
+      "id": "TID013481",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID002582",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID002251",
+      "is_center": true,
+      "degree": 23
+     },
+     {
+      "id": "TID002391",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID010567",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID013465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID004641",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID000429",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID014033",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID004264",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID004628",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID001939",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016151",
+      "is_center": false,
+      "degree": 4
+     },
+     {
+      "id": "TID006622",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID012092",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID017953",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID002899",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID014645",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID000898",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID007107",
+      "is_center": false,
+      "degree": 2
+     }
+    ],
+    "edges": [
+     {
+      "source": "TID013481",
+      "target": "TID000429",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID013481",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID016465",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002251",
+      "weight": 3.8,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID000898",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002391",
+      "weight": 1.4,
+      "types": [
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004264",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004628",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID006622",
+      "weight": 1.6,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID012478",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004717",
+      "target": "TID002251",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004717",
+      "target": "TID001939",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002582",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002391",
+      "weight": 4.4,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004264",
+      "weight": 6.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004628",
+      "weight": 5.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID000898",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID006622",
+      "weight": 3.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID007107",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID001939",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID000429",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID012092",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID014645",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID016151",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID014033",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID013465",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID010567",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID017953",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID016151",
+      "weight": 1.6,
+      "types": [
+       "kinship",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID004264",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID004628",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID006622",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002391",
+      "target": "TID000898",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID002899",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID004628",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID016151",
+      "weight": 1,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID004264",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004641",
+      "target": "TID006622",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002899",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID004628",
+      "weight": 2.6,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID006622",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID006622",
+      "weight": 3.6,
+      "types": [
+       "co_accused",
+       "co_location",
+       "kinship"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004628",
+      "target": "TID000898",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002899",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     }
+    ],
+    "n_nodes": 24,
+    "n_edges": 53
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
+  },
+  "mo_across_jurisdictions": {
+   "supported": true,
+   "template_id": "mo_across_jurisdictions",
+   "question": "",
+   "lang": "en",
+   "answer": "6 MO pattern(s) across jurisdictions.",
+   "confidence": 0.6,
+   "confidence_band": "medium",
+   "confidence_reasons": [
+    "small sample (n=6)"
+   ],
+   "caveats": [
+    "Small sample — interpret with caution."
+   ],
+   "provenance": {
+    "method": "ZCQL MO grouping across jurisdictions",
+    "query": "SELECT mo_text, COUNT(*) n, GROUP_CONCAT(DISTINCT district_id) districts FROM fir WHERE mo_text != '' GROUP BY mo_text ORDER BY n DESC LIMIT 10",
+    "params": [],
+    "n": 6,
+    "lineage": [
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "mo_text": "two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride",
+      "n": 5470,
+      "districts": "401,413,412,414,410,404,409,408,415,416,407,402,403,411,406,405,417"
+     },
+     {
+      "mo_text": "OTP / impersonation of bank or delivery agent",
+      "n": 5040,
+      "districts": "404,401,412,417,407,406,416,415,414,413,408,409,403,405,402,410,411"
+     },
+     {
+      "mo_text": "master-key / lever on parked two-wheelers near markets",
+      "n": 4594,
+      "districts": "402,404,407,401,413,415,403,412,411,406,408,416,417,414,409,405,410"
+     },
+     {
+      "mo_text": "targets locked houses during festival travel, entry via rear door",
+      "n": 4202,
+      "districts": "407,406,401,408,412,410,405,414,402,417,404,415,416,403,413,409,411"
+     },
+     {
+      "mo_text": "armed, intercepts on isolated stretch after dark",
+      "n": 2670,
+      "districts": "401,410,409,413,414,412,416,415,407,408,403,404,406,411,417,405,402"
+     }
+    ]
+   },
+   "payload": {
+    "mo_clusters": [
+     {
+      "mo_text": "two-wheeler borne, targets lone pedestrians wearing gold, snatch-and-ride",
+      "n": 5470,
+      "districts": "401,413,412,414,410,404,409,408,415,416,407,402,403,411,406,405,417"
+     },
+     {
+      "mo_text": "OTP / impersonation of bank or delivery agent",
+      "n": 5040,
+      "districts": "404,401,412,417,407,406,416,415,414,413,408,409,403,405,402,410,411"
+     },
+     {
+      "mo_text": "master-key / lever on parked two-wheelers near markets",
+      "n": 4594,
+      "districts": "402,404,407,401,413,415,403,412,411,406,408,416,417,414,409,405,410"
+     },
+     {
+      "mo_text": "targets locked houses during festival travel, entry via rear door",
+      "n": 4202,
+      "districts": "407,406,401,408,412,410,405,414,402,417,404,415,416,403,413,409,411"
+     },
+     {
+      "mo_text": "armed, intercepts on isolated stretch after dark",
+      "n": 2670,
+      "districts": "401,410,409,413,414,412,416,415,407,408,403,404,406,411,417,405,402"
+     },
+     {
+      "mo_text": "peddling near transport hubs",
+      "n": 2305,
+      "districts": "413,407,415,401,412,408,402,405,417,410,411,416,406,404,403,414,409"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "blocked": false
+   }
+  },
+  "repeat_offender_profile": {
+   "supported": true,
+   "template_id": "repeat_offender_profile",
+   "question": "",
+   "lang": "en",
+   "answer": "50 record(s) for 'Chandru Jadhav'.",
+   "confidence": 1,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "provenance": {
+    "method": "ZCQL person history",
+    "query": "SELECT f.fir_id, f.event_ts, f.category_id, f.district_id, p.role FROM person_raw p JOIN fir f ON f.fir_id=p.fir_id WHERE p.name LIKE ? ORDER BY f.event_ts DESC LIMIT 50",
+    "params": [
+     "%Chandru Jadhav%"
+    ],
+    "n": 50,
+    "lineage": [
+     "person_raw <- Accused(+extension) UNION Victim UNION ComplainantDetails",
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "person": "Chandru Jadhav"
+    },
+    "sample_rows": [
+     {
+      "fir_id": "104120088202500400",
+      "event_ts": "2025-12-30 13:34:00",
+      "category_id": 5,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104060047202500197",
+      "event_ts": "2025-12-24 12:09:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104130092202500191",
+      "event_ts": "2025-12-12 10:37:00",
+      "category_id": 11,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "complainant"
+     }
+    ]
+   },
+   "payload": {
+    "person": "Chandru Jadhav",
+    "history": [
+     {
+      "fir_id": "104120088202500400",
+      "event_ts": "2025-12-30 13:34:00",
+      "category_id": 5,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104060047202500197",
+      "event_ts": "2025-12-24 12:09:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104130092202500191",
+      "event_ts": "2025-12-12 10:37:00",
+      "category_id": 11,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104040037202500189",
+      "event_ts": "2025-12-08 18:52:00",
+      "category_id": 3,
+      "district_id": 404,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010012202500144",
+      "event_ts": "2025-12-08 12:02:00",
+      "category_id": 7,
+      "district_id": 401,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104140098202500240",
+      "event_ts": "2025-12-06 16:33:00",
+      "category_id": 11,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104100076202500068",
+      "event_ts": "2025-12-04 14:57:00",
+      "category_id": 7,
+      "district_id": 410,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104160110202500332",
+      "event_ts": "2025-12-03 06:25:00",
+      "category_id": 8,
+      "district_id": 416,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104160110202500332",
+      "event_ts": "2025-12-03 06:25:00",
+      "category_id": 8,
+      "district_id": 416,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104170115202500124",
+      "event_ts": "2025-11-22 09:53:00",
+      "category_id": 10,
+      "district_id": 417,
+      "role": "co_accused"
+     },
+     {
+      "fir_id": "104060047202500116",
+      "event_ts": "2025-11-16 12:54:00",
+      "category_id": 7,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104070051202500103",
+      "event_ts": "2025-11-14 09:53:00",
+      "category_id": 11,
+      "district_id": 407,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104140099202500135",
+      "event_ts": "2025-11-12 19:08:00",
+      "category_id": 3,
+      "district_id": 414,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104140099202500135",
+      "event_ts": "2025-11-12 19:08:00",
+      "category_id": 3,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104060046202500227",
+      "event_ts": "2025-11-09 18:07:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104060046202500227",
+      "event_ts": "2025-11-09 18:07:00",
+      "category_id": 3,
+      "district_id": 406,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010005202500075",
+      "event_ts": "2025-11-08 14:10:00",
+      "category_id": 13,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010005202500075",
+      "event_ts": "2025-11-08 14:10:00",
+      "category_id": 13,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104170115202500029",
+      "event_ts": "2025-11-05 17:57:00",
+      "category_id": 5,
+      "district_id": 417,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104170115202500029",
+      "event_ts": "2025-11-05 17:57:00",
+      "category_id": 5,
+      "district_id": 417,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010013202500148",
+      "event_ts": "2025-10-31 12:36:00",
+      "category_id": 3,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010013202500148",
+      "event_ts": "2025-10-31 12:36:00",
+      "category_id": 3,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010010202500299",
+      "event_ts": "2025-10-30 20:58:00",
+      "category_id": 8,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010010202500299",
+      "event_ts": "2025-10-30 20:58:00",
+      "category_id": 8,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110080202500208",
+      "event_ts": "2025-10-27 07:38:00",
+      "category_id": 15,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110080202500208",
+      "event_ts": "2025-10-27 07:38:00",
+      "category_id": 15,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104010004202500307",
+      "event_ts": "2025-10-25 21:43:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010004202500307",
+      "event_ts": "2025-10-25 21:43:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104050042202500019",
+      "event_ts": "2025-10-22 15:03:00",
+      "category_id": 7,
+      "district_id": 405,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104050042202500019",
+      "event_ts": "2025-10-22 15:03:00",
+      "category_id": 7,
+      "district_id": 405,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110079202500035",
+      "event_ts": "2025-10-19 21:18:00",
+      "category_id": 7,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110079202500035",
+      "event_ts": "2025-10-19 21:18:00",
+      "category_id": 7,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104110080202500237",
+      "event_ts": "2025-10-08 23:57:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104110080202500237",
+      "event_ts": "2025-10-08 23:57:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104100074202500133",
+      "event_ts": "2025-10-08 08:40:00",
+      "category_id": 5,
+      "district_id": 410,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104100074202500133",
+      "event_ts": "2025-10-08 08:40:00",
+      "category_id": 5,
+      "district_id": 410,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104130091202500035",
+      "event_ts": "2025-10-08 06:04:00",
+      "category_id": 9,
+      "district_id": 413,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104010021202500177",
+      "event_ts": "2025-10-07 10:47:00",
+      "category_id": 4,
+      "district_id": 401,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104120084202500357",
+      "event_ts": "2025-10-05 01:34:00",
+      "category_id": 1,
+      "district_id": 412,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104110080202500236",
+      "event_ts": "2025-10-05 00:05:00",
+      "category_id": 6,
+      "district_id": 411,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104070053202500177",
+      "event_ts": "2025-09-29 14:38:00",
+      "category_id": 6,
+      "district_id": 407,
+      "role": "offender"
+     },
+     {
+      "fir_id": "104010014202500041",
+      "event_ts": "2025-09-19 13:48:00",
+      "category_id": 10,
+      "district_id": 401,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104010014202500041",
+      "event_ts": "2025-09-19 13:48:00",
+      "category_id": 10,
+      "district_id": 401,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104060046202500146",
+      "event_ts": "2025-09-17 14:57:00",
+      "category_id": 10,
+      "district_id": 406,
+      "role": "offender"
+     },
+     {
+      "fir_id": "804100074202500003",
+      "event_ts": "2025-09-07 20:18:00",
+      "category_id": 3,
+      "district_id": 410,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104160112202500208",
+      "event_ts": "2025-09-06 16:50:00",
+      "category_id": 12,
+      "district_id": 416,
+      "role": "victim"
+     },
+     {
+      "fir_id": "104160112202500208",
+      "event_ts": "2025-09-06 16:50:00",
+      "category_id": 12,
+      "district_id": 416,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "104140099202500229",
+      "event_ts": "2025-09-03 01:42:00",
+      "category_id": 11,
+      "district_id": 414,
+      "role": "complainant"
+     },
+     {
+      "fir_id": "304010016202500003",
+      "event_ts": "2025-08-31 06:10:00",
+      "category_id": 1,
+      "district_id": 401,
+      "role": "victim"
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
+  },
+  "io_workload": {
+   "supported": true,
+   "template_id": "io_workload",
+   "question": "",
+   "lang": "en",
+   "answer": "15 investigating officers; heaviest load: Venkatesh Shetty (Tilakwadi Police Station) with 218 arrests handled and 574 chargesheets filed.",
+   "confidence": 0.85,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "modest sample (n=15)"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.",
+    "Workload support only - NOT a performance ranking; no outcome rates are computed."
+   ],
+   "provenance": {
+    "method": "official Employee/IOID workload aggregate",
+    "query": "SELECT e.EmployeeID, e.FirstName AS io_name, e.KGID, u.UnitName AS station, d.DistrictName AS district, (SELECT COUNT(*) FROM ArrestSurrender ar WHERE ar.IOID = e.EmployeeID) AS arrests_handled, (SELECT COUNT(*) FROM ChargesheetDetails cs WHERE cs.PolicePersonID = e.EmployeeID) AS chargesheets_filed, (SELECT COUNT(*) FROM CaseMaster cm WHERE cm.PoliceStationID = e.UnitID AND cm.CaseStatusID = 1) AS open_cases_at_station FROM Employee e JOIN Unit u ON u.UnitID = e.UnitID JOIN District d ON d.DistrictID = e.DistrictID WHERE e.DesignationID = 5 ORDER BY (arrests_handled + chargesheets_filed) DESC LIMIT 15",
+    "params": [],
+    "n": 15,
+    "lineage": [
+     "reads official Employee/ArrestSurrender.IOID/ChargesheetDetails directly"
+    ],
+    "resolved_slots": {},
+    "sample_rows": [
+     {
+      "EmployeeID": 653,
+      "io_name": "Venkatesh Shetty",
+      "KGID": "K0000653",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 218,
+      "chargesheets_filed": 574,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 652,
+      "io_name": "Mahadevi Kulkarni",
+      "KGID": "K0000652",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 186,
+      "chargesheets_filed": 533,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 68,
+      "io_name": "Prakash Patil",
+      "KGID": "K0000068",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 193,
+      "chargesheets_filed": 458,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 270,
+      "io_name": "Basavaraj Reddy",
+      "KGID": "K0000270",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 155,
+      "chargesheets_filed": 432,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 15,
+      "io_name": "Girish Shetty",
+      "KGID": "K0000015",
+      "station": "Cubbon Park Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 144,
+      "chargesheets_filed": 419,
+      "open_cases_at_station": 322
+     }
+    ]
+   },
+   "payload": {
+    "officers": [
+     {
+      "EmployeeID": 653,
+      "io_name": "Venkatesh Shetty",
+      "KGID": "K0000653",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 218,
+      "chargesheets_filed": 574,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 652,
+      "io_name": "Mahadevi Kulkarni",
+      "KGID": "K0000652",
+      "station": "Tilakwadi Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 186,
+      "chargesheets_filed": 533,
+      "open_cases_at_station": 431
+     },
+     {
+      "EmployeeID": 68,
+      "io_name": "Prakash Patil",
+      "KGID": "K0000068",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 193,
+      "chargesheets_filed": 458,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 270,
+      "io_name": "Basavaraj Reddy",
+      "KGID": "K0000270",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 155,
+      "chargesheets_filed": 432,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 15,
+      "io_name": "Girish Shetty",
+      "KGID": "K0000015",
+      "station": "Cubbon Park Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 144,
+      "chargesheets_filed": 419,
+      "open_cases_at_station": 322
+     },
+     {
+      "EmployeeID": 67,
+      "io_name": "Mahadeva Shetty",
+      "KGID": "K0000067",
+      "station": "Whitefield Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 175,
+      "chargesheets_filed": 388,
+      "open_cases_at_station": 311
+     },
+     {
+      "EmployeeID": 36,
+      "io_name": "Yogesh Acharya",
+      "KGID": "K0000036",
+      "station": "Commercial Street Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 155,
+      "chargesheets_filed": 401,
+      "open_cases_at_station": 303
+     },
+     {
+      "EmployeeID": 35,
+      "io_name": "Anand Swamy",
+      "KGID": "K0000035",
+      "station": "Commercial Street Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 165,
+      "chargesheets_filed": 384,
+      "open_cases_at_station": 303
+     },
+     {
+      "EmployeeID": 843,
+      "io_name": "Chandru Acharya",
+      "KGID": "K0000843",
+      "station": "Ballari Extension Police Station",
+      "district": "Ballari",
+      "arrests_handled": 159,
+      "chargesheets_filed": 386,
+      "open_cases_at_station": 309
+     },
+     {
+      "EmployeeID": 111,
+      "io_name": "Suresh Patil",
+      "KGID": "K0000111",
+      "station": "Yeshwanthpur Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 154,
+      "chargesheets_filed": 387,
+      "open_cases_at_station": 316
+     },
+     {
+      "EmployeeID": 842,
+      "io_name": "Kavya Hegde",
+      "KGID": "K0000842",
+      "station": "Ballari Extension Police Station",
+      "district": "Ballari",
+      "arrests_handled": 147,
+      "chargesheets_filed": 393,
+      "open_cases_at_station": 309
+     },
+     {
+      "EmployeeID": 89,
+      "io_name": "Roopa Kulkarni",
+      "KGID": "K0000089",
+      "station": "Banashankari Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 148,
+      "chargesheets_filed": 384,
+      "open_cases_at_station": 351
+     },
+     {
+      "EmployeeID": 90,
+      "io_name": "Vidya Bhat",
+      "KGID": "K0000090",
+      "station": "Banashankari Police Station",
+      "district": "Bengaluru Urban",
+      "arrests_handled": 143,
+      "chargesheets_filed": 381,
+      "open_cases_at_station": 351
+     },
+     {
+      "EmployeeID": 269,
+      "io_name": "Venkatesh Poojary",
+      "KGID": "K0000269",
+      "station": "Tumakuru Rural Police Station",
+      "district": "Tumakuru",
+      "arrests_handled": 129,
+      "chargesheets_filed": 393,
+      "open_cases_at_station": 325
+     },
+     {
+      "EmployeeID": 642,
+      "io_name": "Chandru Reddy",
+      "KGID": "K0000642",
+      "station": "Belagavi Rural Police Station",
+      "district": "Belagavi",
+      "arrests_handled": 154,
+      "chargesheets_filed": 363,
+      "open_cases_at_station": 455
+     }
+    ],
+    "framing": "Workload support for allocation decisions - NOT officer performance measurement; no outcome rates are computed."
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "human_confirm",
+    "reasons": [
+     "Officer-level rows are WORKLOAD support for allocation only - not a performance ranking; no outcome rates are computed. Human confirmation required before any staffing action."
+    ],
+    "blocked": false
+   },
+   "requires_human_confirmation": true
   }
  }
 }

@@ -12,24 +12,41 @@ mkdir -p "$MODELS"
 echo "Baking models [$ROLES] into $MODELS"
 
 if [[ " $ROLES " == *" mt "* ]]; then
-  echo "== MT: IndicTrans2 distilled (ungated BPCC dist tarballs, CT2-ready) =="
+  echo "== MT: IndicTrans2 distilled (BPCC dist tarballs, CT2-ready; HF auth required since 2026-07) =="
   cd "$MODELS"
+  auth=()
+  [[ -n "${HF_TOKEN:-}" ]] && auth=(--header="Authorization: Bearer ${HF_TOKEN}")
   for pair in en-indic indic-en; do
-    wget -q "https://huggingface.co/datasets/ai4bharat/BPCC/resolve/main/additional/${pair}-dist.tar.gz"
+    wget -q "${auth[@]}" "https://huggingface.co/datasets/ai4bharat/BPCC/resolve/main/additional/${pair}-dist.tar.gz"
     tar -xzf "${pair}-dist.tar.gz"
     rm -f "${pair}-dist.tar.gz"
+    # Keep ONLY the int8 CT2 checkpoint (with its vocab/), at the exact path backends/real.py
+    # expects (/models/<pair>). The tarball also ships a fairseq .pt (~2.6 GB) and an fp16 CT2
+    # dir (~0.4 GB) we never serve — deleting them here is what keeps the image ~1 GB not ~7.
+    mv "${pair}-dist/ct2_int8_model" "${pair}"
+    # the tarballs are ASYMMETRIC: indic-en's int8 dir contains vocab/, en-indic's SPM files
+    # ship only inside fairseq_model/vocab — rescue them before the fairseq dir is deleted
+    [[ -d "${pair}/vocab" ]] || mv "${pair}-dist/fairseq_model/vocab" "${pair}/vocab"
+    rm -rf "${pair}-dist"
+    [[ -f "${pair}/model.bin" && -f "${pair}/vocab/model.SRC" && -f "${pair}/vocab/model.TGT" ]] \
+      || { echo "!! ${pair}: unexpected tarball layout (missing model.bin or SPM vocab)"; exit 1; }
   done
-  echo "  NOTE: each tarball extracts a dir containing a fairseq model + CT2 dir(s) + vocab/."
-  echo "  Point KANNADA_MT_EN_INDIC_DIR / KANNADA_MT_INDIC_EN_DIR at the CT2 checkpoint dir"
-  echo "  (the one with model.bin + a vocab/ holding model.SRC & model.TGT). Delete the"
-  echo "  fairseq .pt and any fp32 CT2 dir to shrink the image."
 fi
 
 if [[ " $ROLES " == *" asr "* ]]; then
   echo "== ASR: vasista22/whisper-kannada-small -> CTranslate2 int8 =="
+  # the repo predates consolidated tokenizer.json (slow-tokenizer files only), so don't
+  # --copy_files it; synthesize it from the slow tokenizer afterwards (faster-whisper needs it)
   ct2-transformers-converter --model vasista22/whisper-kannada-small \
     --output_dir "$MODELS/whisper-kannada-small-ct2" \
-    --copy_files tokenizer.json preprocessor_config.json --quantization int8
+    --copy_files preprocessor_config.json --quantization int8
+  python - "$MODELS/whisper-kannada-small-ct2" <<'PY'
+import sys
+from transformers import AutoTokenizer
+AutoTokenizer.from_pretrained("vasista22/whisper-kannada-small").save_pretrained(sys.argv[1])
+PY
+  [[ -f "$MODELS/whisper-kannada-small-ct2/tokenizer.json" ]] \
+    || { echo "!! asr: tokenizer.json was not produced"; exit 1; }
 fi
 
 if [[ " $ROLES " == *" tts "* ]]; then

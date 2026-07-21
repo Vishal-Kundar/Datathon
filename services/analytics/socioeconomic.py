@@ -87,12 +87,12 @@ def main():
     args = ap.parse_args()
     ds = dbmod.DataStore(args.db)
     print("== Correlation: property-crime rate vs youth unemployment (per 100k) ==")
-    for cat in ["CAT-CHAIN", "CAT-BURGL", None]:
+    for cat in [4, 6, None]:  # 4=Chain snatching, 6=House burglary (CrimeSubHeadID)
         c = correlate(ds, cat, "youth_unemployment_pct")
         print(f"  {str(cat):12s} pearson_r={c['pearson_r']:+.3f}  ({c['interpretation']})")
     print("\n== Resource load: most-overloaded stations (cases/officer) ==")
     for r in resource_load(ds)[:8]:
-        print(f"  {r['station']:20s} {r['district_id']:6s} cases={r['cases']:<5} "
+        print(f"  {r['station']:20s} {r['district_id']!s:6s} cases={r['cases']:<5} "
               f"officers={r['current_strength']:<4} per_officer={r['cases_per_officer']}")
     ds.close()
 

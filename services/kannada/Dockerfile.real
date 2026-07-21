@@ -4,13 +4,35 @@
 # (int8 everywhere), 10s startup window (models lazy-load in a background thread, see app.py),
 # no persistent FS (models BAKED in here, HF_HUB_OFFLINE=1 at runtime).
 #
+# TWO-STAGE: the `modelbake` stage carries the fat conversion toolchain (torch, transformers,
+# ctranslate2's converter — needed to BUILD asr/tts model artifacts), and the runtime stage
+# copies only the finished /models over lean, role-aware deps. MT-only runtime ≈ 1.9 GB
+# (vs 15.7 GB when everything rode along — measured 2026-07-09).
+#
 # Build ONE service's lean image by baking only its roles:
 #   docker buildx build --platform linux/amd64 -f Dockerfile.real \
-#     --build-arg ROLES="mt ner" --secret id=hf,env=HF_TOKEN -t kannada-mt-ner:latest --load .
-#   (ROLES subset of: mt asr tts ner ; HF_TOKEN needed only when baking ner)
+#     --build-arg ROLES="mt" --secret id=hf,env=HF_TOKEN -t kannada-mt:latest --load .
+#   (HF_TOKEN: HuggingFace requires auth for the BPCC tarballs since 2026-07, and for gated ner)
 #
-# Recommended split (<=5 AppSail services/project): [mt ner] + [asr] + [tts].
+# Recommended split (<=5 AppSail services/project): [mt] + [asr] + [tts].
 
+# ---------------------------------------------------------------------------- model bake
+FROM python:3.11-slim AS modelbake
+
+ARG ROLES="mt asr tts ner"
+RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+# conversion toolchain (build-time only; never ships): torch+transformers for the whisper CT2
+# conversion and the VITS save; harmless surplus for mt (which only needs wget+tar)
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install "transformers>=4.38,<5" "ctranslate2>=4.5.0" sentencepiece "numpy<2" protobuf
+
+COPY scripts/ scripts/
+RUN --mount=type=secret,id=hf \
+    bash -c 'export HF_TOKEN=$(cat /run/secrets/hf 2>/dev/null || true); \
+             HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 MODELS=/models bash scripts/fetch_models.sh '"$ROLES"
+
+# ---------------------------------------------------------------------------- runtime
 FROM python:3.11-slim
 
 ARG ROLES="mt asr tts ner"
@@ -21,25 +43,30 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
 
 WORKDIR /app
 
-# build-essential: IndicTransToolkit is Cython-compiled; libsndfile/ffmpeg: audio for ASR/TTS
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential wget ca-certificates libsndfile1 ffmpeg \
+# audio libs (libsndfile/ffmpeg) only for roles that touch audio
+RUN apt-get update \
+    && case " $ROLES " in *" asr "*|*" tts "*) \
+         apt-get install -y --no-install-recommends libsndfile1 ffmpeg;; esac \
     && rm -rf /var/lib/apt/lists/*
 
-# CPU-only torch wheel first (smaller, no CUDA), then the rest
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
-COPY requirements-real.txt .
-RUN pip install -r requirements-real.txt
+# CPU-only torch wheel — ONLY for roles that need it at RUNTIME (TTS VITS; NER torch fallback)
+RUN case " $ROLES " in *" tts "*|*" ner "*) \
+      pip install torch --index-url https://download.pytorch.org/whl/cpu;; esac
 
+COPY requirements-base.txt requirements-mt.txt requirements-asr.txt \
+     requirements-tts.txt requirements-ner.txt ./
+# build-essential (IndicTransToolkit is Cython-compiled) lives and dies inside this one layer
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+    && pip install -r requirements-base.txt \
+    && case " $ROLES " in *" mt "*)  pip install -r requirements-mt.txt;;  esac \
+    && case " $ROLES " in *" asr "*) pip install -r requirements-asr.txt;; esac \
+    && case " $ROLES " in *" tts "*) pip install -r requirements-tts.txt;; esac \
+    && case " $ROLES " in *" ner "*) pip install -r requirements-ner.txt;; esac \
+    && apt-get purge -y build-essential && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=modelbake /models /models
 COPY . .
-
-# Bake the selected models into the image. HF_TOKEN provided as a build secret (for gated NER).
-RUN --mount=type=secret,id=hf \
-    bash -c 'export HF_TOKEN=$(cat /run/secrets/hf 2>/dev/null || true); \
-             HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 MODELS=/models bash scripts/fetch_models.sh '"$ROLES"
-
-# slim the image after baking (build tools no longer needed at runtime)
-RUN apt-get purge -y build-essential && apt-get autoremove -y
 
 EXPOSE 9000
 CMD ["python", "-u", "app.py"]

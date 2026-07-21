@@ -22,12 +22,15 @@ OUT = os.path.join(_HERE, "..", "..", "web", "public", "demo_cache.json")
 DEMO_QUESTIONS = [
     "show chain snatching hotspots in Mysuru last quarter",
     "trend of cybercrime in Bengaluru over the last year",
-    "show the network around TID002350",
+    "show the network around TID002251",
     "which stations are overloaded in Bengaluru",
     "what is the BNS equivalent of IPC 420",
     "correlate property crime with youth unemployment across districts",
     "how many thefts in Bengaluru last month",
     "where is chain snatching spiking right now",
+    "chargesheet rate by district",            # official cstype A/B/C funnel
+    "show me FIR 104010010202500001",          # CrimeNo lookup (official id parsed live)
+    "caste breakdown of NDPS accused in Kalaburagi",   # Fairness Guard suppression (official column)
     "show crime in Bangalore",                 # disambiguation
     "will Ramesh commit a crime next week",    # out of scope
 ]
@@ -53,9 +56,16 @@ def main():
                  + dt.timedelta(days=40)).strftime("%Y-%m-%d") if cp0.get("found") else None
         copilot = ow.chargesheet_copilot(ctx, row["best_name"], as_of=as_of, canonical_id=row["canonical_id"])
 
+    feed = ds.query(
+        "SELECT f.fir_id, f.registered_ts, c.name AS category, d.name AS district, s.name AS station "
+        "FROM fir f JOIN master_crime_category c ON c.category_id = f.category_id "
+        "JOIN master_district d ON d.district_id = f.district_id "
+        "JOIN master_police_station s ON s.station_id = f.station_id "
+        "ORDER BY f.registered_ts DESC LIMIT 30")
     cache = {
         "generated_for": "Pratibimba Nyaya demo (network-optional fallback)",
         "health": {"status": "ok", "router": "demo-cache"},
+        "feed": feed,
         "ask": ask,
         "copilot_examples": {row["best_name"]: copilot} if copilot else {},
         "absconder": {"Bengaluru Urban": ow.absconder_brief(ctx, "Bengaluru Urban")},

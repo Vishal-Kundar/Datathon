@@ -35,26 +35,40 @@ ZCQL_PAGE = 300       # ZCQL hard per-SELECT row cap == our page size
 # past ZCQL's 20-column cap. These mirror data-generator/generator.py write() field order, so the
 # snapshot SQLite is the exact schema the engine already runs on locally.
 TABLE_COLUMNS: Dict[str, List[str]] = {
-    "master_district": ["district_id", "name", "region", "police_range", "centroid_lat", "centroid_lng"],
-    "master_socioeconomic": ["district_id", "population", "area_sq_km", "urbanization_pct",
-                             "literacy_pct", "per_capita_income_idx", "youth_unemployment_pct", "population_year"],
-    "master_police_station": ["station_id", "name", "district_id", "lat", "lng",
-                              "jurisdiction_type", "sanctioned_strength", "current_strength"],
-    # 'group' is a ZCQL/SQL reserved word and no template selects it -> omitted from the snapshot.
-    # (Create the Data Store column as `crime_group` if you ever need it; the engine uses id + name.)
-    "master_crime_category": ["category_id", "name", "is_heinous"],
-    "master_statute_section": ["section_id", "statute", "code", "title", "ipc_equivalent",
-                               "bns_equivalent", "cognizable", "limitation_days"],
-    "fir": ["fir_id", "station_id", "district_id", "registered_ts", "event_ts", "category_id",
-            "narrative_text", "narrative_lang", "lat", "lng", "place_text", "mo_text",
-            "status", "disposition", "source_batch", "source_record_id", "data_quality_score", "demo_tag"],
-    "fir_section": ["id", "fir_id", "section_id", "is_primary"],
-    "person_raw": ["raw_person_id", "fir_id", "role", "name", "name_translit", "alias_text",
-                   "dob", "age_stated", "gender", "address_text", "phone_masked", "gov_id_masked",
-                   "occupation", "sensitive_attrs", "source_record_id", "data_quality_score"],
-    "link_edge": ["id", "src_canonical_id", "dst_canonical_id", "edge_type", "weight",
-                  "evidence_fir_ids", "first_seen_ts", "last_seen_ts"],
-    # ER outputs — produced offline (entity_resolution.py --write) and imported into Data Store.
+    "State": ["StateID", "StateName", "NationalityID", "Active"],
+    "District": ["DistrictID", "DistrictName", "StateID", "Active"],
+    "UnitType": ["UnitTypeID", "UnitTypeName", "CityDistState", "Hierarchy", "Active"],
+    "Unit": ["UnitID", "UnitName", "TypeID", "ParentUnit", "NationalityID", "StateID", "DistrictID", "Active"],
+    "Rank": ["RankID", "RankName", "Hierarchy", "Active"],
+    "Designation": ["DesignationID", "DesignationName", "Active", "SortOrder"],
+    "Employee": ["EmployeeID", "DistrictID", "UnitID", "RankID", "DesignationID", "KGID", "FirstName", "EmployeeDOB", "GenderID", "BloodGroupID", "PhysicallyChallenged", "AppointmentDate"],
+    "Court": ["CourtID", "CourtName", "DistrictID", "StateID", "Active"],
+    "CaseCategory": ["CaseCategoryID", "LookupValue"],
+    "GravityOffence": ["GravityOffenceID", "LookupValue"],
+    "CaseStatusMaster": ["CaseStatusID", "CaseStatusName"],
+    "CasteMaster": ["caste_master_id", "caste_master_name"],
+    "ReligionMaster": ["ReligionID", "ReligionName"],
+    "OccupationMaster": ["OccupationID", "OccupationName"],
+    "CrimeHead": ["CrimeHeadID", "CrimeGroupName", "Active"],
+    "CrimeSubHead": ["CrimeSubHeadID", "CrimeHeadID", "CrimeHeadName", "SeqID"],
+    "Act": ["ActCode", "ActDescription", "ShortName", "Active"],
+    "Section": ["ActCode", "SectionCode", "SectionDescription", "Active"],
+    "CrimeHeadActSection": ["CrimeHeadID", "ActCode", "SectionCode"],
+    "CaseMaster": ["CaseMasterID", "CrimeNo", "CaseNo", "CrimeRegisteredDate", "PolicePersonID", "PoliceStationID", "CaseCategoryID", "GravityOffenceID", "CrimeMajorHeadID", "CrimeMinorHeadID", "CaseStatusID", "CourtID", "IncidentFromDate", "IncidentToDate", "InfoReceivedPSDate", "latitude", "longitude", "BriefFacts"],
+    "ComplainantDetails": ["ComplainantID", "CaseMasterID", "ComplainantName", "AgeYear", "OccupationID", "ReligionID", "CasteID", "GenderID"],
+    "Victim": ["VictimMasterID", "CaseMasterID", "VictimName", "AgeYear", "GenderID", "VictimPolice"],
+    "Accused": ["AccusedMasterID", "CaseMasterID", "AccusedName", "AgeYear", "GenderID", "PersonID"],
+    "ActSectionAssociation": ["CaseMasterID", "ActID", "SectionID", "ActOrderID", "SectionOrderID"],
+    "ArrestSurrender": ["ArrestSurrenderID", "CaseMasterID", "ArrestSurrenderTypeID", "ArrestSurrenderDate", "ArrestSurrenderStateId", "ArrestSurrenderDistrictId", "PoliceStationID", "IOID", "CourtID", "AccusedMasterID", "IsAccused", "IsComplainantAccused"],
+    "ChargesheetDetails": ["CSID", "CaseMasterID", "csdate", "cstype", "PolicePersonID"],
+    "supp_gender": ["GenderID", "GenderName"],
+    "supp_unit_geo": ["UnitID", "lat", "lng", "jurisdiction_type"],
+    "supp_district_info": ["DistrictID", "LegacyID", "Region", "PoliceRange", "centroid_lat", "centroid_lng"],
+    "supp_socioeconomic": ["DistrictID", "population", "area_sq_km", "urbanization_pct", "literacy_pct", "per_capita_income_idx", "youth_unemployment_pct", "population_year"],
+    "supp_statute": ["section_id", "ActCode", "SectionCode", "statute", "code", "title", "ipc_equivalent", "bns_equivalent", "cognizable", "limitation_days"],
+    "accused_extension": ["AccusedMasterID", "FatherName", "AddressText", "PhoneMasked", "DOB"],
+    "supp_case_meta": ["CaseMasterID", "demo_tag", "narrative_lang", "source_batch", "source_record_id"],
+    "link_edge": ["id", "src_canonical_id", "dst_canonical_id", "edge_type", "weight", "evidence_fir_ids", "first_seen_ts", "last_seen_ts"],
     "entity_alias": ["raw_person_id", "canonical_id"],
     "canonical_entity": ["canonical_id", "best_name", "n_records"],
 }
@@ -115,6 +129,9 @@ def snapshot_to_sqlite(app, db_path: str, tables: Optional[Sequence[str]] = None
         ph = ", ".join("?" * len(columns))
         con.executemany('INSERT INTO "%s" VALUES (%s)' % (table, ph), norm)
         counts[table] = len(norm)
+    # derive the logical tables (fir, person_raw, master_*) from the official snapshot
+    import schema_adapter
+    counts.update(schema_adapter.derive(con))
     dbmod._create_indexes(con)
     # ER-output indexes (entity_resolution.persist creates these locally; mirror them here)
     for stmt in ('CREATE INDEX ix_alias_raw ON entity_alias(raw_person_id)',
