@@ -55,10 +55,15 @@ export default function MapView({ cells = [], clusters = [], center = [76.6, 14.
     const draw = () => {
       if (drawn || !ref.current) return
       drawn = true
-      const max = Math.max(1, ...cells.map(c => c.count))
+      // Floor of 2, not 1: the interpolate stops below are [1 -> small, max -> large], and if
+      // every cell holds a single incident then max is 1, the two stops collide on the same
+      // input, and MapLibre rejects the expression - which throws out of draw() and leaves the
+      // map with no data layers at all. A single-case fir_lookup pin hits this exactly.
+      const max = Math.max(2, ...cells.map(c => c.count || 0))
       map.addSource('cells', { type: 'geojson', data: {
         type: 'FeatureCollection',
-        features: cells.map(c => ({ type: 'Feature', properties: { count: c.count },
+        features: cells.map(c => ({ type: 'Feature',
+          properties: { count: c.count, label: c.label || '', rank: 0 },
           geometry: { type: 'Point', coordinates: [c.lng, c.lat] } })) } })
       map.addLayer({ id: 'halo', type: 'circle', source: 'cells', paint: {
         'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, 10, max, 38],
@@ -69,6 +74,35 @@ export default function MapView({ cells = [], clusters = [], center = [76.6, 14.
         'circle-color': ['interpolate', ['linear'], ['get', 'count'], 1, GOLD, max, HOT],
         'circle-opacity': 0.75,
         'circle-stroke-width': 1, 'circle-stroke-color': STAGE_BG } })
+      // A hotspot you cannot interrogate is decoration. Clicking a cell reports what it
+      // actually contains, entirely from data already on the client: no extra backend call,
+      // which matters because these are the queries that saturate the analytics container.
+      const total = cells.reduce((s, c) => s + (c.count || 0), 0) || 1
+      const popup = new maplibregl.Popup({ offset: 14, closeButton: true, maxWidth: '260px' })
+      const showCell = (e) => {
+        const f = e.features && e.features[0]
+        if (!f) return
+        const n = f.properties.count
+        const [lng, lat] = f.geometry.coordinates
+        const share = Math.round((n / total) * 100)
+        popup.setLngLat([lng, lat]).setHTML(
+          `<div style="font:600 13px system-ui;color:#20293a">${n} incident${n === 1 ? '' : 's'}</div>` +
+          (f.properties.label
+            ? `<div style="font:12px system-ui;color:#4c5670;margin-top:2px">${f.properties.label}</div>`
+            : `<div style="font:12px system-ui;color:#4c5670;margin-top:2px">${share}% of the ${total} plotted here</div>`) +
+          `<div style="font:11px ui-monospace,monospace;color:#8b93a7;margin-top:4px">` +
+          `${lat.toFixed(4)}, ${lng.toFixed(4)}</div>` +
+          `<div style="font:10.5px system-ui;color:#8b93a7;margin-top:5px;border-top:1px solid #e6dfd2;padding-top:4px">` +
+          `Reported incidents, grid-binned. Not a prediction.</div>`
+        ).addTo(map)
+      }
+      // Both layers are clickable: the halo is the big target and is what a thumb hits.
+      for (const id of ['heat', 'halo']) {
+        map.on('click', id, showCell)
+        map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer' })
+        map.on('mouseleave', id, () => { map.getCanvas().style.cursor = '' })
+      }
+
       // Padding must fit inside the container: a 70 px inset on a 360 px phone leaves
       // 220 px of usable width, and fitBounds throws/clamps oddly on narrow screens.
       const pad = Math.max(24, Math.min(70, Math.round(ref.current.clientWidth * 0.12)))

@@ -1,7 +1,8 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import { MapView, TrendChart, NetworkGraph, BarChart, prefetchViz } from './viz'
-import { TEMPLATES, TEMPLATE_COUNT, FAMILY_LABELS, groupedTemplates, describeSlots } from './catalog'
+import { TEMPLATES, TEMPLATE_COUNT, FAMILY_LABELS, groupedTemplates, describeSlots, localize }
+  from './catalog'
 
 // Chrome labels, bilingual. Kannada chrome strings are MACHINE-DRAFT (short common words;
 // flagged for native review before submission — content answers come from the backend).
@@ -26,6 +27,15 @@ const L = {
     panelFailed: 'Unavailable right now.',
     allScope: 'statewide · all categories · all time',
     cached: 'CACHED',
+    errorLabel: 'Error',
+    errorHint: 'The analytics service is unreachable. Frozen answers are served where available.',
+    copilotNote: 'Decision-support: verify identity and sections before filing.',
+    priorFirs: 'prior FIRs', totalLabel: 'total',
+    deadlineLabel: 'deadline', dayUnit: 'day', registeredLabel: 'registered', filedLabel: 'filed',
+    methodLabel: 'method', routerLabel: 'router',
+    thTitle: 'Title',
+    thSeq: '#', thTime: 'time', thUser: 'user', thQuestion: 'question',
+    thTemplate: 'template', thConf: 'conf', thFairness: 'fairness', thHash: 'hash',
     askTitle: 'Ask the crime record — English or ಕನ್ನಡ',
     placeholder: 'e.g. show chain snatching hotspots in Mysuru…',
     try: 'Try:', asking: 'Asking', answer: 'Answer', clarify: 'Clarification needed',
@@ -67,6 +77,15 @@ const L = {
     panelFailed: 'ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ.',
     allScope: 'ರಾಜ್ಯಾದ್ಯಂತ · ಎಲ್ಲಾ ವರ್ಗ · ಎಲ್ಲಾ ಕಾಲ',
     cached: 'ಸಂಗ್ರಹಿತ',
+    errorLabel: 'ದೋಷ',
+    errorHint: 'ವಿಶ್ಲೇಷಣಾ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಲಭ್ಯವಿರುವಲ್ಲಿ ಸಂಗ್ರಹಿತ ಉತ್ತರಗಳನ್ನು ನೀಡಲಾಗುತ್ತಿದೆ.',
+    copilotNote: 'ನಿರ್ಧಾರ-ಬೆಂಬಲ ಮಾತ್ರ: ಸಲ್ಲಿಸುವ ಮೊದಲು ಗುರುತು ಮತ್ತು ಸೆಕ್ಷನ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    priorFirs: 'ಹಿಂದಿನ FIRಗಳು', totalLabel: 'ಒಟ್ಟು',
+    deadlineLabel: 'ಕಾಲಮಿತಿ', dayUnit: 'ದಿನ', registeredLabel: 'ದಾಖಲಾದ ದಿನಾಂಕ', filedLabel: 'ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ',
+    methodLabel: 'ವಿಧಾನ', routerLabel: 'ರೂಟರ್',
+    thTitle: 'ಶೀರ್ಷಿಕೆ',
+    thSeq: 'ಕ್ರ.ಸಂ', thTime: 'ಸಮಯ', thUser: 'ಬಳಕೆದಾರ', thQuestion: 'ಪ್ರಶ್ನೆ',
+    thTemplate: 'ಟೆಂಪ್ಲೇಟ್', thConf: 'ವಿಶ್ವಾಸ', thFairness: 'ನ್ಯಾಯ', thHash: 'ಹ್ಯಾಶ್',
     askTitle: 'ಅಪರಾಧ ದಾಖಲೆಯನ್ನು ಕೇಳಿ — ಕನ್ನಡ ಅಥವಾ English',
     placeholder: 'ಉದಾ: ಮೈಸೂರಿನಲ್ಲಿ ಚೈನ್ ಸ್ನ್ಯಾಚಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು…',
     try: 'ಪ್ರಯತ್ನಿಸಿ:', asking: 'ಕೇಳಲಾಗುತ್ತಿದೆ', answer: 'ಉತ್ತರ', clarify: 'ಸ್ಪಷ್ಟನೆ ಬೇಕು',
@@ -101,6 +120,15 @@ const EXAMPLES = [
   'what is the BNS equivalent of IPC 420',
 ]
 
+// The English chips above are pinned to these EXACT strings on purpose: they are the keys of
+// the frozen demo_cache `ask` block, so rewording one silently breaks the offline fallback on
+// the primary demo path. Kannada chips come from the router's own templates.json examples, so
+// a Kannada speaker is offered Kannada questions instead of English ones to translate first.
+const EXAMPLES_KN = TEMPLATES.map(t => (t.examples.kn || [])[0]).filter(Boolean).slice(0, 8)
+function examplesFor(lang) {
+  return lang === 'kn' && EXAMPLES_KN.length ? EXAMPLES_KN : EXAMPLES
+}
+
 // The views render "Error: {err}", so String(e) on an Error produced "Error: Error: /execute -> 404"
 // in front of a judge. Take the message only.
 function errText(e) {
@@ -133,7 +161,12 @@ function stageFor(ans) {
   if (t === 'io_workload') return { kind: 'bars', items: (p.officers || []).slice(0, 10).map(o => ({ outcome: `${o.io_name} · ${o.station}`, n: o.chargesheets_filed })) }
   if (t === 'victim_offender_demographics' && p.buckets) return { kind: 'bars', items: p.buckets.map(b => ({ outcome: String(b.bucket), n: b.n })) }
   if (t === 'fir_lookup' && p.case && p.case.latitude) {
-    return { kind: 'map', cells: [{ lat: p.case.latitude, lng: p.case.longitude, count: 3 }], clusters: [] }
+    // Carry a label so clicking the pin names the case instead of reporting "100% of 1".
+    const c = p.case
+    return { kind: 'map', clusters: [], cells: [{
+      lat: c.latitude, lng: c.longitude, count: 1,
+      label: [c.fir_id, c.category, c.station].filter(Boolean).join(' · '),
+    }] }
   }
   return null
 }
@@ -203,8 +236,8 @@ export default function App() {
             ))}
           </div>
           <div className="dock-scroll">
-            {tab === 'overview' && <OverviewView t={t} onAnswer={a => setStage(stageFor(a))} />}
-            {tab === 'ask' && <AskView t={t} onAnswer={a => setStage(stageFor(a))} />}
+            {tab === 'overview' && <OverviewView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
+            {tab === 'ask' && <AskView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
             {tab === 'browse' && <BrowseView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
             {tab === 'copilot' && <CopilotView t={t} />}
             {tab === 'audit' && <AuditView t={t} />}
@@ -323,8 +356,9 @@ function Stage({ t, feed, alerts, stage }) {
 
 /* ============================ ASK + DOSSIER ============================ */
 
-function AskView({ t, onAnswer }) {
-  const [q, setQ] = useState(EXAMPLES[0])
+function AskView({ t, lang, onAnswer }) {
+  const examples = examplesFor(lang)
+  const [q, setQ] = useState(examples[0])
   const [ans, setAns] = useState(null)
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState(null)
@@ -347,11 +381,13 @@ function AskView({ t, onAnswer }) {
         </div>
         <div className="chips">
           <span className="chips-label">{t.try}</span>
-          {EXAMPLES.map(x => <span key={x} className="chip" onClick={() => { setQ(x); run(x) }}>{x}</span>)}
+          {examples.map(x => <span key={x} className="chip" onClick={() => { setQ(x); run(x) }}>{x}</span>)}
         </div>
       </div>
-      {err && <div className="card" style={{ color: 'var(--bad)' }}>Error: {err}
-        <div className="muted" style={{ marginTop: 4 }}>Is the analytics service running? (cd services/analytics && python3 api.py)</div></div>}
+      {/* The old hint told a police officer to run `cd services/analytics && python3 api.py`,
+          which is a developer instruction leaking into a judge-facing surface. */}
+      {err && <div className="card" style={{ color: 'var(--bad)' }}>{t.errorLabel}: {err}
+        <div className="muted" style={{ marginTop: 4 }}>{t.errorHint}</div></div>}
       {!ans && !err && !loading && <div className="card"><div className="empty">{t.emptyDock}</div></div>}
       {ans && <AnswerDossier t={t} ans={ans} />}
     </>
@@ -376,7 +412,7 @@ function AnswerDossier({ t, ans }) {
       {ans.fairness && ans.fairness.action !== 'none' && (ans.fairness.reasons || []).map((r, i) =>
         <div key={i} className="caveat fair">🛡 {r}</div>)}
       <div className="section-title" style={{ marginTop: 14 }}>{t.provenance}</div>
-      <div className="kv">method: {p.method} · n = {p.n}</div>
+      <div className="kv">{t.methodLabel}: {p.method} · n = {p.n}</div>
       {p.query && <div className="mono">{p.query}</div>}
       {p.sample_rows && p.sample_rows.length > 0 && <RowsTable rows={p.sample_rows} />}
     </div>
@@ -400,7 +436,7 @@ function VerificationStrip({ t, ans }) {
         <span className={'band ' + band}>{band.toUpperCase()} {conf}%</span>
       </span>
       {ans.router_confidence != null && <>
-        <span className="v-sep">|</span><span>router {Math.round(ans.router_confidence * 100)}%</span></>}
+        <span className="v-sep">|</span><span>{t.routerLabel} {Math.round(ans.router_confidence * 100)}%</span></>}
       {/* Replayed from the frozen cache, not computed just now. Sits in the verification
           strip because that is where every other honesty signal for this answer lives. */}
       {ans._cached && <span className="tag cache">{t.cached}</span>}
@@ -454,7 +490,7 @@ function writePanelCache(rows) {
   try { sessionStorage.setItem(PANEL_CACHE_KEY, JSON.stringify({ at: Date.now(), rows })) } catch { /* private mode */ }
 }
 
-function OverviewView({ t, onAnswer }) {
+function OverviewView({ t, lang, onAnswer }) {
   const [panels, setPanels] = useState(() => readPanelCache())
   const [done, setDone] = useState(() => readPanelCache() != null)
 
@@ -480,7 +516,10 @@ function OverviewView({ t, onAnswer }) {
     return () => { live = false }
   }, [])
 
-  const nameOf = id => (TEMPLATES.find(x => x.id === id) || {}).name || id
+  const nameOf = id => {
+    const tpl = TEMPLATES.find(x => x.id === id)
+    return tpl ? localize(tpl, lang).name : id
+  }
   const pending = OVERVIEW_PANELS.length - ((panels && panels.length) || 0)
   return (
     <>
@@ -550,7 +589,8 @@ function BrowseView({ t, lang, onAnswer }) {
   }
 
   if (ans) {
-    const ran = TEMPLATES.find(x => x.id === ranId)
+    const found = TEMPLATES.find(x => x.id === ranId)
+    const ran = found && localize(found, lang)
     return (
       <>
         <div className="card browse-back">
@@ -569,12 +609,16 @@ function BrowseView({ t, lang, onAnswer }) {
         <div className="section-title">{t.browseTitle}</div>
         <div className="kv">{t.browseSub}</div>
       </div>
-      {err && <div className="card" style={{ color: 'var(--bad)' }}>Error: {err}</div>}
+      {err && <div className="card" style={{ color: 'var(--bad)' }}>{t.errorLabel}: {err}</div>}
       {groupedTemplates().map(g => (
         <div className="card" key={g.family}>
           <div className="section-title">{(FAMILY_LABELS[lang] || FAMILY_LABELS.en)[g.family] || g.family}</div>
           <div className="tpl-list">
-            {g.items.map(tpl => (
+            {g.items.map(raw => {
+              // Name and description are localized; the template id below stays verbatim
+              // because it is an identifier the verification strip must match exactly.
+              const tpl = localize(raw, lang)
+              return (
               <div className="tpl" key={tpl.id}>
                 <div className="tpl-head">
                   <span className="tpl-name">{tpl.name}</span>
@@ -595,7 +639,8 @@ function BrowseView({ t, lang, onAnswer }) {
                 </div>
                 <code className="tpl-id">{tpl.id}</code>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       ))}
@@ -624,9 +669,9 @@ function CopilotView({ t }) {
           <button className="btn" onClick={run} disabled={loading}>
             {loading ? <><span className="spinner" /> {t.building}</> : t.build}</button>
         </div>
-        <div className="kv" style={{ marginTop: 8 }}>Decision-support: verify identity & sections before filing.</div>
+        <div className="kv" style={{ marginTop: 8 }}>{t.copilotNote}</div>
       </div>
-      {err && <div className="card" style={{ color: 'var(--bad)' }}>Error: {err}</div>}
+      {err && <div className="card" style={{ color: 'var(--bad)' }}>{t.errorLabel}: {err}</div>}
       {cp && cp.found === false && <div className="card"><div className="empty">{cp.message}</div></div>}
       {cp && cp.found && <CopilotPacket t={t} cp={cp} />}
     </>
@@ -647,7 +692,7 @@ function CopilotPacket({ t, cp }) {
         <div className="kv">{cp.current_case.fir_id} · {cp.current_case.category} · {cp.current_case.status}</div>
         <div className="kv" style={{ marginTop: 8 }}>{cp.current_case.narrative}</div>
         <div className="section-title" style={{ marginTop: 14 }}>{t.priorRecord}</div>
-        <div className="kv">{cp.prior_record.prior_count} prior FIRs (total {cp.prior_record.total_firs})</div>
+        <div className="kv">{cp.prior_record.prior_count} {t.priorFirs} ({t.totalLabel} {cp.prior_record.total_firs})</div>
         <div className="section-title" style={{ marginTop: 14 }}>{t.coAccused}</div>
         <div className="chips">{cp.co_accused.slice(0, 8).map((c, i) =>
           <span key={i} className="pill">{c.name} ({c.shared_cases})</span>)}</div>
@@ -656,12 +701,12 @@ function CopilotPacket({ t, cp }) {
         <div className="section-title">{t.clockTitle}</div>
         <div className={'clock ' + klass}>{cl.status} {(!filed && cl.days_remaining != null) && `· ${cl.days_remaining}d`}</div>
         <div className="kv" style={{ marginTop: 4 }}>
-          deadline {cl.chargesheet_deadline} ({cl.limitation_days}-day) · registered {cl.registered}
-          {filed && <> · filed {cl.filed_on}</>}
+          {t.deadlineLabel} {cl.chargesheet_deadline} ({cl.limitation_days}-{t.dayUnit}) · {t.registeredLabel} {cl.registered}
+          {filed && <> · {t.filedLabel} {cl.filed_on}</>}
         </div>
         <div className="section-title" style={{ marginTop: 14 }}>{t.suggested}</div>
         <div className="table-wrap">
-          <table><thead><tr><th>IPC</th><th>BNS</th><th>Title</th></tr></thead>
+          <table><thead><tr><th>IPC</th><th>BNS</th><th>{t.thTitle}</th></tr></thead>
             <tbody>{cp.suggested_sections.map((s, i) => <tr key={i}>
               <td>{s.code}</td><td>{s.bns_equivalent || '—'}</td><td>{s.title}</td></tr>)}</tbody></table>
         </div>
@@ -688,8 +733,9 @@ function AuditView({ t }) {
           {verify.intact ? t.chainIntact : t.tampering}</span>
         <span className="kv">{verify.entries} {t.entries}</span></div>}
       <div className="table-wrap">
-        <table className="audit-table"><thead><tr><th>#</th><th>time</th><th>user</th><th>question</th><th>template</th>
-          <th>conf</th><th>fairness</th><th>hash</th></tr></thead>
+        <table className="audit-table"><thead><tr><th>{t.thSeq}</th><th>{t.thTime}</th><th>{t.thUser}</th>
+          <th>{t.thQuestion}</th><th>{t.thTemplate}</th>
+          <th>{t.thConf}</th><th>{t.thFairness}</th><th>{t.thHash}</th></tr></thead>
           <tbody>{recent.map(r => <tr key={r.seq}>
             <td>{r.seq}</td><td className="muted">{(r.ts || '').slice(11, 19)}</td><td>{r.role}</td>
             <td>{(r.question || '').slice(0, 40)}</td><td>{r.template_id}</td>

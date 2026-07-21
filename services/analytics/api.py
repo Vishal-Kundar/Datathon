@@ -108,7 +108,16 @@ def _build_state(app_sdk=None) -> None:
         ctx.graph()                                              # force the graph build now, not on first /ask
         audit = AuditLog(AUDIT_PATH)
         client = _make_llm_client()
-        pipe = Pipeline(ds, client=client, audit=audit)
+        # Hand the WARMED context to the pipeline. Without this it built its own and rebuilt
+        # the graph inside the first /ask.
+        pipe = Pipeline(ds, client=client, audit=audit, ctx=ctx)
+        # scikit-learn imports lazily on the first DBSCAN call, which put ~6 s of module
+        # import inside the first hotspot request (measured: 6.80 s cold vs 0.61 s warm).
+        # Pay it here, in the background thread, where there is no 30 s ceiling.
+        try:
+            hs.dbscan_clusters(ds, None, None, None, None)
+        except Exception as e:
+            print("[warmup] hotspot pre-warm skipped: %s: %s" % (type(e).__name__, e), flush=True)
 
         with _lock:
             _ds, _ctx, _audit, _pipe, _status, _error = ds, ctx, audit, pipe, "ready", None
@@ -131,6 +140,36 @@ def _startup() -> None:
     else:
         # spawn and return immediately so the socket starts serving within the 10s window
         threading.Thread(target=_build_state, name="warmup", daemon=True).start()
+
+
+# Live load counters. /health must keep returning 200 (the AppSail probe and the keep-warm
+# cron both depend on it), but a bare 200 is what made the 2026-07-21 outage invisible: the
+# container was saturated for minutes, every real request was burning the gateway's 30 s
+# budget, and /health still answered "ready" in under half a second. Reporting depth here
+# costs nothing and makes that state observable without changing the contract.
+_inflight = 0
+_slow_requests = 0
+_counter_lock = threading.Lock()
+SLOW_REQUEST_S = 5.0
+
+
+@app.middleware("http")
+async def _track_load(request, call_next):
+    global _inflight, _slow_requests
+    if request.url.path == "/health":            # never let the probe count itself
+        return await call_next(request)
+    import time as _time
+    with _counter_lock:
+        _inflight += 1
+    t0 = _time.perf_counter()
+    try:
+        return await call_next(request)
+    finally:
+        dt = _time.perf_counter() - t0
+        with _counter_lock:
+            _inflight -= 1
+            if dt >= SLOW_REQUEST_S:
+                _slow_requests += 1
 
 
 @app.middleware("http")
@@ -176,9 +215,15 @@ class Execute(BaseModel):
 @app.get("/health")
 def health():
     # ALWAYS 200 so the AppSail probe + the keep-warm Cron succeed even mid-warmup.
+    # `inflight` / `slow_requests` are the honest part: status alone said "ready" throughout
+    # a twelve-minute outage. A monitor should alert on inflight staying high, not on status.
+    with _counter_lock:
+        inflight, slow = _inflight, _slow_requests
     return {"status": _status, "error": _error, "source": DATA_SOURCE,
             "db": os.path.basename(DB_PATH),
-            "router": "qwen" if os.environ.get("QWEN_URL") else "mock"}
+            "router": "qwen" if os.environ.get("QWEN_URL") else "mock",
+            "inflight": inflight, "slow_requests": slow,
+            "saturated": inflight >= 4}
 
 
 @app.post("/ask")

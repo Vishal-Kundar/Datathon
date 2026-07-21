@@ -1,5 +1,6 @@
 import CATALOG from '../../nl-routing/templates.json'
 import DEFAULTS from './template-defaults.json'
+import I18N from './catalog-i18n.json'
 
 // The router's OWN template file is the source of truth for what this system can answer,
 // so the browsable catalogue is generated from it rather than restated here. Add a 16th
@@ -64,11 +65,22 @@ export const TEMPLATES = (CATALOG.templates || [])
     fairnessFlag: !!t.fairness_flag,
     routesTo: t.routes_to || 'analytics',
     example: (t.examples && t.examples.en && t.examples.en[0]) || '',
+    // Per-language examples come straight from the router's own file, so a Kannada speaker is
+    // offered Kannada questions rather than English ones they then have to translate.
+    examples: { en: (t.examples && t.examples.en) || [], kn: (t.examples && t.examples.kn) || [] },
     slots: DEFAULT_SLOTS[t.id] || {},
     needsInput: NEEDS_INPUT[t.id] || null,
   }))
 
 export const TEMPLATE_COUNT = TEMPLATES.length
+
+// Localized name/description for a template, falling back to the English from templates.json
+// when a translation is absent. Falling back beats rendering an empty card.
+export function localize(tpl, lang) {
+  const tr = (I18N[lang] || {})[tpl.id]
+  if (!tr) return tpl
+  return { ...tpl, name: tr.name || tpl.name, description: tr.description || tpl.description }
+}
 
 export function groupedTemplates() {
   const seen = new Set()

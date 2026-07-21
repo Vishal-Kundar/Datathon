@@ -1,0 +1,66 @@
+{
+  "_comment": "Kannada names and descriptions for the Browse catalogue. Kept OUT of nl-routing/templates.json on purpose: that file is the router's contract and is read by the Python service, so UI copy does not belong in it. Missing entries fall back to English rather than rendering blank, which also means a newly added template degrades to English instead of breaking. MACHINE-DRAFT, consistent with the chrome strings in App.jsx, flagged for native review before submission.",
+
+  "kn": {
+    "crime_count": {
+      "name": "ಅಪರಾಧ ಎಣಿಕೆ",
+      "description": "ಒಂದು ಪ್ರದೇಶ ಮತ್ತು ಕಾಲಾವಧಿಯಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ವರ್ಗದ ಪ್ರಕರಣಗಳ ಸಂಖ್ಯೆ."
+    },
+    "hotspot_by_area_time": {
+      "name": "ಪ್ರದೇಶ ಮತ್ತು ಸಮಯವಾರು ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು",
+      "description": "ನಕ್ಷೆಗಾಗಿ ಅಪರಾಧ ಕೇಂದ್ರೀಕೃತ ಸ್ಥಳಗಳು, ಬೇಕಿದ್ದರೆ ದಿನದ ಸಮಯ ಅಥವಾ ಅವಧಿವಾರು."
+    },
+    "crime_trend_over_time": {
+      "name": "ಕಾಲಾನಂತರ ಅಪರಾಧ ಪ್ರವೃತ್ತಿ",
+      "description": "ಒಂದು ವರ್ಗ ಅಥವಾ ಪ್ರದೇಶದಲ್ಲಿ ಅಪರಾಧ ಏರುತ್ತಿದೆಯೇ ಇಳಿಯುತ್ತಿದೆಯೇ ಎಂಬ ಪ್ರವೃತ್ತಿ."
+    },
+    "emerging_trend_alert": {
+      "name": "ಏರುತ್ತಿರುವ ಪ್ರವೃತ್ತಿ / ಏರಿಕೆ ಎಚ್ಚರಿಕೆ",
+      "description": "ಐತಿಹಾಸಿಕ ಸರಾಸರಿಗೆ ಹೋಲಿಸಿದರೆ ಈಗ ಎಲ್ಲಿ ಅಪರಾಧ ಹಠಾತ್ ಏರಿಕೆಯಾಗಿದೆ (ರೆಡ್-ಝೋನ್)."
+    },
+    "top_sections_by_station": {
+      "name": "ಠಾಣೆವಾರು ಪ್ರಮುಖ ಸೆಕ್ಷನ್‌ಗಳು",
+      "description": "ಒಂದು ಠಾಣೆ ಅಥವಾ ಜಿಲ್ಲೆಯಲ್ಲಿ ಹೆಚ್ಚು ಬಳಕೆಯಾದ IPC/BNS ಸೆಕ್ಷನ್‌ಗಳು."
+    },
+    "repeat_offender_profile": {
+      "name": "ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿ / ವ್ಯಕ್ತಿ ವಿವರ",
+      "description": "ಒಬ್ಬ ವ್ಯಕ್ತಿಯ ಪ್ರಕರಣಗಳ ಇತಿಹಾಸ. ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಆದ್ದರಿಂದ ಮಾನವ ದೃಢೀಕರಣ ಕಡ್ಡಾಯ."
+    },
+    "co_offender_network": {
+      "name": "ಅಪರಾಧ ಜಾಲ / ಕೊಂಡಿ ವಿಶ್ಲೇಷಣೆ",
+      "description": "ಒಬ್ಬ ವ್ಯಕ್ತಿ ಅಥವಾ ಗ್ಯಾಂಗ್ ಸುತ್ತಲಿನ ಸಹ-ಆರೋಪಿ ಜಾಲ ಮತ್ತು ಪ್ರಮುಖ ಕೊಂಡಿಗಳು."
+    },
+    "mo_across_jurisdictions": {
+      "name": "ವಿವಿಧ ವ್ಯಾಪ್ತಿಗಳಲ್ಲಿ ಒಂದೇ ಕಾರ್ಯವಿಧಾನ",
+      "description": "ಬೇರೆ ಠಾಣೆ ಅಥವಾ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ಒಂದೇ ಮಾದರಿಯ ಪ್ರಕರಣಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ."
+    },
+    "victim_offender_demographics": {
+      "name": "ಸಂತ್ರಸ್ತ / ಆರೋಪಿ ಜನಸಂಖ್ಯಾ ವಿವರ",
+      "description": "ವಯಸ್ಸು, ಲಿಂಗ ಅಥವಾ ಉದ್ಯೋಗವಾರು ವಿಭಜನೆ. ಸೂಕ್ಷ್ಮ ವಿಭಾಗಗಳನ್ನು ನ್ಯಾಯ ಕಾವಲು ತಡೆಯುತ್ತದೆ."
+    },
+    "socio_economic_correlation": {
+      "name": "ಸಾಮಾಜಿಕ-ಆರ್ಥಿಕ ಸಂಬಂಧ",
+      "description": "ಅಪರಾಧ ಮತ್ತು ನಿರುದ್ಯೋಗ, ಸಾಕ್ಷರತೆ, ನಗರೀಕರಣದ ನಡುವಿನ ಸಂಬಂಧ: 'ಎಲ್ಲಿ' ಹಿಂದಿನ 'ಏಕೆ'."
+    },
+    "station_resource_load": {
+      "name": "ಠಾಣೆಯ ಸಂಪನ್ಮೂಲ ಹೊರೆ",
+      "description": "ಸಿಬ್ಬಂದಿಗೆ ಹೋಲಿಸಿದರೆ ಪ್ರಕರಣಗಳ ಹೊರೆ, ಸಂಪನ್ಮೂಲ ಹಂಚಿಕೆಗೆ ನಿರ್ಧಾರ-ಬೆಂಬಲ."
+    },
+    "bns_section_lookup": {
+      "name": "BNS/IPC ಸೆಕ್ಷನ್ ಹುಡುಕಾಟ",
+      "description": "IPC ಮತ್ತು BNS ನಡುವಿನ ಸಮಾನ ಸೆಕ್ಷನ್, ಅದರ ವ್ಯಾಪ್ತಿ ಮತ್ತು ಕಾಲಮಿತಿ."
+    },
+    "fir_lookup": {
+      "name": "ಕ್ರೈಂ ನಂಬರ್ ಮೂಲಕ FIR ಹುಡುಕಾಟ",
+      "description": "18-ಅಂಕಿಯ ಕ್ರೈಂ ನಂಬರ್ ಮೂಲಕ ಒಂದು ಪ್ರಕರಣದ ಪೂರ್ಣ ವಿವರ."
+    },
+    "disposal_funnel": {
+      "name": "ಚಾರ್ಜ್‌ಶೀಟ್ / ವಿಲೇವಾರಿ ಹಂತಗಳು",
+      "description": "ಚಾರ್ಜ್‌ಶೀಟ್, ಸುಳ್ಳು ಪ್ರಕರಣ, ಪತ್ತೆಯಾಗದ ಮತ್ತು ಬಾಕಿ ಪ್ರಕರಣಗಳ ಪ್ರಮಾಣ."
+    },
+    "io_workload": {
+      "name": "ತನಿಖಾಧಿಕಾರಿಯ ಕೆಲಸದ ಹೊರೆ",
+      "description": "ಪ್ರತಿ ತನಿಖಾಧಿಕಾರಿಯ ಪ್ರಕರಣ ಹೊರೆ. ಕೆಲಸದ ಬೆಂಬಲಕ್ಕೆ ಮಾತ್ರ, ಕಾರ್ಯಕ್ಷಮತೆ ಅಳತೆ ಅಲ್ಲ."
+    }
+  }
+}

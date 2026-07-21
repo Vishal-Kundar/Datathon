@@ -34,9 +34,14 @@ from audit import AuditLog  # noqa: E402
 
 
 class Pipeline:
-    def __init__(self, ds, client=None, audit=None, user="demo", role="SP"):
+    def __init__(self, ds, client=None, audit=None, user="demo", role="SP", ctx=None):
         self.ds = ds
-        self.ctx = qe.DataContext(ds)
+        # Reuse the caller's already-warmed context when given one. Building a fresh
+        # DataContext here meant the link graph was constructed TWICE: once by the warm-up
+        # thread (which is where heavy work belongs) and again lazily inside whichever
+        # request first needed it, which is exactly the "heavy load never happens inside a
+        # request" rule api.py states in its own docstring.
+        self.ctx = ctx if ctx is not None else qe.DataContext(ds)
         self.client = client or get_client("mock")
         self.audit = audit
         self.user = user
