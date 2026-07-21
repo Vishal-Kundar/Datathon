@@ -43,6 +43,9 @@ const L = {
     liveFeed: 'LIVE FIR FEED', redzone: 'RED-ZONE ALERTS',
     stageIdle: 'The state is watching.',
     stageIdleSub: 'Ask a question — the map, network and trends light up here.',
+    stageSuppressed: 'Suppressed by the Fairness Guard.',
+    stageNoViz: 'This answer has no map or chart.',
+    stageNoVizSub: 'The verified answer, its query and its provenance are in the dossier.',
     emptyDock: 'Ask a question above, or tap an example. Every answer ships with its exact query, source rows, calibrated confidence and an audit reference.',
     copilotTitle: 'Chargesheet / Case-diary Co-pilot',
     copilotPh: 'Accused name (resolved to a canonical identity)…',
@@ -93,6 +96,9 @@ const L = {
     liveFeed: 'ನೇರ FIR ಫೀಡ್', redzone: 'ರೆಡ್-ಝೋನ್ ಎಚ್ಚರಿಕೆಗಳು',
     stageIdle: 'ರಾಜ್ಯ ವೀಕ್ಷಣೆಯಲ್ಲಿದೆ.',
     stageIdleSub: 'ಪ್ರಶ್ನೆ ಕೇಳಿ — ನಕ್ಷೆ, ಜಾಲ ಮತ್ತು ಪ್ರವೃತ್ತಿಗಳು ಇಲ್ಲಿ ಬೆಳಗುತ್ತವೆ.',
+    stageSuppressed: 'ನ್ಯಾಯ ಕಾವಲು ಇದನ್ನು ತಡೆದಿದೆ.',
+    stageNoViz: 'ಈ ಉತ್ತರಕ್ಕೆ ನಕ್ಷೆ ಅಥವಾ ಚಾರ್ಟ್ ಇಲ್ಲ.',
+    stageNoVizSub: 'ಪರಿಶೀಲಿತ ಉತ್ತರ, ಅದರ ಕ್ವೆರಿ ಮತ್ತು ಮೂಲಾಧಾರ ದಾಖಲೆಯಲ್ಲಿವೆ.',
     emptyDock: 'ಮೇಲೆ ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ಉದಾಹರಣೆ ಒತ್ತಿ. ಪ್ರತಿ ಉತ್ತರದೊಂದಿಗೆ ಅದರ ಕ್ವೆರಿ, ಮೂಲ ಸಾಲುಗಳು, ವಿಶ್ವಾಸ ಮತ್ತು ಆಡಿಟ್ ಉಲ್ಲೇಖ ಬರುತ್ತದೆ.',
     copilotTitle: 'ಚಾರ್ಜ್‌ಶೀಟ್ / ಕೇಸ್-ಡೈರಿ ಸಹಾಯಕ',
     copilotPh: 'ಆರೋಪಿಯ ಹೆಸರು…',
@@ -116,7 +122,10 @@ const EXAMPLES = [
   'show me FIR 104010010202500001',
   'trend of cybercrime in Bengaluru over the last year',
   'caste breakdown of NDPS accused in Kalaburagi',
-  'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕಳೆದ ತಿಂಗಳು ಎಷ್ಟು ಕಳ್ಳತನಗಳು',
+  // Was a Kannada question, which was the ONLY English-mode chip with no demo_cache entry:
+  // offline it hard-failed instead of answering. Kannada mode now has its own chips, so the
+  // bilingual affordance is not lost. This replacement is cache-backed AND draws a chart.
+  'which stations are overloaded in Bengaluru',
   'what is the BNS equivalent of IPC 420',
 ]
 
@@ -171,6 +180,19 @@ function stageFor(ans) {
   return null
 }
 
+// WHY the stage has nothing to draw. Returning null everywhere made a legitimate outcome look
+// like a dead app: three of the eight example chips produce no visualization (a suppressed
+// answer, a statute lookup, a plain count), so clicking them emptied the whole dark stage even
+// though the dossier had updated. The suppressed case is the worst of the three to hide - the
+// Fairness Guard refusing to answer is a feature, not a blank screen.
+function stageReason(ans, t) {
+  if (!ans) return null
+  if (ans.suppressed) return t.stageSuppressed
+  if (ans.needs_disambiguation) return t.clarify
+  if (!ans.supported) return t.notSupported
+  return t.stageNoViz
+}
+
 export default function App() {
   const [lang, setLang] = useState('en')
   const t = L[lang]
@@ -179,6 +201,13 @@ export default function App() {
   const [feed, setFeed] = useState([])
   const [alerts, setAlerts] = useState([])
   const [stage, setStage] = useState(null)
+  const [stageNote, setStageNote] = useState(null)
+  // Every answer path goes through here so "no visualization" always explains itself.
+  const showAnswer = a => {
+    const s = stageFor(a)
+    setStage(s)
+    setStageNote(s ? null : stageReason(a, t))
+  }
 
   useEffect(() => {
     const check = () => api.health().then(setHealth).catch(() => setHealth({ status: 'offline' }))
@@ -220,7 +249,7 @@ export default function App() {
       </header>
 
       <div className="layout">
-        <Stage t={t} feed={feed} alerts={alerts} stage={stage} />
+        <Stage t={t} feed={feed} alerts={alerts} stage={stage} note={stageNote} />
         <div className="dock">
           <div className="dock-tabs" role="tablist">
             {[['overview', t.overviewTab, t.overviewTabS], ['ask', t.askTab, t.askTabS],
@@ -236,9 +265,9 @@ export default function App() {
             ))}
           </div>
           <div className="dock-scroll">
-            {tab === 'overview' && <OverviewView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
-            {tab === 'ask' && <AskView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
-            {tab === 'browse' && <BrowseView t={t} lang={lang} onAnswer={a => setStage(stageFor(a))} />}
+            {tab === 'overview' && <OverviewView t={t} lang={lang} onAnswer={showAnswer} />}
+            {tab === 'ask' && <AskView t={t} lang={lang} onAnswer={showAnswer} />}
+            {tab === 'browse' && <BrowseView t={t} lang={lang} onAnswer={showAnswer} />}
             {tab === 'copilot' && <CopilotView t={t} />}
             {tab === 'audit' && <AuditView t={t} />}
           </div>
@@ -271,7 +300,7 @@ class VizBoundary extends React.Component {
 // which is a blur, not a feed. Duration is now derived so the SPEED is what stays fixed.
 const TICKER_PX_PER_SEC = 60
 
-function Stage({ t, feed, alerts, stage }) {
+function Stage({ t, feed, alerts, stage, note }) {
   const trackRef = useRef(null)
   const [tickerSecs, setTickerSecs] = useState(null)
 
@@ -296,7 +325,8 @@ function Stage({ t, feed, alerts, stage }) {
   return (
     // has-viz drives the mobile layout: an EMPTY stage used to eat ~62vh above the fold,
     // so on a phone the visitor met a black void and had to scroll to reach the ask bar.
-    <section className={'stage' + (stage ? ' has-viz' : '')} aria-label="intelligence stage">
+    <section className={'stage' + (stage ? ' has-viz' : note ? ' has-note' : '')}
+      aria-label="intelligence stage">
       {feed.length > 0 && (
         <div className="ticker" aria-hidden="true">
           <span className="ticker-label">{t.liveFeed}</span>
@@ -321,8 +351,8 @@ function Stage({ t, feed, alerts, stage }) {
         {!stage && (
           <div className="stage-empty">
             <div>
-              <div className="big">{t.stageIdle}</div>
-              <div>{t.stageIdleSub}</div>
+              <div className="big">{note || t.stageIdle}</div>
+              <div>{note ? t.stageNoVizSub : t.stageIdleSub}</div>
             </div>
           </div>
         )}
@@ -362,12 +392,22 @@ function AskView({ t, lang, onAnswer }) {
   const [ans, setAns] = useState(null)
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState(null)
+  // The chips stay enabled while a question is in flight, so a second click can land before
+  // the first resolves. Without a sequence guard the SLOWER response wins and the dossier
+  // ends up showing the answer to a question the user already moved on from.
+  const seq = useRef(0)
   async function run(question) {
+    const mine = ++seq.current
     setLoading(true); setErr(null)
     try {
       const a = await api.ask(question)
+      if (mine !== seq.current) return              // superseded; drop it silently
       setAns(a); onAnswer(a)
-    } catch (e) { setErr(errText(e)) } finally { setLoading(false) }
+    } catch (e) {
+      if (mine === seq.current) setErr(errText(e))
+    } finally {
+      if (mine === seq.current) setLoading(false)
+    }
   }
   return (
     <>
