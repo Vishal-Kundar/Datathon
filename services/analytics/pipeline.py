@@ -49,6 +49,26 @@ class Pipeline:
         self.reg = load_registry()
 
     def answer(self, question: str, lang: str = "en") -> dict:
+        # Fairness Guard as a HARD pre-filter. A question naming a protected attribute
+        # (caste/religion) is refused deterministically before the router is even consulted, so
+        # the suppression can never be talked out of existence by the LLM disambiguating the query
+        # into a clarification. We refuse at the door and never run the sensitive breakdown.
+        protected = fairness.protected_question(question)
+        if protected:
+            res = {"supported": True, "template_id": "victim_offender_demographics", "n": 0,
+                   "payload": {}, "resolved_slots": {"demographic_dim": protected},
+                   "method": "fairness-preblock", "query": "", "params": {}}
+            assessment = fairness.assess(res)
+            wrapped = fairness.apply(trust.wrap(self.ds, res, question, lang), assessment)
+            if self.audit is not None:
+                e = self.audit.log(user_id=self.user, role=self.role, question=question, lang=lang,
+                                   template_id="victim_offender_demographics", params={},
+                                   query="", result_hash="suppressed",
+                                   confidence=0.0, fairness_action="suppress")
+                wrapped["audit_ref"] = f"seq:{e['seq']}:{e['row_hash'][:12]}"
+            wrapped["router_confidence"] = None
+            return wrapped
+
         route = parse_json(self.client.complete(build_messages(question, self.reg)))
         tid = route.get("template_id", "OUT_OF_SCOPE")
         slots = route.get("slots", {}) or {}

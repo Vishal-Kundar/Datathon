@@ -144,6 +144,19 @@ function errText(e) {
   return (e && e.message) ? e.message : String(e)
 }
 
+// The EN/ಕನ್ನಡ toggle is client-side with no re-fetch (and often replays a frozen cache), so every
+// answer ships BOTH languages: trust.wrap bakes answer_kn / caveats_kn / confidence_reasons_kn
+// alongside the English fields. Pick the active language, falling back to English if a Kannada
+// string is missing (e.g. an older cache frozen before this shipped).
+function pickAnswer(ans, lang) {
+  return (lang === 'kn' && ans && ans.answer_kn) ? ans.answer_kn : (ans && ans.answer)
+}
+function pickList(ans, key, lang) {
+  if (!ans) return []
+  const kn = ans[key + '_kn']
+  return (lang === 'kn' && kn && kn.length) ? kn : (ans[key] || [])
+}
+
 function dotClass(health) {
   const status = (health && health.status) || 'connecting'
   // Answers replayed from the frozen cache must not show a live green light. The product's
@@ -429,12 +442,12 @@ function AskView({ t, lang, onAnswer }) {
       {err && <div className="card" style={{ color: 'var(--bad)' }}>{t.errorLabel}: {err}
         <div className="muted" style={{ marginTop: 4 }}>{t.errorHint}</div></div>}
       {!ans && !err && !loading && <div className="card"><div className="empty">{t.emptyDock}</div></div>}
-      {ans && <AnswerDossier t={t} ans={ans} />}
+      {ans && <AnswerDossier t={t} lang={lang} ans={ans} />}
     </>
   )
 }
 
-function AnswerDossier({ t, ans }) {
+function AnswerDossier({ t, ans, lang }) {
   if (ans.needs_disambiguation)
     return <div className="card"><div className="section-title">{t.clarify}</div>
       <div className="answer">{ans.disambiguation_question || 'Please clarify your question.'}</div>
@@ -446,10 +459,10 @@ function AnswerDossier({ t, ans }) {
   return (
     <div className="card">
       <VerificationStrip t={t} ans={ans} />
-      <div className="answer">{ans.answer}</div>
-      {(ans.confidence_reasons || []).map((r, i) => <div key={i} className="kv">• {r}</div>)}
-      {(ans.caveats || []).map((c, i) => <div key={i} className="caveat">⚠ {c}</div>)}
-      {ans.fairness && ans.fairness.action !== 'none' && (ans.fairness.reasons || []).map((r, i) =>
+      <div className="answer">{pickAnswer(ans, lang)}</div>
+      {pickList(ans, 'confidence_reasons', lang).map((r, i) => <div key={i} className="kv">• {r}</div>)}
+      {pickList(ans, 'caveats', lang).map((c, i) => <div key={i} className="caveat">⚠ {c}</div>)}
+      {ans.fairness && ans.fairness.action !== 'none' && pickList(ans.fairness, 'reasons', lang).map((r, i) =>
         <div key={i} className="caveat fair">🛡 {r}</div>)}
       <div className="section-title" style={{ marginTop: 14 }}>{t.provenance}</div>
       <div className="kv">{t.methodLabel}: {p.method} · n = {p.n}</div>
@@ -570,7 +583,7 @@ function OverviewView({ t, lang, onAnswer }) {
       {panels && panels.length > 0 && (
         <div className="panel-grid">
           {panels.map(p => (
-            <PanelCard key={p.id} t={t} title={nameOf(p.id)} ans={p.ans}
+            <PanelCard key={p.id} t={t} lang={lang} title={nameOf(p.id)} ans={p.ans}
               onClick={() => p.ans && onAnswer(p.ans)} />
           ))}
         </div>
@@ -583,7 +596,7 @@ function OverviewView({ t, lang, onAnswer }) {
 
 // Spans, not divs: a <button> may only contain phrasing content, and CSS makes them block.
 // Keeping the real <button> keeps keyboard activation and focus rings for free.
-function PanelCard({ t, title, ans, onClick }) {
+function PanelCard({ t, lang, title, ans, onClick }) {
   const ok = ans && ans.supported && !ans.needs_disambiguation
   const band = (ans && ans.confidence_band) || 'low'
   const conf = Math.round(((ans && ans.confidence) || 0) * 100)
@@ -593,7 +606,7 @@ function PanelCard({ t, title, ans, onClick }) {
       onClick={canStage ? onClick : undefined} disabled={!canStage}>
       <span className="panel-title">{title}</span>
       {ok ? <>
-        <span className="panel-answer">{ans.answer}</span>
+        <span className="panel-answer">{pickAnswer(ans, lang)}</span>
         <span className="panel-foot">
           <span className={'band ' + band}>{band.toUpperCase()} {conf}%</span>
           {ans.provenance && ans.provenance.n != null && <span className="kv">n = {ans.provenance.n}</span>}
@@ -638,7 +651,7 @@ function BrowseView({ t, lang, onAnswer }) {
             ◂ {t.backToCatalogue}</button>
           <span className="kv">{ran ? ran.name : ranId}</span>
         </div>
-        <AnswerDossier t={t} ans={ans} />
+        <AnswerDossier t={t} lang={lang} ans={ans} />
       </>
     )
   }
