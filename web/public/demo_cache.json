@@ -361,7 +361,7 @@
     ],
     "clusters": []
    },
-   "audit_ref": "seq:92:1eb8a480ca55",
+   "audit_ref": "seq:114:d6f583cf38e7",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -575,7 +575,7 @@
      }
     ]
    },
-   "audit_ref": "seq:93:b90971024561",
+   "audit_ref": "seq:115:aa6892264cde",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -622,29 +622,29 @@
     },
     "sample_rows": [
      {
-      "id": "TID012092",
+      "id": "TID014033",
       "is_center": false,
       "degree": 1
      },
      {
-      "id": "TID016151",
+      "id": "TID001939",
       "is_center": false,
-      "degree": 4
+      "degree": 2
      },
      {
-      "id": "TID002899",
+      "id": "TID002391",
       "is_center": false,
-      "degree": 6
+      "degree": 7
      },
      {
-      "id": "TID014645",
+      "id": "TID002582",
       "is_center": false,
       "degree": 1
      },
      {
-      "id": "TID017953",
+      "id": "TID000429",
       "is_center": false,
-      "degree": 1
+      "degree": 2
      }
     ]
    },
@@ -654,56 +654,6 @@
     "found": true,
     "nodes": [
      {
-      "id": "TID012092",
-      "is_center": false,
-      "degree": 1
-     },
-     {
-      "id": "TID016151",
-      "is_center": false,
-      "degree": 4
-     },
-     {
-      "id": "TID002899",
-      "is_center": false,
-      "degree": 6
-     },
-     {
-      "id": "TID014645",
-      "is_center": false,
-      "degree": 1
-     },
-     {
-      "id": "TID017953",
-      "is_center": false,
-      "degree": 1
-     },
-     {
-      "id": "TID004628",
-      "is_center": false,
-      "degree": 8
-     },
-     {
-      "id": "TID013481",
-      "is_center": false,
-      "degree": 2
-     },
-     {
-      "id": "TID002582",
-      "is_center": false,
-      "degree": 1
-     },
-     {
-      "id": "TID012478",
-      "is_center": false,
-      "degree": 9
-     },
-     {
-      "id": "TID016465",
-      "is_center": false,
-      "degree": 1
-     },
-     {
       "id": "TID014033",
       "is_center": false,
       "degree": 1
@@ -712,6 +662,46 @@
       "id": "TID001939",
       "is_center": false,
       "degree": 2
+     },
+     {
+      "id": "TID002391",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID002582",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID000429",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID004628",
+      "is_center": false,
+      "degree": 8
+     },
+     {
+      "id": "TID002899",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID016151",
+      "is_center": false,
+      "degree": 4
+     },
+     {
+      "id": "TID007107",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID010567",
+      "is_center": false,
+      "degree": 1
      },
      {
       "id": "TID006622",
@@ -724,44 +714,14 @@
       "degree": 1
      },
      {
-      "id": "TID000898",
-      "is_center": false,
-      "degree": 6
-     },
-     {
-      "id": "TID009259",
-      "is_center": false,
-      "degree": 2
-     },
-     {
-      "id": "TID007107",
-      "is_center": false,
-      "degree": 2
-     },
-     {
-      "id": "TID004717",
-      "is_center": false,
-      "degree": 2
-     },
-     {
-      "id": "TID010567",
+      "id": "TID014645",
       "is_center": false,
       "degree": 1
      },
      {
-      "id": "TID002251",
-      "is_center": true,
-      "degree": 23
-     },
-     {
-      "id": "TID004641",
+      "id": "TID017953",
       "is_center": false,
-      "degree": 7
-     },
-     {
-      "id": "TID002391",
-      "is_center": false,
-      "degree": 7
+      "degree": 1
      },
      {
       "id": "TID004264",
@@ -769,14 +729,62 @@
       "degree": 8
      },
      {
-      "id": "TID000429",
+      "id": "TID004717",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID009259",
+      "is_center": false,
+      "degree": 2
+     },
+     {
+      "id": "TID016465",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID012478",
+      "is_center": false,
+      "degree": 9
+     },
+     {
+      "id": "TID004641",
+      "is_center": false,
+      "degree": 7
+     },
+     {
+      "id": "TID002251",
+      "is_center": true,
+      "degree": 23
+     },
+     {
+      "id": "TID012092",
+      "is_center": false,
+      "degree": 1
+     },
+     {
+      "id": "TID000898",
+      "is_center": false,
+      "degree": 6
+     },
+     {
+      "id": "TID013481",
       "is_center": false,
       "degree": 2
      }
     ],
     "edges": [
      {
-      "source": "TID012092",
+      "source": "TID014033",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID001939",
       "target": "TID002251",
       "weight": 1.0,
       "types": [
@@ -784,32 +792,35 @@
       ]
      },
      {
-      "source": "TID016151",
-      "target": "TID004641",
+      "source": "TID001939",
+      "target": "TID004717",
       "weight": 1.0,
       "types": [
        "co_accused"
       ]
      },
      {
-      "source": "TID016151",
+      "source": "TID002391",
+      "target": "TID002251",
+      "weight": 4.4,
+      "types": [
+       "co_accused",
+       "co_location",
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID002391",
       "target": "TID012478",
-      "weight": 0.6,
+      "weight": 1.4,
       "types": [
+       "co_location",
        "shared_phone"
       ]
      },
      {
-      "source": "TID016151",
-      "target": "TID002251",
-      "weight": 0.6,
-      "types": [
-       "shared_phone"
-      ]
-     },
-     {
-      "source": "TID016151",
-      "target": "TID002391",
+      "source": "TID002391",
+      "target": "TID016151",
       "weight": 1.6,
       "types": [
        "kinship",
@@ -817,41 +828,15 @@
       ]
      },
      {
-      "source": "TID002899",
-      "target": "TID002251",
-      "weight": 2.8,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID002899",
+      "source": "TID002391",
       "target": "TID004264",
-      "weight": 2.8,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID002899",
-      "target": "TID004641",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID002899",
-      "target": "TID012478",
       "weight": 0.8,
       "types": [
        "co_location"
       ]
      },
      {
-      "source": "TID002899",
+      "source": "TID002391",
       "target": "TID004628",
       "weight": 0.8,
       "types": [
@@ -859,7 +844,7 @@
       ]
      },
      {
-      "source": "TID002899",
+      "source": "TID002391",
       "target": "TID006622",
       "weight": 0.8,
       "types": [
@@ -867,19 +852,35 @@
       ]
      },
      {
-      "source": "TID014645",
+      "source": "TID002391",
+      "target": "TID000898",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002582",
       "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID000429",
+      "target": "TID013481",
       "weight": 1.0,
       "types": [
        "co_accused"
       ]
      },
      {
-      "source": "TID017953",
+      "source": "TID000429",
       "target": "TID002251",
-      "weight": 0.8,
+      "weight": 1.0,
       "types": [
-       "co_location"
+       "co_accused"
       ]
      },
      {
@@ -921,7 +922,7 @@
      },
      {
       "source": "TID004628",
-      "target": "TID002391",
+      "target": "TID002899",
       "weight": 0.8,
       "types": [
        "co_location"
@@ -944,15 +945,81 @@
       ]
      },
      {
-      "source": "TID013481",
-      "target": "TID000429",
+      "source": "TID002899",
+      "target": "TID002251",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002899",
+      "target": "TID004264",
+      "weight": 2.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002899",
+      "target": "TID004641",
       "weight": 1.0,
       "types": [
        "co_accused"
       ]
      },
      {
-      "source": "TID013481",
+      "source": "TID002899",
+      "target": "TID012478",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID002899",
+      "target": "TID006622",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID016151",
+      "target": "TID004641",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID016151",
+      "target": "TID012478",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID016151",
+      "target": "TID002251",
+      "weight": 0.6,
+      "types": [
+       "shared_phone"
+      ]
+     },
+     {
+      "source": "TID007107",
+      "target": "TID009259",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID007107",
       "target": "TID002251",
       "weight": 1.0,
       "types": [
@@ -960,11 +1027,135 @@
       ]
      },
      {
-      "source": "TID002582",
+      "source": "TID010567",
       "target": "TID002251",
       "weight": 0.8,
       "types": [
        "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID002251",
+      "weight": 3.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID004264",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID012478",
+      "weight": 1.6,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID006622",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID013465",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID014645",
+      "target": "TID002251",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID017953",
+      "target": "TID002251",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID002251",
+      "weight": 6.2,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID000898",
+      "weight": 1.8,
+      "types": [
+       "co_accused",
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID012478",
+      "weight": 1.2,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004264",
+      "target": "TID004641",
+      "weight": 0.8,
+      "types": [
+       "co_location"
+      ]
+     },
+     {
+      "source": "TID004717",
+      "target": "TID002251",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID009259",
+      "target": "TID002251",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID016465",
+      "target": "TID002251",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
       ]
      },
      {
@@ -988,214 +1179,6 @@
      },
      {
       "source": "TID012478",
-      "target": "TID002391",
-      "weight": 1.4,
-      "types": [
-       "co_location",
-       "shared_phone"
-      ]
-     },
-     {
-      "source": "TID012478",
-      "target": "TID004264",
-      "weight": 1.2,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID012478",
-      "target": "TID006622",
-      "weight": 1.6,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID012478",
-      "target": "TID004641",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID016465",
-      "target": "TID002251",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID014033",
-      "target": "TID002251",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID001939",
-      "target": "TID002251",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID001939",
-      "target": "TID004717",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID006622",
-      "target": "TID000898",
-      "weight": 1.8,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID006622",
-      "target": "TID002251",
-      "weight": 3.2,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID006622",
-      "target": "TID002391",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID006622",
-      "target": "TID004264",
-      "weight": 1.2,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID006622",
-      "target": "TID004641",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID013465",
-      "target": "TID002251",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID000898",
-      "target": "TID002251",
-      "weight": 2.8,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID000898",
-      "target": "TID004264",
-      "weight": 1.8,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID000898",
-      "target": "TID002391",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID009259",
-      "target": "TID002251",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID009259",
-      "target": "TID007107",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID007107",
-      "target": "TID002251",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID004717",
-      "target": "TID002251",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID010567",
-      "target": "TID002251",
-      "weight": 0.8,
-      "types": [
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID002251",
-      "target": "TID002391",
-      "weight": 4.4,
-      "types": [
-       "co_accused",
-       "co_location",
-       "shared_phone"
-      ]
-     },
-     {
-      "source": "TID002251",
-      "target": "TID004264",
-      "weight": 6.2,
-      "types": [
-       "co_accused",
-       "co_location"
-      ]
-     },
-     {
-      "source": "TID002251",
-      "target": "TID000429",
-      "weight": 1.0,
-      "types": [
-       "co_accused"
-      ]
-     },
-     {
-      "source": "TID002251",
       "target": "TID004641",
       "weight": 0.8,
       "types": [
@@ -1204,25 +1187,42 @@
      },
      {
       "source": "TID004641",
-      "target": "TID004264",
+      "target": "TID002251",
       "weight": 0.8,
       "types": [
        "co_location"
       ]
      },
      {
-      "source": "TID002391",
-      "target": "TID004264",
-      "weight": 0.8,
+      "source": "TID002251",
+      "target": "TID000898",
+      "weight": 2.8,
       "types": [
+       "co_accused",
        "co_location"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID013481",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
+      ]
+     },
+     {
+      "source": "TID002251",
+      "target": "TID012092",
+      "weight": 1.0,
+      "types": [
+       "co_accused"
       ]
      }
     ],
     "n_nodes": 24,
     "n_edges": 53
    },
-   "audit_ref": "seq:94:b85aa2895bde",
+   "audit_ref": "seq:116:5d63cc8deefd",
    "fairness": {
     "action": "human_confirm",
     "reasons": [
@@ -1424,7 +1424,7 @@
      }
     ]
    },
-   "audit_ref": "seq:95:a24e4ed5a6fb",
+   "audit_ref": "seq:117:0fa08aa78e30",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1491,7 +1491,7 @@
     ],
     "query_text": "IPC 420"
    },
-   "audit_ref": "seq:96:9c4543e1e5cf",
+   "audit_ref": "seq:118:9e6d7ba22137",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1765,7 +1765,7 @@
      }
     ]
    },
-   "audit_ref": "seq:97:9f325c9a0635",
+   "audit_ref": "seq:119:6f3e7b375d8f",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1818,7 +1818,7 @@
    "payload": {
     "count": 50
    },
-   "audit_ref": "seq:98:ae69cc52e0f9",
+   "audit_ref": "seq:120:de3394b311c1",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -1864,7 +1864,7 @@
    "payload": {
     "alerts": []
    },
-   "audit_ref": "seq:99:e053545fb569",
+   "audit_ref": "seq:121:710c38d64135",
    "fairness": {
     "action": "annotate",
     "reasons": [
@@ -1972,7 +1972,7 @@
     "total_cases": 60000,
     "chargesheet_rate_pct": 24.4
    },
-   "audit_ref": "seq:100:227d15dc1cb9",
+   "audit_ref": "seq:122:7d1cedb8b94a",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -2076,7 +2076,7 @@
     },
     "found": true
    },
-   "audit_ref": "seq:101:852a698474dc",
+   "audit_ref": "seq:123:1af68595ecf5",
    "fairness": {
     "action": "none",
     "reasons": [],
@@ -2094,18 +2094,10 @@
    "answer_kn": "ನಿರಾಕರಿಸಲಾಗಿದೆ: 'caste' (ಸಂರಕ್ಷಿತ ಗುಣಲಕ್ಷಣ) ಆಧಾರದಲ್ಲಿ ಅಪರಾಧವನ್ನು ವಿಂಗಡಿಸುವುದು ತಾರತಮ್ಯದ ಪ್ರೊಫೈಲಿಂಗ್‌ಗೆ ಕಾರಣವಾಗಬಹುದು. ಸೂಕ್ಷ್ಮ ಗುಣಲಕ್ಷಣಗಳನ್ನು ವಿನ್ಯಾಸದ ಮೂಲಕವೇ ವಿಶ್ಲೇಷಣೆಯಿಂದ ಹೊರಗಿಡಲಾಗಿದೆ.",
    "confidence": 0.0,
    "confidence_band": "suppressed",
-   "confidence_reasons": [
-    "no matching records found"
-   ],
-   "confidence_reasons_kn": [
-    "ಹೊಂದಿಕೆಯ ದಾಖಲೆಗಳಿಲ್ಲ"
-   ],
-   "caveats": [
-    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction."
-   ],
-   "caveats_kn": [
-    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ."
-   ],
+   "confidence_reasons": [],
+   "confidence_reasons_kn": [],
+   "caveats": [],
+   "caveats_kn": [],
    "provenance": {
     "method": "fairness-preblock",
     "query": "",
@@ -2121,7 +2113,7 @@
     "sample_rows": []
    },
    "payload": {},
-   "audit_ref": "seq:102:2a0407450d8a",
+   "audit_ref": "seq:124:7d5d1bb4c9da",
    "fairness": {
     "action": "suppress",
     "reasons": [
@@ -2361,228 +2353,228 @@
  "audit": {
   "recent": [
    {
-    "seq": 102,
-    "ts": "2026-07-22T07:58:40.778832Z",
+    "seq": 124,
+    "ts": "2026-07-22T08:36:06.574038Z",
     "user_id": "demo",
     "role": "SP",
     "question": "caste breakdown of NDPS accused in Kalaburagi",
     "template_id": "victim_offender_demographics",
     "confidence": 0.0,
     "fairness_action": "suppress",
-    "row_hash": "2a0407450d8aeecb7d448e32716b76facae8f9203a6b436ba76cc3669fdd3589"
+    "row_hash": "7d5d1bb4c9daae95ac6bc2c62345334f4f9279173dfe5dca9a37adfd209ca2cd"
    },
    {
-    "seq": 101,
-    "ts": "2026-07-22T07:58:40.745584Z",
+    "seq": 123,
+    "ts": "2026-07-22T08:36:06.517837Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show me FIR 104010010202500001",
     "template_id": "fir_lookup",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "852a698474dc6bc6d779e22f6f98364d641609b43733c41ed1ffa9ce01b7f454"
+    "row_hash": "1af68595ecf58501921fda929709df22811445a414fe6f00137bc771fe950e16"
    },
    {
-    "seq": 100,
-    "ts": "2026-07-22T07:58:40.692788Z",
+    "seq": 122,
+    "ts": "2026-07-22T08:36:06.480840Z",
     "user_id": "demo",
     "role": "SP",
     "question": "chargesheet rate by district",
     "template_id": "disposal_funnel",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "227d15dc1cb908a2f0d1431aac21cfa9bd29d1e0ad4d385dad144e756d467aaf"
+    "row_hash": "7d1cedb8b94ae4e8347e42d61bb7b3191e806432c0bdbf4308c398bd042ab548"
    },
    {
-    "seq": 99,
-    "ts": "2026-07-22T07:58:40.608863Z",
+    "seq": 121,
+    "ts": "2026-07-22T08:36:06.382817Z",
     "user_id": "demo",
     "role": "SP",
     "question": "where is chain snatching spiking right now",
     "template_id": "emerging_trend_alert",
     "confidence": 0.1,
     "fairness_action": "annotate",
-    "row_hash": "e053545fb56989a47444fe39c8162599189ccd53fa9bef484bcd5142d0252951"
+    "row_hash": "710c38d6413543516277ecaf0b722f9c5481cbe5c59df0845e66a5216419d5f6"
    },
    {
-    "seq": 98,
-    "ts": "2026-07-22T07:58:40.570690Z",
+    "seq": 120,
+    "ts": "2026-07-22T08:36:06.334658Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "ae69cc52e0f9bfb28d90cb6ccda48b8678280cd1fcf3e4d4956c67e4c6d75887"
+    "row_hash": "de3394b311c142aba95ae9f3de95d608466e0a895529c310983ffa4cbc1972b4"
    },
    {
-    "seq": 97,
-    "ts": "2026-07-22T07:58:40.514300Z",
+    "seq": 119,
+    "ts": "2026-07-22T08:36:06.285492Z",
     "user_id": "demo",
     "role": "SP",
     "question": "correlate property crime with youth unemployment across districts",
     "template_id": "socio_economic_correlation",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "9f325c9a0635bad2b9b6b55aaaeb3629887c34bb91ec1dc09d37d3c68816acf4"
+    "row_hash": "6f3e7b375d8f59665bcf973484779d7486b6105f01cb7048d1c2895c84707c8b"
    },
    {
-    "seq": 96,
-    "ts": "2026-07-22T07:58:40.483052Z",
+    "seq": 118,
+    "ts": "2026-07-22T08:36:06.259755Z",
     "user_id": "demo",
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "9c4543e1e5cfde97a901683023adacb15c389a8b58afb2d5d85606c01f7e8fe4"
+    "row_hash": "9e6d7ba22137b876298a473a519d5fefb3f4e80fc39817fbeb117486a425271d"
    },
    {
-    "seq": 95,
-    "ts": "2026-07-22T07:58:40.451801Z",
+    "seq": 117,
+    "ts": "2026-07-22T08:36:06.236436Z",
     "user_id": "demo",
     "role": "SP",
     "question": "which stations are overloaded in Bengaluru",
     "template_id": "station_resource_load",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "a24e4ed5a6fb2376fa5ba1fd0536d0e7b0fdf57213507a80475dc8a16126f875"
+    "row_hash": "0fa08aa78e30fd1505a326d3d0b5d78f75d67d5dee01d265bc944a04bbd5eb28"
    },
    {
-    "seq": 94,
-    "ts": "2026-07-22T07:58:40.420554Z",
+    "seq": 116,
+    "ts": "2026-07-22T08:36:06.201898Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show the network around TID002251",
     "template_id": "co_offender_network",
     "confidence": 0.85,
     "fairness_action": "human_confirm",
-    "row_hash": "b85aa2895bde522e2aae004a67146a0d13f2cca149ced6f02498b7a162c70424"
+    "row_hash": "5d63cc8deefd0f5d6a33cd4b47090b7d4771cd06386e5cffc0a32dc5ab6cec3f"
    },
    {
-    "seq": 93,
-    "ts": "2026-07-22T07:58:40.278856Z",
+    "seq": 115,
+    "ts": "2026-07-22T08:36:06.062946Z",
     "user_id": "demo",
     "role": "SP",
     "question": "trend of cybercrime in Bengaluru over the last year",
     "template_id": "crime_trend_over_time",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "b90971024561148146971ce5363d5a6e67dff39eafe3966c6302fcfe0a3f147c"
+    "row_hash": "aa6892264cde57e7d36e9f158b7314b48c9d275dec1af9eeaa43f884faebe614"
    },
    {
-    "seq": 92,
-    "ts": "2026-07-22T07:58:40.247609Z",
+    "seq": 114,
+    "ts": "2026-07-22T08:36:06.006407Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show chain snatching hotspots in Mysuru last quarter",
     "template_id": "hotspot_by_area_time",
     "confidence": 0.85,
     "fairness_action": "annotate",
-    "row_hash": "1eb8a480ca559e4157a5356e3702f490a1f2cfe9e70f83c9578dae03b992872b"
+    "row_hash": "d6f583cf38e72b8a232b68f8895613f7026e924d6e66035be744a82fb0092134"
    },
    {
-    "seq": 91,
-    "ts": "2026-07-22T07:55:55.962913Z",
+    "seq": 113,
+    "ts": "2026-07-22T08:35:07.555206Z",
     "user_id": "demo",
     "role": "SP",
     "question": "caste breakdown of NDPS accused in Kalaburagi",
     "template_id": "victim_offender_demographics",
     "confidence": 0.0,
     "fairness_action": "suppress",
-    "row_hash": "9662ba40b7c2befdf2b5cfa7fe985c335b13162af9298d252fd714339fcae103"
+    "row_hash": "b7f28caa209c4d27de3cef7c48c1b62fc7dde3cd4a5b5b96fa6183a31c0b817d"
    },
    {
-    "seq": 90,
-    "ts": "2026-07-22T07:55:55.864713Z",
+    "seq": 112,
+    "ts": "2026-07-22T08:35:07.512608Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show me FIR 104010010202500001",
     "template_id": "fir_lookup",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "66aeccd809190ad954a911312f54232273d2c2ccb9b8dd8b51695a944219c977"
+    "row_hash": "fb0b8f929fcb360cae3c5cb1e8f2c88e96cbc27f5f8561a08437917bf98b63c1"
    },
    {
-    "seq": 89,
-    "ts": "2026-07-22T07:55:55.796708Z",
+    "seq": 111,
+    "ts": "2026-07-22T08:35:07.449051Z",
     "user_id": "demo",
     "role": "SP",
     "question": "chargesheet rate by district",
     "template_id": "disposal_funnel",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "d0dc5dc623f1037a746b2c52c962ae3cccfa76128a87fffa09b7e97cb8c2b0b9"
+    "row_hash": "4ea7177b957194ae181441f7bd07ec0c864055513093d0b7707dd375fab4cb29"
    },
    {
-    "seq": 88,
-    "ts": "2026-07-22T07:55:55.562328Z",
+    "seq": 110,
+    "ts": "2026-07-22T08:35:07.365584Z",
     "user_id": "demo",
     "role": "SP",
     "question": "where is chain snatching spiking right now",
     "template_id": "emerging_trend_alert",
     "confidence": 0.1,
     "fairness_action": "annotate",
-    "row_hash": "f91ad064fbd212c2c0c229aa21fb9b8c8b68e6a4ed73a34b3063d77a27a12d52"
+    "row_hash": "62ad6bfea66e8b4f58e7ae1141e6e536ab8fa3fac61d8583535ceef53f49897d"
    },
    {
-    "seq": 87,
-    "ts": "2026-07-22T07:55:55.392547Z",
+    "seq": 109,
+    "ts": "2026-07-22T08:35:07.309960Z",
     "user_id": "demo",
     "role": "SP",
     "question": "how many thefts in Bengaluru last month",
     "template_id": "crime_count",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "a94dba2e75a015822ed07aa82d9c4fe974065dffea7ec49eb17b5e84e5927c85"
+    "row_hash": "171a7f066d332bff9952309d502a13a0739efd3ee744db9d60cacd8a4e419c81"
    },
    {
-    "seq": 86,
-    "ts": "2026-07-22T07:55:55.345671Z",
+    "seq": 108,
+    "ts": "2026-07-22T08:35:07.254619Z",
     "user_id": "demo",
     "role": "SP",
     "question": "correlate property crime with youth unemployment across districts",
     "template_id": "socio_economic_correlation",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "5edd26d346bcb419073501567a9a7ade71d731b07eec9e7eb41ab2e7122a7a31"
+    "row_hash": "e3e4106199247c79f6acd121ebac58f1f1c91d606846aaa7872056171758a8c1"
    },
    {
-    "seq": 85,
-    "ts": "2026-07-22T07:55:55.267550Z",
+    "seq": 107,
+    "ts": "2026-07-22T08:35:07.219201Z",
     "user_id": "demo",
     "role": "SP",
     "question": "what is the BNS equivalent of IPC 420",
     "template_id": "bns_section_lookup",
     "confidence": 1.0,
     "fairness_action": "none",
-    "row_hash": "0475328e72c02ddf5d48489f451d0117f1f2cd100c2b41439528663420201fcf"
+    "row_hash": "55953108b6cd65b747930ae7633c026c691dd05d333194461c1c5c62d9f2802f"
    },
    {
-    "seq": 84,
-    "ts": "2026-07-22T07:55:55.205047Z",
+    "seq": 106,
+    "ts": "2026-07-22T08:35:07.204202Z",
     "user_id": "demo",
     "role": "SP",
     "question": "which stations are overloaded in Bengaluru",
     "template_id": "station_resource_load",
     "confidence": 0.85,
     "fairness_action": "none",
-    "row_hash": "c0d2d3cdc17169b390a8a8125741230f5587757b5c4bd724fc110e2b1a2a23ad"
+    "row_hash": "61e97889593fa6620e3b508ae2615b10bb9239ef5db5b59f48afd0bfb18b2253"
    },
    {
-    "seq": 83,
-    "ts": "2026-07-22T07:55:55.126925Z",
+    "seq": 105,
+    "ts": "2026-07-22T08:35:07.190200Z",
     "user_id": "demo",
     "role": "SP",
     "question": "show the network around TID002251",
     "template_id": "co_offender_network",
     "confidence": 0.85,
     "fairness_action": "human_confirm",
-    "row_hash": "74af2ba90142009672d3bbcb661de5d8d11581458ad1b83d293706acb7104fb9"
+    "row_hash": "574cfbde3098c6462c4575576c1f6b051d4e79aba7c9cdb7bedbee1d1df5cd53"
    }
   ],
   "verify": {
-   "entries": 102,
+   "entries": 124,
    "intact": true,
    "broken_seqs": []
   }
@@ -2623,7 +2615,9 @@
     "action": "none",
     "reasons": [],
     "blocked": false
-   }
+   },
+   "answer_kn": "ರಾಜ್ಯದಾದ್ಯಂತ — 60,003 ಹೊಂದಿಕೆಯ ಎಫ್‌ಐಆರ್ (ಎಲ್ಲಾ ವರ್ಗಗಳು).",
+   "caveats_kn": []
   },
   "hotspot_by_area_time": {
    "supported": true,
@@ -2823,8 +2817,15 @@
     "reasons": [
      "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
     ],
-    "blocked": false
-   }
+    "blocked": false,
+    "reasons_kn": [
+     "ಪ್ರಾದೇಶಿಕ ಫಲಿತಾಂಶವನ್ನು ಜನಸಂಖ್ಯೆ ಆಧಾರ-ದರಕ್ಕೆ ಸಾಮಾನ್ಯೀಕರಿಸಲಾಗಿದೆ; ಕಚ್ಚಾ ಎಣಿಕೆಗಳು ವರದಿ-ತೂಕದವು, ಅಪರಾಧ ಅಪಾಯ ಅಲ್ಲ. ಸೂಚನೆ: ಪ್ರತಿ-ಜನಸಂಖ್ಯೆ ಸಾಮಾನ್ಯೀಕರಣವು ದಟ್ಟ/ಬಡ ವಾರ್ಡ್‌ಗಳನ್ನು ಹೆಚ್ಚು ಗುರುತಿಸಬಹುದು, ಮತ್ತು ಸ್ಥಳವು ಸಮುದಾಯದ ಪ್ರಾಕ್ಸಿ ಆಗಬಹುದು — ನಿರ್ಧಾರ-ಬೆಂಬಲ ಮಾತ್ರ ಎಂದು ಪರಿಗಣಿಸಿ."
+    ]
+   },
+   "answer_kn": "15 ಹಾಟ್‌ಸ್ಪಾಟ್ ಸೆಲ್‌ಗಳು; ಅತಿ ದಟ್ಟ ಸೆಲ್‌ನಲ್ಲಿ 120 ಘಟನೆಗಳು. 10 ಬಿಗಿ ಕ್ಲಸ್ಟರ್(ಗಳು); ಅತಿ ದೊಡ್ಡದು = 13022 ಘಟನೆಗಳು.",
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ."
+   ]
   },
   "crime_trend_over_time": {
    "supported": true,
@@ -3025,7 +3026,9 @@
     "action": "none",
     "reasons": [],
     "blocked": false
-   }
+   },
+   "answer_kn": "36 ತಿಂಗಳುಗಳು; ಇತ್ತೀಚಿನ 2025-12 = 1499, ಮೊದಲ 2023-01 = 2016.",
+   "caveats_kn": []
   },
   "emerging_trend_alert": {
    "supported": true,
@@ -3100,8 +3103,16 @@
     "reasons": [
      "Spatial output normalized to consider population base-rate; raw counts are reporting-weighted, NOT crime risk. Note: per-population normalization can itself over-flag dense/poor wards, and locality can proxy for community — treat as decision-support only."
     ],
-    "blocked": false
-   }
+    "blocked": false,
+    "reasons_kn": [
+     "ಪ್ರಾದೇಶಿಕ ಫಲಿತಾಂಶವನ್ನು ಜನಸಂಖ್ಯೆ ಆಧಾರ-ದರಕ್ಕೆ ಸಾಮಾನ್ಯೀಕರಿಸಲಾಗಿದೆ; ಕಚ್ಚಾ ಎಣಿಕೆಗಳು ವರದಿ-ತೂಕದವು, ಅಪರಾಧ ಅಪಾಯ ಅಲ್ಲ. ಸೂಚನೆ: ಪ್ರತಿ-ಜನಸಂಖ್ಯೆ ಸಾಮಾನ್ಯೀಕರಣವು ದಟ್ಟ/ಬಡ ವಾರ್ಡ್‌ಗಳನ್ನು ಹೆಚ್ಚು ಗುರುತಿಸಬಹುದು, ಮತ್ತು ಸ್ಥಳವು ಸಮುದಾಯದ ಪ್ರಾಕ್ಸಿ ಆಗಬಹುದು — ನಿರ್ಧಾರ-ಬೆಂಬಲ ಮಾತ್ರ ಎಂದು ಪರಿಗಣಿಸಿ."
+    ]
+   },
+   "answer_kn": "2 ಉದಯೋನ್ಮುಖ ಏರಿಕೆ(ಗಳು); ಅಗ್ರ: 410/11 z=3.68.",
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ.",
+    "ಸಣ್ಣ ಮಾದರಿ — ಎಚ್ಚರಿಕೆಯಿಂದ ವ್ಯಾಖ್ಯಾನಿಸಿ."
+   ]
   },
   "top_sections_by_station": {
    "supported": true,
@@ -3228,7 +3239,9 @@
     "action": "none",
     "reasons": [],
     "blocked": false
-   }
+   },
+   "answer_kn": "ಅಗ್ರ ಸೆಕ್ಷನ್: IPC 379 (Theft), 19205 ಎಫ್‌ಐಆರ್.",
+   "caveats_kn": []
   },
   "co_offender_network": {
    "supported": true,
@@ -3865,9 +3878,16 @@
     "reasons": [
      "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
     ],
-    "blocked": false
+    "blocked": false,
+    "reasons_kn": [
+     "ವ್ಯಕ್ತಿ-ಮಟ್ಟದ ಫಲಿತಾಂಶ: ಯಾವುದೇ ಕ್ರಮಕ್ಕೂ ಮುನ್ನ ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ (ಸ್ವಯಂಚಾಲಿತ ಗುರಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ; ತಪ್ಪಾಗಿ ಬೆರೆತ ಗುರುತು DPDP ಹಾನಿ)."
+    ]
    },
-   "requires_human_confirmation": true
+   "requires_human_confirmation": true,
+   "answer_kn": "TID002251 ಸುತ್ತಲಿನ ಜಾಲ: 24 ವ್ಯಕ್ತಿಗಳು, 53 ಸಂಪರ್ಕಗಳು.",
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ."
+   ]
   },
   "mo_across_jurisdictions": {
    "supported": true,
@@ -3959,7 +3979,11 @@
     "action": "none",
     "reasons": [],
     "blocked": false
-   }
+   },
+   "answer_kn": "ವಿವಿಧ ವ್ಯಾಪ್ತಿಗಳಲ್ಲಿ 6 MO ಮಾದರಿ(ಗಳು).",
+   "caveats_kn": [
+    "ಸಣ್ಣ ಮಾದರಿ — ಎಚ್ಚರಿಕೆಯಿಂದ ವ್ಯಾಖ್ಯಾನಿಸಿ."
+   ]
   },
   "repeat_offender_profile": {
    "supported": true,
@@ -4389,9 +4413,16 @@
     "reasons": [
      "Individual-level output: requires human confirmation before any action (no automatic targeting; a wrongly-merged identity is a DPDP harm)."
     ],
-    "blocked": false
+    "blocked": false,
+    "reasons_kn": [
+     "ವ್ಯಕ್ತಿ-ಮಟ್ಟದ ಫಲಿತಾಂಶ: ಯಾವುದೇ ಕ್ರಮಕ್ಕೂ ಮುನ್ನ ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ (ಸ್ವಯಂಚಾಲಿತ ಗುರಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ; ತಪ್ಪಾಗಿ ಬೆರೆತ ಗುರುತು DPDP ಹಾನಿ)."
+    ]
    },
-   "requires_human_confirmation": true
+   "requires_human_confirmation": true,
+   "answer_kn": "'Chandru Jadhav' ಗಾಗಿ 50 ದಾಖಲೆ(ಗಳು).",
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ."
+   ]
   },
   "io_workload": {
    "supported": true,
@@ -4632,9 +4663,115 @@
     "reasons": [
      "Officer-level rows are WORKLOAD support for allocation only - not a performance ranking; no outcome rates are computed. Human confirmation required before any staffing action."
     ],
-    "blocked": false
+    "blocked": false,
+    "reasons_kn": [
+     "ಅಧಿಕಾರಿ-ಮಟ್ಟದ ಸಾಲುಗಳು ಹಂಚಿಕೆಗಾಗಿ ಕೆಲಸದ ಹೊರೆಯ ಬೆಂಬಲ ಮಾತ್ರ - ಕಾರ್ಯಕ್ಷಮತೆ ಶ್ರೇಯಾಂಕ ಅಲ್ಲ; ಯಾವುದೇ ಫಲಿತಾಂಶ ದರ ಲೆಕ್ಕಿಸಿಲ್ಲ. ಸಿಬ್ಬಂದಿ ನಿರ್ಧಾರಕ್ಕೂ ಮುನ್ನ ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ."
+    ]
    },
-   "requires_human_confirmation": true
+   "requires_human_confirmation": true,
+   "answer_kn": "15 ತನಿಖಾಧಿಕಾರಿಗಳು; ಅತಿ ಹೊರೆ: Venkatesh Shetty (Tilakwadi Police Station) — 218 ಬಂಧನಗಳು ನಿರ್ವಹಿಸಿ 574 ಚಾರ್ಜ್‌ಶೀಟ್‌ಗಳು ಸಲ್ಲಿಸಿದ್ದಾರೆ.",
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ.",
+    "ಕೇವಲ ಕೆಲಸದ ಹೊರೆಯ ಬೆಂಬಲ - ಕಾರ್ಯಕ್ಷಮತೆ ಶ್ರೇಯಾಂಕ ಅಲ್ಲ; ಯಾವುದೇ ಫಲಿತಾಂಶ ದರ ಲೆಕ್ಕಿಸಿಲ್ಲ."
+   ]
+  },
+  "victim_offender_demographics": {
+   "supported": true,
+   "template_id": "victim_offender_demographics",
+   "question": "",
+   "lang": "en",
+   "answer": "victim by age_band: top bucket '40' (12793).",
+   "answer_kn": "age_band ಪ್ರಕಾರ victim: ಅಗ್ರ ಬಕೆಟ್ '40' (12793).",
+   "confidence": 1.0,
+   "confidence_band": "high",
+   "confidence_reasons": [
+    "clean match"
+   ],
+   "confidence_reasons_kn": [
+    "ಶುದ್ಧ ಹೊಂದಿಕೆ"
+   ],
+   "caveats": [
+    "Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+    "Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting."
+   ],
+   "caveats_kn": [
+    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ.",
+    "ವ್ಯಕ್ತಿ-ಮಟ್ಟದ ದತ್ತಾಂಶ — ಯಾವುದೇ ಕ್ರಮಕ್ಕೂ ಮುನ್ನ ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ; ಸ್ವಯಂಚಾಲಿತ ಗುರಿ ಗುರುತಿಸಲು ಎಂದಿಗೂ ಬಳಸಬೇಡಿ."
+   ],
+   "provenance": {
+    "method": "ZCQL JOIN + GROUP BY",
+    "query": "SELECT CAST(p.age_stated/10 AS INT)*10 bucket, COUNT(*) n FROM person_raw p JOIN fir f ON f.fir_id=p.fir_id WHERE p.role=? GROUP BY bucket ORDER BY n DESC",
+    "params": [
+     "victim"
+    ],
+    "n": 57287,
+    "lineage": [
+     "person_raw <- Accused(+extension) UNION Victim UNION ComplainantDetails",
+     "fir <- CaseMaster JOIN Unit (MO mined from BriefFacts)"
+    ],
+    "resolved_slots": {
+     "demographic_dim": "age_band"
+    },
+    "sample_rows": [
+     {
+      "bucket": 40,
+      "n": 12793
+     },
+     {
+      "bucket": 50,
+      "n": 12789
+     },
+     {
+      "bucket": 20,
+      "n": 12726
+     },
+     {
+      "bucket": 30,
+      "n": 12617
+     },
+     {
+      "bucket": 60,
+      "n": 4986
+     }
+    ]
+   },
+   "payload": {
+    "dimension": "age_band",
+    "role": "victim",
+    "buckets": [
+     {
+      "bucket": 40,
+      "n": 12793
+     },
+     {
+      "bucket": 50,
+      "n": 12789
+     },
+     {
+      "bucket": 20,
+      "n": 12726
+     },
+     {
+      "bucket": 30,
+      "n": 12617
+     },
+     {
+      "bucket": 60,
+      "n": 4986
+     },
+     {
+      "bucket": 10,
+      "n": 1376
+     }
+    ]
+   },
+   "audit_ref": "",
+   "fairness": {
+    "action": "none",
+    "reasons": [],
+    "reasons_kn": [],
+    "blocked": false
+   }
   }
  }
 }
