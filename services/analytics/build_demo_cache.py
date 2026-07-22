@@ -100,8 +100,12 @@ def main():
                "resolved_slots": (entry.get("provenance", {}) or {}).get("resolved_slots", {}),
                "n": (entry.get("provenance", {}) or {}).get("n")}
         try:
-            entry.setdefault("answer_kn", trust._narrative_kn(res))
-            entry.setdefault("caveats_kn", trust.caveats_kn(res))
+            # guard, not setdefault: setdefault would still compute the narrative/caveats on a
+            # re-freeze where the fields already exist, only to discard them
+            if "answer_kn" not in entry:
+                entry["answer_kn"] = trust._narrative_kn(res)
+            if "caveats_kn" not in entry:
+                entry["caveats_kn"] = trust.caveats_kn(res)
             # also the 🛡 fairness notes, if the entry carries them and re-assessment lines up
             fz = entry.get("fairness")
             if isinstance(fz, dict) and fz.get("reasons") and not fz.get("reasons_kn"):

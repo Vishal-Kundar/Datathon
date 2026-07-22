@@ -141,188 +141,134 @@ def caveats_kn(result: Dict) -> List[str]:
     return [kn for _, kn in _caveat_pairs(result)]
 
 
-def _narrative(result: Dict) -> str:
-    """Deterministic, number-safe narrative built from the payload."""
+def _narrative_pair(result: Dict):
+    """Deterministic, number-safe narrative as an (english, kannada) pair. ONE branch structure and
+    ONE pass over the payload feed both languages, so EN/KN can never drift (the _caveat_pairs shape).
+    Numbers, IDs, statute codes and station/officer names are left verbatim. Kannada is machine-drafted,
+    flagged for native review, like catalog-i18n.json."""
     tid = result.get("template_id")
     p = result.get("payload", {})
     if tid == "crime_count":
         rs = result.get("resolved_slots", {})
-        bits = []
-        if rs.get("category_id"):
-            bits.append(str(rs["category_id"]))
-        loc = rs.get("district_id") or "the state"
-        return f"{p.get('count', 0):,} matching FIR(s) for {' '.join(bits) or 'all categories'} in {loc}."
+        bits = " ".join([str(rs["category_id"])] if rs.get("category_id") else [])
+        n, loc = f"{p.get('count', 0):,}", rs.get("district_id")
+        return (f"{n} matching FIR(s) for {bits or 'all categories'} in {loc or 'the state'}.",
+                f"{loc or 'ರಾಜ್ಯದಾದ್ಯಂತ'} — {n} ಹೊಂದಿಕೆಯ ಎಫ್‌ಐಆರ್ ({bits or 'ಎಲ್ಲಾ ವರ್ಗಗಳು'}).")
     if tid == "hotspot_by_area_time":
-        cells = p.get("grid_cells", [])
-        cl = p.get("clusters", [])
+        cells, cl = p.get("grid_cells", []), p.get("clusters", [])
         top = cells[0] if cells else None
-        s = f"{len(cells)} hotspot cells; densest cell has {top['count']} incidents." if top else "No hotspots."
+        en = f"{len(cells)} hotspot cells; densest cell has {top['count']} incidents." if top else "No hotspots."
+        kn = (f"{len(cells)} ಹಾಟ್‌ಸ್ಪಾಟ್ ಸೆಲ್‌ಗಳು; ಅತಿ ದಟ್ಟ ಸೆಲ್‌ನಲ್ಲಿ {top['count']} ಘಟನೆಗಳು."
+              if top else "ಯಾವುದೇ ಹಾಟ್‌ಸ್ಪಾಟ್ ಇಲ್ಲ.")
         if cl:
-            s += f" {len(cl)} tight cluster(s); largest = {cl[0]['count']} incidents."
-        return s
+            en += f" {len(cl)} tight cluster(s); largest = {cl[0]['count']} incidents."
+            kn += f" {len(cl)} ಬಿಗಿ ಕ್ಲಸ್ಟರ್(ಗಳು); ಅತಿ ದೊಡ್ಡದು = {cl[0]['count']} ಘಟನೆಗಳು."
+        return (en, kn)
     if tid == "crime_trend_over_time":
         ser = p.get("series", [])
         if ser:
-            return f"{len(ser)} months; latest {ser[-1]['month']} = {ser[-1]['count']}, first {ser[0]['month']} = {ser[0]['count']}."
-        return "No data."
+            return (f"{len(ser)} months; latest {ser[-1]['month']} = {ser[-1]['count']}, first {ser[0]['month']} = {ser[0]['count']}.",
+                    f"{len(ser)} ತಿಂಗಳುಗಳು; ಇತ್ತೀಚಿನ {ser[-1]['month']} = {ser[-1]['count']}, ಮೊದಲ {ser[0]['month']} = {ser[0]['count']}.")
+        return ("No data.", "ಮಾಹಿತಿ ಇಲ್ಲ.")
     if tid == "emerging_trend_alert":
         a = p.get("alerts", [])
-        return (f"{len(a)} emerging spike(s); top: {a[0]['district_id']}/{a[0]['category_id']} "
-                f"z={a[0]['z_score']}." if a else "No emerging spikes above threshold.")
+        if not a:
+            return ("No emerging spikes above threshold.", "ಮಿತಿ ಮೀರಿದ ಉದಯೋನ್ಮುಖ ಏರಿಕೆ ಇಲ್ಲ.")
+        tag = f"{a[0]['district_id']}/{a[0]['category_id']} z={a[0]['z_score']}"
+        return (f"{len(a)} emerging spike(s); top: {tag}.", f"{len(a)} ಉದಯೋನ್ಮುಖ ಏರಿಕೆ(ಗಳು); ಅಗ್ರ: {tag}.")
     if tid == "co_offender_network":
         if "n_nodes" in p:
-            return f"Network around {p.get('center')}: {p['n_nodes']} people, {p['n_edges']} links."
+            return (f"Network around {p.get('center')}: {p['n_nodes']} people, {p['n_edges']} links.",
+                    f"{p.get('center')} ಸುತ್ತಲಿನ ಜಾಲ: {p['n_nodes']} ವ್ಯಕ್ತಿಗಳು, {p['n_edges']} ಸಂಪರ್ಕಗಳು.")
         kp = p.get("key_players", [])
-        return f"Top {len(kp)} key players by centrality." if kp else "No network."
+        if kp:
+            return (f"Top {len(kp)} key players by centrality.", f"ಕೇಂದ್ರೀಯತೆ ಪ್ರಕಾರ ಅಗ್ರ {len(kp)} ಪ್ರಮುಖರು.")
+        return ("No network.", "ಜಾಲ ಇಲ್ಲ.")
     if tid == "socio_economic_correlation":
         return (f"Pearson r = {p.get('pearson_r')} ({p.get('interpretation')}) between "
-                f"{p.get('category') or 'all crime'} rate and {p.get('indicator')} across {p.get('n_districts')} districts.")
-    if tid == "station_resource_load":
-        st = p.get("stations", [])
-        return (f"{len(st)} stations; most loaded: {st[0]['station']} at {st[0]['cases_per_officer']} cases/officer."
-                if st else "No stations.")
-    if tid == "top_sections_by_station":
-        secs = p.get("sections", [])
-        return (f"Top section: {secs[0]['statute']} {secs[0]['code']} ({secs[0]['title']}), {secs[0]['n']} FIRs."
-                if secs else "No sections.")
-    if tid == "victim_offender_demographics":
-        b = p.get("buckets", [])
-        return (f"{p.get('role')} by {p.get('dimension')}: top bucket '{b[0]['bucket']}' ({b[0]['n']})."
-                if b else "No data.")
-    if tid == "bns_section_lookup":
-        m = p.get("matches", [])
-        if m:
-            r = m[0]
-            eq = r.get("bns_equivalent") if r["statute"] == "IPC" else r.get("ipc_equivalent")
-            return f"{r['statute']} {r['code']} — {r['title']}. Equivalent: {eq}. Cognizable: {r['cognizable']}."
-        return "No matching section."
-    if tid == "fir_lookup":
-        if p.get("found"):
-            c = p["case"]
-            pr = p.get("parsed", {})
-            return (f"{c['CrimeNo']}: {c['crime_sub_head']} at {c['police_station']}, "
-                    f"{c['district']} - {c['status']}. Number parses as category "
-                    f"{pr.get('case_category_code')}, district {pr.get('district_id')}, "
-                    f"station {pr.get('unit_id')}, year {pr.get('year')}, "
-                    f"serial {pr.get('serial')}.")
-        if p.get("error"):
-            return p["error"]
-        return "No case found for that Crime Number."
-    if tid == "disposal_funnel":
-        f = p.get("funnel", [])
-        return (f"{p.get('total_cases', 0):,} cases: chargesheet rate "
-                f"{p.get('chargesheet_rate_pct')}%. " +
-                "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f) + ".")
-    if tid == "io_workload":
-        offs = p.get("officers", [])
-        if not offs:
-            return "No investigating officers matched."
-        top = offs[0]
-        return (f"{len(offs)} investigating officers; heaviest load: {top['io_name']} "
-                f"({top['station']}) with {top['arrests_handled']} arrests handled and "
-                f"{top['chargesheets_filed']} chargesheets filed.")
-    if tid == "mo_across_jurisdictions":
-        mo = p.get("mo_clusters", [])
-        return f"{len(mo)} MO pattern(s) across jurisdictions." if mo else "No MO patterns."
-    if tid == "repeat_offender_profile":
-        if "history" in p:
-            return f"{len(p['history'])} record(s) for '{p.get('person')}'."
-        ro = p.get("repeat_offenders", [])
-        return f"{len(ro)} repeat offender(s) (>1 case)." if ro else "No repeat offenders."
-    return f"{result.get('n', 0)} result(s)."
-
-
-def _narrative_kn(result: Dict) -> str:
-    """Kannada mirror of _narrative — same deterministic numbers, translated frame text.
-    Numbers, IDs, statute codes and station/officer names are left verbatim (never translated).
-    Machine-drafted; flagged for native review, like catalog-i18n.json."""
-    tid = result.get("template_id")
-    p = result.get("payload", {})
-    if tid == "crime_count":
-        rs = result.get("resolved_slots", {})
-        bits = [str(rs["category_id"])] if rs.get("category_id") else []
-        loc = rs.get("district_id") or "ರಾಜ್ಯದಾದ್ಯಂತ"
-        return f"{loc} — {p.get('count', 0):,} ಹೊಂದಿಕೆಯ ಎಫ್‌ಐಆರ್ ({' '.join(bits) or 'ಎಲ್ಲಾ ವರ್ಗಗಳು'})."
-    if tid == "hotspot_by_area_time":
-        cells = p.get("grid_cells", [])
-        cl = p.get("clusters", [])
-        top = cells[0] if cells else None
-        s = (f"{len(cells)} ಹಾಟ್‌ಸ್ಪಾಟ್ ಸೆಲ್‌ಗಳು; ಅತಿ ದಟ್ಟ ಸೆಲ್‌ನಲ್ಲಿ {top['count']} ಘಟನೆಗಳು."
-             if top else "ಯಾವುದೇ ಹಾಟ್‌ಸ್ಪಾಟ್ ಇಲ್ಲ.")
-        if cl:
-            s += f" {len(cl)} ಬಿಗಿ ಕ್ಲಸ್ಟರ್(ಗಳು); ಅತಿ ದೊಡ್ಡದು = {cl[0]['count']} ಘಟನೆಗಳು."
-        return s
-    if tid == "crime_trend_over_time":
-        ser = p.get("series", [])
-        if ser:
-            return (f"{len(ser)} ತಿಂಗಳುಗಳು; ಇತ್ತೀಚಿನ {ser[-1]['month']} = {ser[-1]['count']}, "
-                    f"ಮೊದಲ {ser[0]['month']} = {ser[0]['count']}.")
-        return "ಮಾಹಿತಿ ಇಲ್ಲ."
-    if tid == "emerging_trend_alert":
-        a = p.get("alerts", [])
-        return (f"{len(a)} ಉದಯೋನ್ಮುಖ ಏರಿಕೆ(ಗಳು); ಅಗ್ರ: {a[0]['district_id']}/{a[0]['category_id']} "
-                f"z={a[0]['z_score']}." if a else "ಮಿತಿ ಮೀರಿದ ಉದಯೋನ್ಮುಖ ಏರಿಕೆ ಇಲ್ಲ.")
-    if tid == "co_offender_network":
-        if "n_nodes" in p:
-            return f"{p.get('center')} ಸುತ್ತಲಿನ ಜಾಲ: {p['n_nodes']} ವ್ಯಕ್ತಿಗಳು, {p['n_edges']} ಸಂಪರ್ಕಗಳು."
-        kp = p.get("key_players", [])
-        return f"ಕೇಂದ್ರೀಯತೆ ಪ್ರಕಾರ ಅಗ್ರ {len(kp)} ಪ್ರಮುಖರು." if kp else "ಜಾಲ ಇಲ್ಲ."
-    if tid == "socio_economic_correlation":
-        return (f"{p.get('n_districts')} ಜಿಲ್ಲೆಗಳಾದ್ಯಂತ {p.get('category') or 'ಎಲ್ಲಾ ಅಪರಾಧ'} ದರ ಮತ್ತು "
+                f"{p.get('category') or 'all crime'} rate and {p.get('indicator')} across {p.get('n_districts')} districts.",
+                f"{p.get('n_districts')} ಜಿಲ್ಲೆಗಳಾದ್ಯಂತ {p.get('category') or 'ಎಲ್ಲಾ ಅಪರಾಧ'} ದರ ಮತ್ತು "
                 f"{p.get('indicator')} ನಡುವೆ ಪಿಯರ್ಸನ್ r = {p.get('pearson_r')} ({p.get('interpretation')}).")
     if tid == "station_resource_load":
         st = p.get("stations", [])
-        return (f"{len(st)} ಠಾಣೆಗಳು; ಅತಿ ಹೊರೆ: {st[0]['station']} — ಪ್ರತಿ ಅಧಿಕಾರಿಗೆ "
-                f"{st[0]['cases_per_officer']} ಪ್ರಕರಣಗಳು." if st else "ಠಾಣೆಗಳಿಲ್ಲ.")
+        if not st:
+            return ("No stations.", "ಠಾಣೆಗಳಿಲ್ಲ.")
+        return (f"{len(st)} stations; most loaded: {st[0]['station']} at {st[0]['cases_per_officer']} cases/officer.",
+                f"{len(st)} ಠಾಣೆಗಳು; ಅತಿ ಹೊರೆ: {st[0]['station']} — ಪ್ರತಿ ಅಧಿಕಾರಿಗೆ {st[0]['cases_per_officer']} ಪ್ರಕರಣಗಳು.")
     if tid == "top_sections_by_station":
         secs = p.get("sections", [])
-        return (f"ಅಗ್ರ ಸೆಕ್ಷನ್: {secs[0]['statute']} {secs[0]['code']} ({secs[0]['title']}), "
-                f"{secs[0]['n']} ಎಫ್‌ಐಆರ್." if secs else "ಸೆಕ್ಷನ್‌ಗಳಿಲ್ಲ.")
+        if not secs:
+            return ("No sections.", "ಸೆಕ್ಷನ್‌ಗಳಿಲ್ಲ.")
+        head = f"{secs[0]['statute']} {secs[0]['code']} ({secs[0]['title']}), {secs[0]['n']}"
+        return (f"Top section: {head} FIRs.", f"ಅಗ್ರ ಸೆಕ್ಷನ್: {head} ಎಫ್‌ಐಆರ್.")
     if tid == "victim_offender_demographics":
         b = p.get("buckets", [])
-        return (f"{p.get('dimension')} ಪ್ರಕಾರ {p.get('role')}: ಅಗ್ರ ಬಕೆಟ್ '{b[0]['bucket']}' ({b[0]['n']})."
-                if b else "ಮಾಹಿತಿ ಇಲ್ಲ.")
+        if not b:
+            return ("No data.", "ಮಾಹಿತಿ ಇಲ್ಲ.")
+        return (f"{p.get('role')} by {p.get('dimension')}: top bucket '{b[0]['bucket']}' ({b[0]['n']}).",
+                f"{p.get('dimension')} ಪ್ರಕಾರ {p.get('role')}: ಅಗ್ರ ಬಕೆಟ್ '{b[0]['bucket']}' ({b[0]['n']}).")
     if tid == "bns_section_lookup":
         m = p.get("matches", [])
         if m:
             r = m[0]
             eq = r.get("bns_equivalent") if r["statute"] == "IPC" else r.get("ipc_equivalent")
-            return f"{r['statute']} {r['code']} — {r['title']}. ಸಮಾನ: {eq}. ಸಂಜ್ಞೇಯ: {r['cognizable']}."
-        return "ಹೊಂದಿಕೆಯ ಸೆಕ್ಷನ್ ಇಲ್ಲ."
+            head = f"{r['statute']} {r['code']} — {r['title']}."
+            return (f"{head} Equivalent: {eq}. Cognizable: {r['cognizable']}.",
+                    f"{head} ಸಮಾನ: {eq}. ಸಂಜ್ಞೇಯ: {r['cognizable']}.")
+        return ("No matching section.", "ಹೊಂದಿಕೆಯ ಸೆಕ್ಷನ್ ಇಲ್ಲ.")
     if tid == "fir_lookup":
         if p.get("found"):
-            c = p["case"]
-            pr = p.get("parsed", {})
-            return (f"{c['CrimeNo']}: {c['crime_sub_head']} — {c['police_station']}, "
-                    f"{c['district']} — {c['status']}. ಸಂಖ್ಯೆ ವಿಶ್ಲೇಷಣೆ: ವರ್ಗ "
-                    f"{pr.get('case_category_code')}, ಜಿಲ್ಲೆ {pr.get('district_id')}, "
-                    f"ಠಾಣೆ {pr.get('unit_id')}, ವರ್ಷ {pr.get('year')}, "
-                    f"ಕ್ರಮಸಂಖ್ಯೆ {pr.get('serial')}.")
+            c, pr = p["case"], p.get("parsed", {})
+            parsed = (f"category {pr.get('case_category_code')}, district {pr.get('district_id')}, "
+                      f"station {pr.get('unit_id')}, year {pr.get('year')}, serial {pr.get('serial')}")
+            parsed_kn = (f"ವರ್ಗ {pr.get('case_category_code')}, ಜಿಲ್ಲೆ {pr.get('district_id')}, "
+                         f"ಠಾಣೆ {pr.get('unit_id')}, ವರ್ಷ {pr.get('year')}, ಕ್ರಮಸಂಖ್ಯೆ {pr.get('serial')}")
+            return (f"{c['CrimeNo']}: {c['crime_sub_head']} at {c['police_station']}, "
+                    f"{c['district']} - {c['status']}. Number parses as {parsed}.",
+                    f"{c['CrimeNo']}: {c['crime_sub_head']} — {c['police_station']}, "
+                    f"{c['district']} — {c['status']}. ಸಂಖ್ಯೆ ವಿಶ್ಲೇಷಣೆ: {parsed_kn}.")
         if p.get("error"):
-            return p["error"]
-        return "ಆ ಕ್ರೈಂ ನಂಬರ್‌ಗೆ ಪ್ರಕರಣ ಸಿಗಲಿಲ್ಲ."
+            return (p["error"], p["error"])
+        return ("No case found for that Crime Number.", "ಆ ಕ್ರೈಂ ನಂಬರ್‌ಗೆ ಪ್ರಕರಣ ಸಿಗಲಿಲ್ಲ.")
     if tid == "disposal_funnel":
         f = p.get("funnel", [])
-        return (f"{p.get('total_cases', 0):,} ಪ್ರಕರಣಗಳು: ಚಾರ್ಜ್‌ಶೀಟ್ ದರ "
-                f"{p.get('chargesheet_rate_pct')}%. " +
-                "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f) + ".")
+        mix = "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f)
+        return (f"{p.get('total_cases', 0):,} cases: chargesheet rate {p.get('chargesheet_rate_pct')}%. " + mix + ".",
+                f"{p.get('total_cases', 0):,} ಪ್ರಕರಣಗಳು: ಚಾರ್ಜ್‌ಶೀಟ್ ದರ {p.get('chargesheet_rate_pct')}%. " + mix + ".")
     if tid == "io_workload":
         offs = p.get("officers", [])
         if not offs:
-            return "ಯಾವುದೇ ತನಿಖಾಧಿಕಾರಿ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ."
+            return ("No investigating officers matched.", "ಯಾವುದೇ ತನಿಖಾಧಿಕಾರಿ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.")
         top = offs[0]
-        return (f"{len(offs)} ತನಿಖಾಧಿಕಾರಿಗಳು; ಅತಿ ಹೊರೆ: {top['io_name']} "
+        return (f"{len(offs)} investigating officers; heaviest load: {top['io_name']} "
+                f"({top['station']}) with {top['arrests_handled']} arrests handled and "
+                f"{top['chargesheets_filed']} chargesheets filed.",
+                f"{len(offs)} ತನಿಖಾಧಿಕಾರಿಗಳು; ಅತಿ ಹೊರೆ: {top['io_name']} "
                 f"({top['station']}) — {top['arrests_handled']} ಬಂಧನಗಳು ನಿರ್ವಹಿಸಿ "
                 f"{top['chargesheets_filed']} ಚಾರ್ಜ್‌ಶೀಟ್‌ಗಳು ಸಲ್ಲಿಸಿದ್ದಾರೆ.")
     if tid == "mo_across_jurisdictions":
         mo = p.get("mo_clusters", [])
-        return f"ವಿವಿಧ ವ್ಯಾಪ್ತಿಗಳಲ್ಲಿ {len(mo)} MO ಮಾದರಿ(ಗಳು)." if mo else "MO ಮಾದರಿ ಇಲ್ಲ."
+        if mo:
+            return (f"{len(mo)} MO pattern(s) across jurisdictions.", f"ವಿವಿಧ ವ್ಯಾಪ್ತಿಗಳಲ್ಲಿ {len(mo)} MO ಮಾದರಿ(ಗಳು).")
+        return ("No MO patterns.", "MO ಮಾದರಿ ಇಲ್ಲ.")
     if tid == "repeat_offender_profile":
         if "history" in p:
-            return f"'{p.get('person')}' ಗಾಗಿ {len(p['history'])} ದಾಖಲೆ(ಗಳು)."
+            return (f"{len(p['history'])} record(s) for '{p.get('person')}'.",
+                    f"'{p.get('person')}' ಗಾಗಿ {len(p['history'])} ದಾಖಲೆ(ಗಳು).")
         ro = p.get("repeat_offenders", [])
-        return f"{len(ro)} ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿ(ಗಳು) (>1 ಪ್ರಕರಣ)." if ro else "ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿಗಳಿಲ್ಲ."
-    return f"{result.get('n', 0)} ಫಲಿತಾಂಶ(ಗಳು)."
+        if ro:
+            return (f"{len(ro)} repeat offender(s) (>1 case).", f"{len(ro)} ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿ(ಗಳು) (>1 ಪ್ರಕರಣ).")
+        return ("No repeat offenders.", "ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿಗಳಿಲ್ಲ.")
+    n = result.get("n", 0)
+    return (f"{n} result(s).", f"{n} ಫಲಿತಾಂಶ(ಗಳು).")
+
+
+def _narrative(result: Dict, lang: str = "en") -> str:
+    return _narrative_pair(result)[1 if lang == "kn" else 0]
+
+
+def _narrative_kn(result: Dict) -> str:            # back-compat alias (build_demo_cache backfill)
+    return _narrative_pair(result)[1]
 
 
 def _sample_rows(result: Dict, k: int = 5):
@@ -346,15 +292,17 @@ def wrap(ds, result: Dict, question: str = "", lang: str = "en", audit_ref: str 
     conf = confidence(ds, result)
     # Both languages are baked into every answer: the web console toggles EN/ಕನ್ನಡ client-side
     # WITHOUT re-fetching (and largely replays a frozen cache), so a lang-specific narrative that
-    # depended on the request's `lang` would leave the other language showing English. The numbers
-    # are computed once; only the frame text differs.
+    # depended on the request's `lang` would leave the other language showing English. The payload
+    # is read ONCE per pair (narrative, caveats); only the frame text differs by language.
+    ans_en, ans_kn = _narrative_pair(result)
+    cav = _caveat_pairs(result)
     return {
         "supported": True, "template_id": result["template_id"], "question": question, "lang": lang,
-        "answer": _narrative(result),
-        "answer_kn": _narrative_kn(result),
+        "answer": ans_en,
+        "answer_kn": ans_kn,
         "confidence": conf["score"], "confidence_band": conf["band"],
         "confidence_reasons": conf["reasons"], "confidence_reasons_kn": conf["reasons_kn"],
-        "caveats": caveats(result), "caveats_kn": caveats_kn(result),
+        "caveats": [en for en, _ in cav], "caveats_kn": [kn for _, kn in cav],
         "provenance": {"method": result.get("method"), "query": result.get("query"),
                        "params": result.get("params"), "n": result.get("n"),
                        "lineage": _lineage(result.get("template_id")),

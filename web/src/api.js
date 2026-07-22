@@ -82,8 +82,11 @@ export const api = {
   // frozen /ask answers for one carrying the same template_id.
   execute: (template_id, slots) => serialized(() => withFallback(
     () => jpost('/execute', { template_id, slots }),
+    // Scan for a matching frozen answer, but NEVER return a suppressed one: a template whose only
+    // /ask example is a Fairness-Guard refusal (e.g. the caste demographics question) would
+    // otherwise surface that refusal as if it were this template's normal result.
     c => (c.execute || {})[template_id] ||
-         Object.values(c.ask || {}).find(a => a && a.template_id === template_id))),
+         Object.values(c.ask || {}).find(a => a && a.template_id === template_id && !a.suppressed))),
   hotspots: (q = {}) => jget('/hotspots' + qs(q)),
   trend: (q = {}) => jget('/trend' + qs(q)),
   alerts: (q = {}) => jget('/alerts' + qs(q)),

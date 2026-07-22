@@ -48,6 +48,19 @@ class Pipeline:
         self.role = role
         self.reg = load_registry()
 
+    def _audit_ref(self, *, question, lang, template_id, params, query, result_hash,
+                   confidence, fairness_action):
+        """Log one hash-chained audit row and return its `audit_ref`, or None if auditing is off.
+        Both the pre-block refusal and the normal path funnel through here so the ref format lives
+        in one place."""
+        if self.audit is None:
+            return None
+        e = self.audit.log(user_id=self.user, role=self.role, question=question, lang=lang,
+                           template_id=template_id, params=params, query=query,
+                           result_hash=result_hash, confidence=confidence,
+                           fairness_action=fairness_action)
+        return f"seq:{e['seq']}:{e['row_hash'][:12]}"
+
     def answer(self, question: str, lang: str = "en") -> dict:
         # Fairness Guard as a HARD pre-filter. A question naming a protected attribute
         # (caste/religion) is refused deterministically before the router is even consulted, so
@@ -60,12 +73,11 @@ class Pipeline:
                    "method": "fairness-preblock", "query": "", "params": {}}
             assessment = fairness.assess(res)
             wrapped = fairness.apply(trust.wrap(self.ds, res, question, lang), assessment)
-            if self.audit is not None:
-                e = self.audit.log(user_id=self.user, role=self.role, question=question, lang=lang,
-                                   template_id="victim_offender_demographics", params={},
-                                   query="", result_hash="suppressed",
-                                   confidence=0.0, fairness_action="suppress")
-                wrapped["audit_ref"] = f"seq:{e['seq']}:{e['row_hash'][:12]}"
+            ref = self._audit_ref(question=question, lang=lang, template_id="victim_offender_demographics",
+                                  params={}, query="", result_hash="suppressed", confidence=0.0,
+                                  fairness_action="suppress")
+            if ref:
+                wrapped["audit_ref"] = ref
             wrapped["router_confidence"] = None
             return wrapped
 
@@ -81,15 +93,14 @@ class Pipeline:
         wrapped = trust.wrap(self.ds, result, question, lang)
         if wrapped.get("supported") and not wrapped.get("needs_disambiguation"):
             wrapped = fairness.apply(wrapped, assessment)
-            if self.audit is not None:
-                rh = hashlib.sha256(
-                    json.dumps(result.get("payload"), sort_keys=True, default=str).encode()).hexdigest()[:16]
-                e = self.audit.log(user_id=self.user, role=self.role, question=question, lang=lang,
-                                   template_id=tid, params=result.get("params"),
-                                   query=result.get("query", ""), result_hash=rh,
-                                   confidence=wrapped.get("confidence", 0.0),
-                                   fairness_action=assessment.get("action", "none"))
-                wrapped["audit_ref"] = f"seq:{e['seq']}:{e['row_hash'][:12]}"
+            rh = hashlib.sha256(
+                json.dumps(result.get("payload"), sort_keys=True, default=str).encode()).hexdigest()[:16]
+            ref = self._audit_ref(question=question, lang=lang, template_id=tid,
+                                  params=result.get("params"), query=result.get("query", ""),
+                                  result_hash=rh, confidence=wrapped.get("confidence", 0.0),
+                                  fairness_action=assessment.get("action", "none"))
+            if ref:
+                wrapped["audit_ref"] = ref
         wrapped["router_confidence"] = route.get("confidence")
         return wrapped
 
