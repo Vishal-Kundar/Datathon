@@ -248,14 +248,52 @@ need it).
 
 ---
 
-## 10 · Keep-warm Cron (defeat scale-to-zero)
+## 10 · Cost control — idle burn and the demo toggle
 
-Build in **Console › Job Scheduling › Cron** (the SDK webhook+cron pairing is not doc-confirmed, so
-use the builder):
-- Target: **invoke a third-party URL** (webhook), **GET** `https://<analytics-appsail-host>/health`
-  — or target type **AppSail** pointed at the analytics service.
-- Schedule (cron expression, 5 fields): `0/4 * * * *` → every 4 minutes (min interval is 1 min;
-  beats the 5-min idle shutdown).
+**The $250 wallet drains even with zero visitors.** The cost is *idle compute*, not traffic:
+a keep-warm cron plus always-on containers means you pay 24/7 whether or not a judge ever loads
+the page. Default posture between rehearsals is **everything asleep**; arm it only for a run.
+
+### Demo OFF — standby (do this between rehearsals; ~zero compute)
+1. **Disable the keep-warm cron** (Console › Job Scheduling › Cron › toggle the job off). This is
+   the #1 drain — its whole job is to defeat scale-to-zero. With it off, AppSail idles down after
+   ~5 min and stops billing compute.
+2. **Stop the Kannada AppSail services** you are not actively rehearsing: `kannada-mt`,
+   `kannada-asr`, `kannada-tts` are ML model servers (the heaviest compute). Bilingual **text** is
+   already frozen into `demo_cache.json` and baked into every answer, so none of the three needs to
+   run for the console to show Kannada. Only **live voice** (ASR/TTS) needs them up.
+3. **Suspend the QuickML (Qwen) endpoint** if `QWEN_URL` is unset — the recommended config is the
+   **mock router**, in which case a running LLM-serving endpoint is pure waste.
+4. **Rehearse for free with the frontend demo toggle** (below) — it replays the frozen cache and
+   never calls the backend, so you can run the whole primary flow with everything asleep.
+
+### Demo ON — arm (~15 min before a rehearsal or the live run)
+1. Redeploy / start the AppSail services you need (at minimum `analytics`; add the Kannada trio
+   only for live voice). See §9.
+2. **Enable the keep-warm cron** so the first warm-up (~several min, 36 tables / ~460k rows) is paid
+   once and `/health` stays `ready` through the demo. Build it in **Console › Job Scheduling ›
+   Cron** (the SDK webhook+cron pairing is not doc-confirmed, so use the builder):
+   - Target: **invoke a third-party URL** (webhook), **GET** `https://<analytics-appsail-host>/health`
+     — or target type **AppSail** pointed at the analytics service.
+   - Schedule (cron expression, 5 fields): `0/4 * * * *` → every 4 minutes (beats the 5-min idle
+     shutdown). Optionally window it to the demo hours, e.g. `0/4 9-18 * * *`, so it can't silently
+     re-arm the 24/7 drain if you forget to disable it.
+3. Turn the **frontend toggle to LIVE** (below) so the console actually exercises the backend.
+4. **After the run, immediately redo Demo OFF.** The single most expensive mistake is leaving the
+   cron armed overnight.
+
+### Frontend demo toggle (front-end only, no rebuild)
+The header carries a `● DEMO / ○ LIVE` pill (top-right, next to the status light):
+- **DEMO** — every cache-backed endpoint replays `web/public/demo_cache.json`; the backend is never
+  called, so Catalyst can stay scaled to zero. Use for all practice, screenshots, and venue-wifi
+  insurance. The status dot shows amber "cached" so it's honestly labelled as replayed, not live.
+- **LIVE** — the console calls the real backend (requires the AppSail services up).
+- Also settable without the button: append `?demo=1` (or `?demo=0`) to the URL once — it persists —
+  or bake it in with `VITE_DEMO=1` at build (which pins DEMO on and disables the button).
+
+  ⚠ The direct-query panels (hotspots/trend/alerts/network/resource/correlate) have no cache entry,
+  so in DEMO mode with the backend down they stay inert. The primary flow — Ask, Browse/Overview,
+  feed, co-pilot, absconder, audit — is fully covered offline.
 
 ---
 

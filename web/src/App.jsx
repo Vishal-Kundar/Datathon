@@ -255,6 +255,15 @@ export default function App() {
           <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
           <button className={lang === 'kn' ? 'active' : ''} onClick={() => setLang('kn')}>ಕನ್ನಡ</button>
         </div>
+        <button
+          className={'demo-toggle' + (api.isDemo() ? ' on' : '')}
+          disabled={api.demoLocked()}
+          title={api.demoLocked()
+            ? 'Demo mode pinned on at build (VITE_DEMO=1)'
+            : 'Offline demo mode: replay the frozen cache and never call the backend, so Catalyst stays scaled to zero. Turn OFF for the live run.'}
+          onClick={() => { api.setDemo(!api.isDemo()); location.reload() }}>
+          {api.isDemo() ? '● DEMO' : '○ LIVE'}
+        </button>
         <div className="status" title={health ? `router: ${health.router || '—'}` : 'connecting'}>
           <span className={'status-dot ' + dotClass(health)} />
           {health ? <>{health.router ? `${health.router} · ` : ''}{status}</> : 'connecting…'}
