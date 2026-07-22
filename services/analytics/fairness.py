@@ -120,6 +120,11 @@ def apply(answer: Dict, assessment: Dict) -> Dict:
         answer["confidence"] = 0.0
         answer["confidence_band"] = "suppressed"
         answer["suppressed"] = True
+        # A refusal carries no confidence rationale or data caveats — those describe an answer we
+        # did NOT give. Leaving them made the card show "no matching records found" under the
+        # refusal (the pre-block runs at n=0). Strip them so the card is just refusal + guard note.
+        for k in ("confidence_reasons", "confidence_reasons_kn", "caveats", "caveats_kn"):
+            answer[k] = []
         # strip the computed data too: a suppressed answer that still ships its payload
         # (and sample rows) is a data leak, not a refusal — the guard acts at the boundary
         answer["payload"] = {}

@@ -13,6 +13,8 @@ import os
 import db as dbmod
 import query_engine as qe
 import officer_workflow as ow
+import trust
+import fairness
 from audit import AuditLog
 from pipeline import Pipeline
 
@@ -74,15 +76,50 @@ def main():
     # Preserve the `execute` block: it is owned by web/scripts/freeze_execute_cache.mjs (frozen from
     # production, keyed by template_id, powering Browse/Overview offline). This builder only owns the
     # `ask` block, so a naive full-file write here would silently DROP the execute cache. Merge, don't
-    # clobber. After a backend change, re-run the freeze script against prod to refresh execute too.
+    # clobber.
+    execute = {}
     if os.path.exists(OUT):
         try:
             with open(OUT, encoding="utf-8") as _old:
                 prev = json.load(_old)
             if isinstance(prev.get("execute"), dict):
-                cache["execute"] = prev["execute"]
+                execute = prev["execute"]
         except (ValueError, OSError):
             pass
+
+    # Backfill Kannada onto frozen entries. They were frozen from an older production build with no
+    # answer_kn, so Browse/Overload OFFLINE showed English in Kannada mode. Re-derive the Kannada
+    # narrative from each entry's OWN payload (no re-query, so the frozen prod numbers are reused
+    # verbatim); setdefault means a future re-freeze that already carries answer_kn is left alone.
+    for entry in execute.values():
+        if not (isinstance(entry, dict) and entry.get("supported")
+                and not entry.get("needs_disambiguation") and not entry.get("suppressed")):
+            continue
+        res = {"template_id": entry.get("template_id"),
+               "payload": entry.get("payload", {}) or {},
+               "resolved_slots": (entry.get("provenance", {}) or {}).get("resolved_slots", {}),
+               "n": (entry.get("provenance", {}) or {}).get("n")}
+        try:
+            entry.setdefault("answer_kn", trust._narrative_kn(res))
+            entry.setdefault("caveats_kn", trust.caveats_kn(res))
+            # also the 🛡 fairness notes, if the entry carries them and re-assessment lines up
+            fz = entry.get("fairness")
+            if isinstance(fz, dict) and fz.get("reasons") and not fz.get("reasons_kn"):
+                re_assess = fairness.assess(res)
+                if len(re_assess.get("reasons_kn", [])) == len(fz["reasons"]):
+                    fz["reasons_kn"] = re_assess["reasons_kn"]
+        except Exception:                                    # frozen payload shape drift -> keep EN
+            pass
+
+    # victim_offender_demographics is NOT in the frozen execute block, so offline Browse fell back to
+    # scanning the `ask` answers for a matching template_id — and the ONLY such answer is the caste
+    # suppression, so clicking "victim/offender demographics" offline showed a refusal instead of a
+    # breakdown. Provide a real, non-sensitive (age_band) entry so the fallback finds this first.
+    vod = qe.execute(ctx, "victim_offender_demographics", {"demographic_dim": "age_band"})
+    execute["victim_offender_demographics"] = fairness.apply(
+        trust.wrap(ds, vod, "", "en"), fairness.assess(vod))
+
+    cache["execute"] = execute
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=1, default=str)
