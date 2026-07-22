@@ -70,47 +70,75 @@ _NO_SMALL_N = {"bns_section_lookup", "crime_count", "fir_lookup", "disposal_funn
 
 
 def confidence(ds, result: Dict) -> Dict:
+    # Reasons are carried as (english, kannada) pairs so the confidence text can be shown in the
+    # user's language without recomputing the score. Kannada strings are machine-drafted and
+    # flagged for native review (same posture as catalog-i18n.json).
     reasons = []
     n = result.get("n", 0)
     c = 1.0
     if n == 0:
-        return {"score": 0.1, "band": "low", "reasons": ["no matching records found"]}
+        return {"score": 0.1, "band": "low", "reasons": ["no matching records found"],
+                "reasons_kn": ["ಹೊಂದಿಕೆಯ ದಾಖಲೆಗಳಿಲ್ಲ"]}
+
+    def add(en, kn):
+        reasons.append((en, kn))
     # row-count sufficiency (only for statistical/inferential templates)
     if result.get("template_id") not in _NO_SMALL_N:
         if n < 8:
-            c *= 0.6; reasons.append(f"small sample (n={n})")
+            c *= 0.6; add(f"small sample (n={n})", f"ಸಣ್ಣ ಮಾದರಿ (n={n})")
         elif n < 25:
-            c *= 0.85; reasons.append(f"modest sample (n={n})")
+            c *= 0.85; add(f"modest sample (n={n})", f"ಮಧ್ಯಮ ಮಾದರಿ (n={n})")
     # data quality of touched rows (where we can measure it cheaply)
     avg_dq = result.get("avg_data_quality")
     if avg_dq is not None and avg_dq < 0.9:
-        c *= max(0.6, avg_dq); reasons.append(f"some source rows had data-quality issues (avg {avg_dq:.2f})")
+        c *= max(0.6, avg_dq)
+        add(f"some source rows had data-quality issues (avg {avg_dq:.2f})",
+            f"ಕೆಲವು ಮೂಲ ಸಾಲುಗಳಲ್ಲಿ ದತ್ತಾಂಶ-ಗುಣಮಟ್ಟ ಸಮಸ್ಯೆ (ಸರಾಸರಿ {avg_dq:.2f})")
     # method note
     if result.get("method", "").startswith("app-layer"):
-        reasons.append("computed in app layer (no native GIS/graph in Data Store)")
-    return {"score": round(c, 3), "band": _band(c), "reasons": reasons or ["clean match"]}
+        add("computed in app layer (no native GIS/graph in Data Store)",
+            "ಆ್ಯಪ್ ಪದರದಲ್ಲಿ ಲೆಕ್ಕಿಸಲಾಗಿದೆ (ಡೇಟಾ ಸ್ಟೋರ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯ GIS/ಗ್ರಾಫ್ ಇಲ್ಲ)")
+    if not reasons:
+        add("clean match", "ಶುದ್ಧ ಹೊಂದಿಕೆ")
+    return {"score": round(c, 3), "band": _band(c),
+            "reasons": [en for en, _ in reasons], "reasons_kn": [kn for _, kn in reasons]}
 
 
-def caveats(result: Dict) -> List[str]:
+# Caveats are held as (english, kannada) pairs so caveats()/caveats_kn() can never drift apart:
+# same branch logic, one source of truth. Kannada is machine-drafted, flagged for native review.
+def _caveat_pairs(result: Dict):
     out = []
     tid = result.get("template_id", "")
     meta = _TEMPLATES.get(tid, {})
     if meta.get("fairness_flag"):
-        out.append("Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.")
+        out.append(("Reflects REPORTED incidents, not where crime actually occurs — decision-support, not prediction.",
+                    "ವರದಿಯಾದ ಘಟನೆಗಳನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ, ಅಪರಾಧ ನಿಜವಾಗಿ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನಲ್ಲ — ನಿರ್ಧಾರ-ಬೆಂಬಲ, ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ."))
     if result.get("touches_individuals"):
-        out.append("Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.")
+        out.append(("Touches individual-level data — must be human-confirmed before any action; never use for automatic targeting.",
+                    "ವ್ಯಕ್ತಿ-ಮಟ್ಟದ ದತ್ತಾಂಶ — ಯಾವುದೇ ಕ್ರಮಕ್ಕೂ ಮುನ್ನ ಮಾನವ ದೃಢೀಕರಣ ಅಗತ್ಯ; ಸ್ವಯಂಚಾಲಿತ ಗುರಿ ಗುರುತಿಸಲು ಎಂದಿಗೂ ಬಳಸಬೇಡಿ."))
     if tid == "repeat_offender_profile" and not result.get("resolved_slots", {}).get("person"):
-        out.append("Repeat-offender list is name-based (pre entity-resolution) and may conflate distinct people.")
+        out.append(("Repeat-offender list is name-based (pre entity-resolution) and may conflate distinct people.",
+                    "ಪುನರಾವರ್ತಿತ-ಅಪರಾಧಿ ಪಟ್ಟಿ ಹೆಸರು-ಆಧಾರಿತ (ಎಂಟಿಟಿ-ರೆಸಲ್ಯೂಶನ್‌ಗೆ ಮುನ್ನ) ಮತ್ತು ಬೇರೆ ವ್ಯಕ್ತಿಗಳನ್ನು ಬೆರೆಸಬಹುದು."))
     if tid == "socio_economic_correlation":
-        out.append("Correlation is NOT causation.")
+        out.append(("Correlation is NOT causation.", "ಸಹಸಂಬಂಧ ಎಂದರೆ ಕಾರಣ ಅಲ್ಲ."))
     if tid == "io_workload":
-        out.append("Workload support only - NOT a performance ranking; no outcome rates are computed.")
+        out.append(("Workload support only - NOT a performance ranking; no outcome rates are computed.",
+                    "ಕೇವಲ ಕೆಲಸದ ಹೊರೆಯ ಬೆಂಬಲ - ಕಾರ್ಯಕ್ಷಮತೆ ಶ್ರೇಯಾಂಕ ಅಲ್ಲ; ಯಾವುದೇ ಫಲಿತಾಂಶ ದರ ಲೆಕ್ಕಿಸಿಲ್ಲ."))
     if tid == "disposal_funnel":
-        out.append("Disposal mix reflects recording practice as well as investigation outcomes; "
-                   "compare stations with care.")
+        out.append(("Disposal mix reflects recording practice as well as investigation outcomes; "
+                    "compare stations with care.",
+                    "ವಿಲೇವಾರಿ ಮಿಶ್ರಣವು ತನಿಖಾ ಫಲಿತಾಂಶಗಳಷ್ಟೇ ಅಲ್ಲದೆ ದಾಖಲಾತಿ ಪದ್ಧತಿಯನ್ನೂ ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ; ಠಾಣೆಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಹೋಲಿಸಿ."))
     if result.get("n", 0) and result.get("n") < 8:
-        out.append("Small sample — interpret with caution.")
+        out.append(("Small sample — interpret with caution.", "ಸಣ್ಣ ಮಾದರಿ — ಎಚ್ಚರಿಕೆಯಿಂದ ವ್ಯಾಖ್ಯಾನಿಸಿ."))
     return out
+
+
+def caveats(result: Dict) -> List[str]:
+    return [en for en, _ in _caveat_pairs(result)]
+
+
+def caveats_kn(result: Dict) -> List[str]:
+    return [kn for _, kn in _caveat_pairs(result)]
 
 
 def _narrative(result: Dict) -> str:
@@ -204,6 +232,99 @@ def _narrative(result: Dict) -> str:
     return f"{result.get('n', 0)} result(s)."
 
 
+def _narrative_kn(result: Dict) -> str:
+    """Kannada mirror of _narrative — same deterministic numbers, translated frame text.
+    Numbers, IDs, statute codes and station/officer names are left verbatim (never translated).
+    Machine-drafted; flagged for native review, like catalog-i18n.json."""
+    tid = result.get("template_id")
+    p = result.get("payload", {})
+    if tid == "crime_count":
+        rs = result.get("resolved_slots", {})
+        bits = [str(rs["category_id"])] if rs.get("category_id") else []
+        loc = rs.get("district_id") or "ರಾಜ್ಯದಾದ್ಯಂತ"
+        return f"{loc} — {p.get('count', 0):,} ಹೊಂದಿಕೆಯ ಎಫ್‌ಐಆರ್ ({' '.join(bits) or 'ಎಲ್ಲಾ ವರ್ಗಗಳು'})."
+    if tid == "hotspot_by_area_time":
+        cells = p.get("grid_cells", [])
+        cl = p.get("clusters", [])
+        top = cells[0] if cells else None
+        s = (f"{len(cells)} ಹಾಟ್‌ಸ್ಪಾಟ್ ಸೆಲ್‌ಗಳು; ಅತಿ ದಟ್ಟ ಸೆಲ್‌ನಲ್ಲಿ {top['count']} ಘಟನೆಗಳು."
+             if top else "ಯಾವುದೇ ಹಾಟ್‌ಸ್ಪಾಟ್ ಇಲ್ಲ.")
+        if cl:
+            s += f" {len(cl)} ಬಿಗಿ ಕ್ಲಸ್ಟರ್(ಗಳು); ಅತಿ ದೊಡ್ಡದು = {cl[0]['count']} ಘಟನೆಗಳು."
+        return s
+    if tid == "crime_trend_over_time":
+        ser = p.get("series", [])
+        if ser:
+            return (f"{len(ser)} ತಿಂಗಳುಗಳು; ಇತ್ತೀಚಿನ {ser[-1]['month']} = {ser[-1]['count']}, "
+                    f"ಮೊದಲ {ser[0]['month']} = {ser[0]['count']}.")
+        return "ಮಾಹಿತಿ ಇಲ್ಲ."
+    if tid == "emerging_trend_alert":
+        a = p.get("alerts", [])
+        return (f"{len(a)} ಉದಯೋನ್ಮುಖ ಏರಿಕೆ(ಗಳು); ಅಗ್ರ: {a[0]['district_id']}/{a[0]['category_id']} "
+                f"z={a[0]['z_score']}." if a else "ಮಿತಿ ಮೀರಿದ ಉದಯೋನ್ಮುಖ ಏರಿಕೆ ಇಲ್ಲ.")
+    if tid == "co_offender_network":
+        if "n_nodes" in p:
+            return f"{p.get('center')} ಸುತ್ತಲಿನ ಜಾಲ: {p['n_nodes']} ವ್ಯಕ್ತಿಗಳು, {p['n_edges']} ಸಂಪರ್ಕಗಳು."
+        kp = p.get("key_players", [])
+        return f"ಕೇಂದ್ರೀಯತೆ ಪ್ರಕಾರ ಅಗ್ರ {len(kp)} ಪ್ರಮುಖರು." if kp else "ಜಾಲ ಇಲ್ಲ."
+    if tid == "socio_economic_correlation":
+        return (f"{p.get('n_districts')} ಜಿಲ್ಲೆಗಳಾದ್ಯಂತ {p.get('category') or 'ಎಲ್ಲಾ ಅಪರಾಧ'} ದರ ಮತ್ತು "
+                f"{p.get('indicator')} ನಡುವೆ ಪಿಯರ್ಸನ್ r = {p.get('pearson_r')} ({p.get('interpretation')}).")
+    if tid == "station_resource_load":
+        st = p.get("stations", [])
+        return (f"{len(st)} ಠಾಣೆಗಳು; ಅತಿ ಹೊರೆ: {st[0]['station']} — ಪ್ರತಿ ಅಧಿಕಾರಿಗೆ "
+                f"{st[0]['cases_per_officer']} ಪ್ರಕರಣಗಳು." if st else "ಠಾಣೆಗಳಿಲ್ಲ.")
+    if tid == "top_sections_by_station":
+        secs = p.get("sections", [])
+        return (f"ಅಗ್ರ ಸೆಕ್ಷನ್: {secs[0]['statute']} {secs[0]['code']} ({secs[0]['title']}), "
+                f"{secs[0]['n']} ಎಫ್‌ಐಆರ್." if secs else "ಸೆಕ್ಷನ್‌ಗಳಿಲ್ಲ.")
+    if tid == "victim_offender_demographics":
+        b = p.get("buckets", [])
+        return (f"{p.get('dimension')} ಪ್ರಕಾರ {p.get('role')}: ಅಗ್ರ ಬಕೆಟ್ '{b[0]['bucket']}' ({b[0]['n']})."
+                if b else "ಮಾಹಿತಿ ಇಲ್ಲ.")
+    if tid == "bns_section_lookup":
+        m = p.get("matches", [])
+        if m:
+            r = m[0]
+            eq = r.get("bns_equivalent") if r["statute"] == "IPC" else r.get("ipc_equivalent")
+            return f"{r['statute']} {r['code']} — {r['title']}. ಸಮಾನ: {eq}. ಸಂಜ್ಞೇಯ: {r['cognizable']}."
+        return "ಹೊಂದಿಕೆಯ ಸೆಕ್ಷನ್ ಇಲ್ಲ."
+    if tid == "fir_lookup":
+        if p.get("found"):
+            c = p["case"]
+            pr = p.get("parsed", {})
+            return (f"{c['CrimeNo']}: {c['crime_sub_head']} — {c['police_station']}, "
+                    f"{c['district']} — {c['status']}. ಸಂಖ್ಯೆ ವಿಶ್ಲೇಷಣೆ: ವರ್ಗ "
+                    f"{pr.get('case_category_code')}, ಜಿಲ್ಲೆ {pr.get('district_id')}, "
+                    f"ಠಾಣೆ {pr.get('unit_id')}, ವರ್ಷ {pr.get('year')}, "
+                    f"ಕ್ರಮಸಂಖ್ಯೆ {pr.get('serial')}.")
+        if p.get("error"):
+            return p["error"]
+        return "ಆ ಕ್ರೈಂ ನಂಬರ್‌ಗೆ ಪ್ರಕರಣ ಸಿಗಲಿಲ್ಲ."
+    if tid == "disposal_funnel":
+        f = p.get("funnel", [])
+        return (f"{p.get('total_cases', 0):,} ಪ್ರಕರಣಗಳು: ಚಾರ್ಜ್‌ಶೀಟ್ ದರ "
+                f"{p.get('chargesheet_rate_pct')}%. " +
+                "; ".join(f"{r['outcome']} {r['share_pct']}%" for r in f) + ".")
+    if tid == "io_workload":
+        offs = p.get("officers", [])
+        if not offs:
+            return "ಯಾವುದೇ ತನಿಖಾಧಿಕಾರಿ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ."
+        top = offs[0]
+        return (f"{len(offs)} ತನಿಖಾಧಿಕಾರಿಗಳು; ಅತಿ ಹೊರೆ: {top['io_name']} "
+                f"({top['station']}) — {top['arrests_handled']} ಬಂಧನಗಳು ನಿರ್ವಹಿಸಿ "
+                f"{top['chargesheets_filed']} ಚಾರ್ಜ್‌ಶೀಟ್‌ಗಳು ಸಲ್ಲಿಸಿದ್ದಾರೆ.")
+    if tid == "mo_across_jurisdictions":
+        mo = p.get("mo_clusters", [])
+        return f"ವಿವಿಧ ವ್ಯಾಪ್ತಿಗಳಲ್ಲಿ {len(mo)} MO ಮಾದರಿ(ಗಳು)." if mo else "MO ಮಾದರಿ ಇಲ್ಲ."
+    if tid == "repeat_offender_profile":
+        if "history" in p:
+            return f"'{p.get('person')}' ಗಾಗಿ {len(p['history'])} ದಾಖಲೆ(ಗಳು)."
+        ro = p.get("repeat_offenders", [])
+        return f"{len(ro)} ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿ(ಗಳು) (>1 ಪ್ರಕರಣ)." if ro else "ಪುನರಾವರ್ತಿತ ಅಪರಾಧಿಗಳಿಲ್ಲ."
+    return f"{result.get('n', 0)} ಫಲಿತಾಂಶ(ಗಳು)."
+
+
 def _sample_rows(result: Dict, k: int = 5):
     p = result.get("payload", {})
     for key in ("sections", "series", "buckets", "stations", "matches", "alerts",
@@ -223,11 +344,17 @@ def wrap(ds, result: Dict, question: str = "", lang: str = "en", audit_ref: str 
         return {"supported": True, "needs_disambiguation": True,
                 "unresolved": result.get("unresolved"), "template_id": result.get("template_id")}
     conf = confidence(ds, result)
+    # Both languages are baked into every answer: the web console toggles EN/ಕನ್ನಡ client-side
+    # WITHOUT re-fetching (and largely replays a frozen cache), so a lang-specific narrative that
+    # depended on the request's `lang` would leave the other language showing English. The numbers
+    # are computed once; only the frame text differs.
     return {
         "supported": True, "template_id": result["template_id"], "question": question, "lang": lang,
         "answer": _narrative(result),
-        "confidence": conf["score"], "confidence_band": conf["band"], "confidence_reasons": conf["reasons"],
-        "caveats": caveats(result),
+        "answer_kn": _narrative_kn(result),
+        "confidence": conf["score"], "confidence_band": conf["band"],
+        "confidence_reasons": conf["reasons"], "confidence_reasons_kn": conf["reasons_kn"],
+        "caveats": caveats(result), "caveats_kn": caveats_kn(result),
         "provenance": {"method": result.get("method"), "query": result.get("query"),
                        "params": result.get("params"), "n": result.get("n"),
                        "lineage": _lineage(result.get("template_id")),

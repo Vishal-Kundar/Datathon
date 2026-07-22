@@ -71,6 +71,18 @@ def main():
         "absconder": {"Bengaluru Urban": ow.absconder_brief(ctx, "Bengaluru Urban")},
         "audit": {"recent": audit.recent(20), "verify": audit.verify()},
     }
+    # Preserve the `execute` block: it is owned by web/scripts/freeze_execute_cache.mjs (frozen from
+    # production, keyed by template_id, powering Browse/Overview offline). This builder only owns the
+    # `ask` block, so a naive full-file write here would silently DROP the execute cache. Merge, don't
+    # clobber. After a backend change, re-run the freeze script against prod to refresh execute too.
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as _old:
+                prev = json.load(_old)
+            if isinstance(prev.get("execute"), dict):
+                cache["execute"] = prev["execute"]
+        except (ValueError, OSError):
+            pass
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=1, default=str)
