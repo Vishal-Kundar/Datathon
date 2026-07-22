@@ -105,6 +105,16 @@ html, body { overflow-x: clip; }
 }
 .lang-toggle button.active { background: var(--stage-gold); color: var(--stage-bg); }
 
+/* Demo-mode toggle: the cost switch. ON = replay the frozen cache, never wake the backend, so
+   Catalyst stays scaled to zero. Gold-pill when armed so the operator can see it at a glance. */
+.demo-toggle {
+  border: 1px solid var(--stage-line); background: transparent; color: var(--stage-muted);
+  border-radius: var(--r-pill); padding: 6px 12px; font: 600 11px var(--font);
+  letter-spacing: .04em; cursor: pointer;
+}
+.demo-toggle.on { border-color: var(--stage-gold); color: var(--stage-gold); background: rgba(217, 164, 65, .15); }
+.demo-toggle:disabled { cursor: default; opacity: .8; }
+
 .status {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px; border-radius: var(--r-pill);

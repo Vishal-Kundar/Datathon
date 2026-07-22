@@ -38,7 +38,24 @@ function demoCache() {
   }
   return _demoPromise
 }
-const FORCE_DEMO = import.meta.env.VITE_DEMO === '1'
+// DEMO MODE toggle — the cost switch. In demo mode every cache-backed endpoint replays
+// demo_cache.json and NEVER calls the backend, so the Catalyst AppSail containers can stay
+// scaled to zero (no compute billed) during rehearsals. Three ways to turn it on, in order of
+// precedence: build-time VITE_DEMO=1 (forces on, immovable); a runtime localStorage flag set by
+// the header toggle or api.setDemo(); or a one-time ?demo=1 / ?demo=0 in the URL, which is
+// persisted to localStorage so it survives navigation. Flip it OFF for the live run.
+const DEMO_KEY = 'pn_force_demo'
+const BUILD_DEMO = import.meta.env.VITE_DEMO === '1'
+function _lsGet() { try { return localStorage.getItem(DEMO_KEY) === '1' } catch { return false } }
+function _lsSet(on) { try { on ? localStorage.setItem(DEMO_KEY, '1') : localStorage.removeItem(DEMO_KEY) } catch { /* private mode */ } }
+// Honour an explicit ?demo= in the URL once, persisting the choice; do it at load so it wins
+// before the first fetch fires.
+try {
+  const p = new URLSearchParams(location.search).get('demo')
+  if (p === '1' || p === 'true') _lsSet(true)
+  else if (p === '0' || p === 'false') _lsSet(false)
+} catch { /* no window during build */ }
+function forceDemo() { return BUILD_DEMO || _lsGet() }
 
 // Mark anything served from the frozen cache. Each endpoint falls back INDEPENDENTLY, so a
 // single connection-level indicator lies: /health can answer live while /execute is replaying
@@ -49,7 +66,7 @@ function tagCached(v) {
   return v && typeof v === 'object' && !Array.isArray(v) ? { ...v, _cached: true } : v
 }
 async function withFallback(liveFn, cacheFn) {
-  if (FORCE_DEMO) { const c = await demoCache(); return tagCached(cacheFn(c)) }
+  if (forceDemo()) { const c = await demoCache(); return tagCached(cacheFn(c)) }
   try { return await liveFn() } catch (e) {
     const c = await demoCache(); const v = cacheFn(c)
     if (v) return tagCached(v)
@@ -74,6 +91,11 @@ function serialized(fn) {
 }
 
 export const api = {
+  // Demo-mode control for the header toggle. isDemo() reflects the live state; setDemo(on)
+  // persists it (build-time VITE_DEMO=1 pins it on and setDemo cannot override that).
+  isDemo: () => forceDemo(),
+  setDemo: (on) => _lsSet(!!on),
+  demoLocked: () => BUILD_DEMO,
   health: () => withFallback(() => jget('/health'), c => c.health || { status: 'demo', router: 'demo-cache' }),
   ask: (question) => withFallback(() => jpost('/ask', { question, lang: 'en' }), c => (c.ask || {})[question]),
   // /execute skips the router entirely: the caller has already chosen the template, so no
