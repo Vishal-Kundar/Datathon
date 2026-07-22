@@ -11,6 +11,7 @@ Mandatory gate for spatial/profiling/network answers. Concretely:
   - Names the population-normalization & locality-as-proxy traps explicitly.
 """
 from __future__ import annotations
+import re
 from typing import Dict, List
 
 SENSITIVE_DIMS = {"social_category", "caste", "religion", "community"}
@@ -32,7 +33,6 @@ def protected_question(question: str) -> str:
     """Return the canonical protected dim if the question asks to break crime down by one, else ''."""
     if not question:
         return ""
-    import re
     toks = set(re.findall(r"[a-z]+", question.lower()))
     for w, dim in _PROTECTED_WORDS.items():
         if w in toks:
