@@ -62,3 +62,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Local-only: demo media lives in the Drive mirror, not in git history
+ksp-demo.mp4
+ksp-demo-abhilash-previous.mp4
+voice-audition/
+# Internal assessment, not for the public submission repo
+REPO_REPORT.md
