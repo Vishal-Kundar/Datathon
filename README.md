@@ -91,3 +91,11 @@ Verify any claim: `python3 services/analytics/{entity_resolution,network,hotspot
 This is **decision-support, not automated decision-making.** Spatial output reflects *reported* crime, not where crime occurs. Entity-resolution merges never auto-populate an individual accusatory view without human sign-off. Provenance is tamper-*evident* and *assists* a Bharatiya Sakshya Adhiniyam §63(4) certificate — it is not, by itself, court evidence. Sensitive attributes are access-gated and excluded from spatial scoring.
 
 *Prototype uses synthetic data; real CCTNS/ICJS integration would occur under State authorisation, within the State's environment.*
+
+## Third-party assets
+
+The bundled Noto Sans Kannada fonts, `web/public/fonts/noto-sans-kannada-400-kannada.woff2`
+and `web/public/fonts/noto-sans-kannada-400-latin.woff2`, are copyright 2022 The Noto
+Project Authors and licensed under the [SIL Open Font License 1.1](web/public/fonts/OFL.txt),
+not the repository's MIT license. Third-party dependencies and separately downloaded
+model weights retain their respective upstream licenses.

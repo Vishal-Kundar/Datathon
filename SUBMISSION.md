@@ -77,23 +77,13 @@ Then paste the URL in two places:
 1. the submission form's Demo Video field, and
 2. **slide 13 of the deck**, which currently reads `PASTE_DEMO_VIDEO_URL_HERE`.
 
-Re-export the PDF after editing (see below).
+Re-export the separately stored presentation to PDF after editing.
 
 ## 5. Prototype Deck
 
-- Source: `Aurora_KSP_Datathon_2026_Prototype_Deck.pptx`
-- Upload: `Aurora_KSP_Datathon_2026_Prototype_Deck.pdf` (1.16 MB, limit 5 MB)
-
-Built on the organizers' official template, all 16 slides, template artwork
-untouched. Every screenshot is the live Catalyst production build, not a mock.
-
-To regenerate the PDF after pasting the video link:
-
-```powershell
-& "C:\Program Files\LibreOffice\program\soffice.exe" --headless --norestore `
-  --convert-to pdf --outdir "D:\Loans and Insurance\datathon" `
-  "D:\Loans and Insurance\datathon\Aurora_KSP_Datathon_2026_Prototype_Deck.pptx"
-```
+The submission deck and organizer templates are maintained outside this code
+repository. Edit the separately stored presentation and export it to PDF for
+submission (5 MB limit).
 
 ---
 
